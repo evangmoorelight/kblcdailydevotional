@@ -1,1 +1,16 @@
-{"name":"KBLC Daily Devotional","short_name":"KBLC Devotional","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#073b8e","theme_color":"#073b8e","icons":[{"src":"kblc-logo.png","sizes":"512x512","type":"image/png","purpose":"any"}]}
+{
+  "id": ".",
+  "name": "KBLC Daily Devotional",
+  "short_name": "KBLC Devotional",
+  "description": "Listen, read, reflect and grow with Kingdom Builders Lovelife Church.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#071326",
+  "theme_color": "#073b8e",
+  "icons": [
+    {"src": "./kblc-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./kblc-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
