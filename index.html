@@ -6,9 +6,6 @@
 <title>KBLC DAILY DEVOTIONAL</title>  
 <meta name="theme-color" content="#073b8e">  
 <meta name="description" content="Listen, read, reflect and grow with KBLC Daily Devotional.">  
-<link rel="preconnect" href="https://fonts.googleapis.com">  
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>  
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@700;900&family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">  
 <style>  
 :root{--bg:#f0f5fc;--card:#fff;--soft:#f5f8fd;--blue:#0758b9;--blue2:#1687ff;--blue-soft:#e7f1ff;--text:#283548;--heading:#082b60;--muted:#748197;--line:#dce6f3;--header:rgba(255,255,255,.94);--shadow:0 8px 28px rgba(20,60,120,.08);--radius:23px}  
 body:not(.light-theme){--bg:#071326;--card:#10213a;--soft:#0c1b30;--blue:#1687ff;--blue2:#65b3ff;--blue-soft:rgba(22,135,255,.15);--text:#dce8f8;--heading:#fff;--muted:#94a8c4;--line:#253b59;--header:rgba(7,19,38,.94);--shadow:0 8px 28px rgba(0,0,0,.2)}  
@@ -324,6 +321,31 @@ img,canvas,svg{max-width:100%}
 .sge-join:active{transform:scale(.97)}
 .sge-card .sge-note{color:var(--muted);font-size:12px;line-height:1.7;margin:18px 0 0}
 
+
+/* Compact birthday countdown with Pastor's portrait on the right */
+.birthday-countdown{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:14px;width:min(100% - 28px,760px);margin:14px auto 28px;padding:16px;border:1px solid #d5e5f7;border-radius:22px;background:linear-gradient(145deg,#fff,#f2f7ff);box-shadow:0 12px 30px #0758b91a;text-align:left;overflow:hidden}
+.birthday-image-wrap{order:2;flex:0 0 104px;width:104px;height:104px;border-radius:50%;overflow:hidden;background:#edf4fc;border:4px solid #fff;box-shadow:0 4px 16px #0758b933;}
+.birthday-image-wrap img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%;border-radius:50%}
+.birthday-countdown-copy{order:1;min-width:0;flex:1;padding:0}
+.birthday-kicker{color:#c92332;font-size:10px;font-weight:900;letter-spacing:1.2px}
+.birthday-countdown h2{margin:6px 0 4px;color:#073b8e;font-size:clamp(17px,3vw,25px);font-weight:900;line-height:1.2}
+.birthday-countdown-copy>p{margin:0 0 12px;color:#6685a2;font-size:11px;font-weight:700}
+.birthday-timer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:480px;margin:0}
+.birthday-timer div{padding:9px 3px;border:1px solid #d5e5f7;border-radius:11px;background:#fff;text-align:center}
+.birthday-timer strong{display:block;color:#073b8e;font-size:clamp(18px,4vw,27px);font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1}
+.birthday-timer span{display:block;margin-top:5px;color:#c8951d;font-size:8px;font-weight:900;letter-spacing:.7px}
+.birthday-message{margin-top:9px;color:#6685a2;font-size:10px;font-weight:700}
+body:not(.light-theme) .birthday-countdown{background:linear-gradient(145deg,#10213a,#0b1b31);border-color:#294766}
+body:not(.light-theme) .birthday-countdown h2,body:not(.light-theme) .birthday-timer strong{color:#b9dcff}
+body:not(.light-theme) .birthday-countdown-copy>p,body:not(.light-theme) .birthday-message{color:#a7bfd9}
+body:not(.light-theme) .birthday-timer div{background:#132b48;border-color:#31577f}
+.side-menu #allDevotionals{margin:14px 0 20px!important;padding:14px!important;width:100%;box-shadow:none;border-radius:16px}
+.side-menu #allDevotionals .episodes-head h3{font-size:14px}
+.side-menu #allDevotionals .episode-item{padding:11px}
+.side-menu #allDevotionals .episode-item b{font-size:10px}
+.side-menu #allDevotionals .search-box input{font-size:11px}
+.birthday-image-wrap{border-color:#ffffffcc}
+@media(max-width:420px){.birthday-countdown{width:calc(100% - 20px);gap:9px;padding:11px;margin:10px auto 20px}.birthday-image-wrap{flex-basis:76px;width:76px;height:76px;border-width:3px}.birthday-kicker{font-size:8px;letter-spacing:.8px}.birthday-countdown h2{font-size:15px}.birthday-countdown-copy>p{font-size:9px;margin-bottom:8px}.birthday-timer{gap:4px}.birthday-timer div{padding:7px 2px}.birthday-timer strong{font-size:17px}.birthday-timer span{font-size:7px;letter-spacing:0}.birthday-message{font-size:8px;margin-top:7px}}
 </style>  
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="kblc-logo.png">
@@ -349,13 +371,15 @@ webpushr('setup',{'key':'BBSZo9PZPh4TH0kG-wOFDHn4nljCWkgfZUYmh8DT1ns7mQHd63C7yXw
   <div class="menu-section-label">Main menu</div>  
   <nav class="side-menu-links">  
     <a href="index.html" class="side-link active" aria-current="page"><span class="side-link-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5M5 9.5V21h14V9.5M9 21v-7h6v7"/></svg></span><span class="side-link-text"><strong>Home</strong><small>Today's devotional</small></span><span class="side-link-arrow">›</span></a>  
-    <a href="#allDevotionals" class="side-link"><span class="side-link-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16M8 2v6M16 9v6M8 16v6"/></svg></span><span class="side-link-text"><strong>Previous Devotionals</strong><small>Browse and search past messages</small></span><span class="side-link-arrow">›</span></a>  
+    <a href="#allDevotionals" class="side-link"><span class="side-link-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16M8 2v6M16 9v6M8 16v6"/></svg></span><span class="side-link-text"><strong>Previous Devotionals</strong><small>Open the archive in this menu</small></span><span class="side-link-arrow">›</span></a>  
     <a href="reviews.html" class="side-link"><span class="side-link-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H8l-4 3v-6.2A7.5 7.5 0 1 1 20 11.5Z"/></svg></span><span class="side-link-text"><strong>Reviews</strong><small>Share your experience</small></span><span class="side-link-arrow">›</span></a>  
     <a href="notes.html" class="side-link"><span class="side-link-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5"/></svg></span><span class="side-link-text"><strong>My Notes</strong><small>Save your reflections</small></span><span class="side-link-arrow">›</span></a>  
     <a href="https://pstbillmatt.vercel.app/" class="side-link" target="_blank" rel="noopener"><span class="side-link-icon"><svg class="icon" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg></span><span class="side-link-text"><strong>Sermons</strong><small>Listen to messages</small></span><span class="side-link-arrow">↗</span></a>  
     <a href="contact.html" class="side-link"><span class="side-link-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></span><span class="side-link-text"><strong>Contact Us</strong><small>Get in touch with us</small></span><span class="side-link-arrow">›</span></a>  
     <a href="https://sge-prayer-hubs.vercel.app/" class="side-link" target="_blank" rel="noopener"><span class="side-link-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.7A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11Z"/></svg></span><span class="side-link-text"><strong>CONFERENCE CALL</strong><small>Connect • Pray • Believe</small></span><span class="side-link-arrow">↗</span></a>  
   </nav>  
+  <div class="menu-section-label">Previous messages</div>
+  <section class="card" id="allDevotionals" aria-label="Previous devotionals"><div class="episodes-head"><div><h3>All Devotionals</h3><div style="color:var(--muted);font-size:10px;margin-top:5px">Explore previous messages</div></div><button class="minimize-btn" id="minimizeBtn" aria-label="Minimize devotionals" title="Minimize">−</button></div><div id="devotionalContent"><div class="search-box"><input type="search" id="episodeSearch" placeholder="Search devotionals by title..." autocomplete="off"><span class="search-icon"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg></span></div><div id="list">Loading devotional list...</div></div></section>
   <div class="menu-footer"><div class="menu-footer-card"><strong>Welcome to KBLC</strong><p>Grow in God's Word every day. Listen, reflect, pray and keep your faith alive.</p></div><div class="menu-footer-copy">© <span id="menuYear"></span> Kingdom Builders Lovelife Church INC.</div></div>  
 </aside>  
 <main class="container">  
@@ -364,7 +388,23 @@ webpushr('setup',{'key':'BBSZo9PZPh4TH0kG-wOFDHn4nljCWkgfZUYmh8DT1ns7mQHd63C7yXw
     <div class="church-name notranslate" translate="no">KINGDOM BUILDERS<br>LOVELIFE CHURCH INC.</div>  
     <div class="church-rhema">TODAY'S RHEMA WORD</div>
     <div class="church-downloads" title="Total devotional plays"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span><strong id="spreakerDownloads">1,000</strong> Devotional Plays</span></div>  
-  </section>  
+  </section>
+
+  <section class="birthday-countdown" aria-label="Pastor Billmatt Osale birthday countdown">
+    <div class="birthday-image-wrap"><img src="pastor-billmatt-circle.jpg" alt="Pastor Billmatt Osale"></div>
+    <div class="birthday-countdown-copy">
+      <div class="birthday-kicker">🎉 CELEBRATING OUR PASTOR</div>
+      <h2>Pastor Billmatt Osale’s Birthday</h2>
+      <p>Counting down to January 28</p>
+      <div class="birthday-timer" role="timer" aria-live="off">
+        <div><strong id="birthdayDays">--</strong><span>DAYS</span></div>
+        <div><strong id="birthdayHours">--</strong><span>HOURS</span></div>
+        <div><strong id="birthdayMinutes">--</strong><span>MINUTES</span></div>
+        <div><strong id="birthdaySeconds">--</strong><span>SECONDS</span></div>
+      </div>
+      <div class="birthday-message" id="birthdayMessage">The celebration is getting closer!</div>
+    </div>
+  </section>
   <section class="hero"><div class="hero-panel"><div class="hero-content">  
     <div class="hero-photo"><img src="hero-photo.jpg" alt="Pastors"></div>  
     <div class="hero-top"><img class="hero-logo" src="kblc-logo.png" alt="KBLC Logo"><div class="hero-brand-text">Kingdom Builders<br>Lovelife Church</div></div>  
@@ -400,19 +440,39 @@ webpushr('setup',{'key':'BBSZo9PZPh4TH0kG-wOFDHn4nljCWkgfZUYmh8DT1ns7mQHd63C7yXw
     <a class="sge-join" href="https://t.me/+fcuP97Z4W604MDc0" target="_blank" rel="noopener">JOIN GROUP</a>
     <p class="sge-note">You are invited to the group <strong>SEEKING GOD EARLY (SGE), KBLM.</strong> Tap above to join.</p>
   </section>
-  <section class="card" id="allDevotionals"><div class="episodes-head"><div><h3>All Devotionals</h3><div style="color:var(--muted);font-size:10px;margin-top:5px">Explore previous messages</div></div><button class="minimize-btn" id="minimizeBtn" aria-label="Minimize devotionals" title="Minimize">−</button></div><div id="devotionalContent"><div class="search-box"><input type="search" id="episodeSearch" placeholder="Search devotionals by title..." autocomplete="off"><span class="search-icon"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg></span></div><div id="list">Loading devotional list...</div></div></section>  
+  
   <footer><strong>KBLC DAILY DEVOTIONAL</strong><br>Listen • Read • Reflect • Grow<br><br>© <span id="year"></span> Kingdom Builders Lovelife Church INC.</footer>  
 </main>  
 <div class="sge-pop" id="sgePop" role="dialog" aria-modal="true" aria-labelledby="sgePopTitle"><div class="sge-pop-box"><button class="sge-pop-x" id="sgePopX" aria-label="Close">✕</button><div class="sge-pop-icon">🙏</div><h3 id="sgePopTitle">Join the SGE Prayer</h3><p>When you are done with today's devotional, don't forget to join the <strong>SGE Prayer</strong> and seek God early with us.</p><a class="sge-pop-join" id="sgePopJoin" href="https://t.me/+fcuP97Z4W604MDc0" target="_blank" rel="noopener">Join SGE Prayer</a><button class="sge-pop-later" id="sgePopLater" type="button">I will join later</button></div></div>
 <div class="new-episode-alert" id="newEpisodeAlert"><div class="alert-top"><div class="alert-icon">🔔</div><div class="alert-text"><div class="alert-label">New Devotional</div><div class="alert-title" id="newEpisodeTitle">New KBLC Daily Devotional available</div></div><button class="alert-close" id="closeEpisodeAlert" aria-label="Close">✕</button></div><button class="alert-open" id="openNewEpisode">Listen Now</button></div>  
+<script>
+/* Annual birthday countdown: January 28, local device time. */
+(function(){
+  const ids=['birthdayDays','birthdayHours','birthdayMinutes','birthdaySeconds'];
+  const els=ids.map(id=>document.getElementById(id));
+  const message=document.getElementById('birthdayMessage');
+  if(els.some(el=>!el))return;
+  function tick(){
+    const now=new Date();
+    let target=new Date(now.getFullYear(),0,28,0,0,0,0);
+    const isBirthday=now.getMonth()===0&&now.getDate()===28;
+    if(target<=now&&!isBirthday)target=new Date(now.getFullYear()+1,0,28,0,0,0,0);
+    let ms=Math.max(0,target-now);
+    const values=[Math.floor(ms/86400000),Math.floor(ms/3600000)%24,Math.floor(ms/60000)%60,Math.floor(ms/1000)%60];
+    els.forEach((el,i)=>el.textContent=String(values[i]).padStart(2,'0'));
+    if(message)message.textContent=isBirthday?'🎂 Happy Birthday, Pastor Billmatt! We celebrate you today!':'We are counting down to January 28 — a special day of celebration!';
+  }
+  tick();setInterval(tick,1000);
+})();
+</script>
 <script>/* old-browser fail-safe (plain ES5) */
-setTimeout(function(){var s=document.getElementById('splash');if(s){s.style.display='none'}document.body.className=document.body.className.replace('splash-active','')},6000);
+setTimeout(function(){var s=document.getElementById('splash');if(s){s.style.display='none'}document.body.className=document.body.className.replace('splash-active','')},2500);
 </script>
 <script>  
 /* Splash */  
-(function(){const s=document.getElementById('splash');function close(){s.classList.add('hide');document.body.classList.remove('splash-active');setTimeout(()=>s.remove(),650)}setTimeout(close,2900)})();  
+(function(){const s=document.getElementById('splash');function close(){s.classList.add('hide');document.body.classList.remove('splash-active');setTimeout(()=>s.remove(),650)}setTimeout(close,650)})();  
 /* Side menu */  
-(function(){const menu=document.getElementById('sideMenu'),overlay=document.getElementById('menuOverlay'),open=document.getElementById('menuToggle'),close=document.getElementById('menuClose');function show(){menu.classList.add('open');overlay.classList.add('show');document.body.classList.add('menu-open');menu.setAttribute('aria-hidden','false');open.setAttribute('aria-expanded','true');close.focus()}function hide(){menu.classList.remove('open');overlay.classList.remove('show');document.body.classList.remove('menu-open');menu.setAttribute('aria-hidden','true');open.setAttribute('aria-expanded','false')}open.addEventListener('click',()=>menu.classList.contains('open')?hide():show());close.addEventListener('click',hide);overlay.addEventListener('click',hide);document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});const page=location.pathname.split('/').pop()||'index.html';menu.querySelectorAll('.side-link').forEach(a=>{if(a.getAttribute('href')===page){menu.querySelectorAll('.side-link').forEach(x=>x.classList.remove('active'));a.classList.add('active')}if(!a.href.startsWith('http')||a.href.includes(location.host))a.addEventListener('click',hide)})})();  
+(function(){const menu=document.getElementById('sideMenu'),overlay=document.getElementById('menuOverlay'),open=document.getElementById('menuToggle'),close=document.getElementById('menuClose');function show(){menu.classList.add('open');overlay.classList.add('show');document.body.classList.add('menu-open');menu.setAttribute('aria-hidden','false');open.setAttribute('aria-expanded','true');close.focus()}function hide(){menu.classList.remove('open');overlay.classList.remove('show');document.body.classList.remove('menu-open');menu.setAttribute('aria-hidden','true');open.setAttribute('aria-expanded','false')}open.addEventListener('click',()=>menu.classList.contains('open')?hide():show());close.addEventListener('click',hide);overlay.addEventListener('click',hide);document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});const page=location.pathname.split('/').pop()||'index.html';menu.querySelectorAll('.side-link').forEach(a=>{if(a.getAttribute('href')===page){menu.querySelectorAll('.side-link').forEach(x=>x.classList.remove('active'));a.classList.add('active')}if(a.getAttribute('href')!=='#allDevotionals'&&(!a.href.startsWith('http')||a.href.includes(location.host)))a.addEventListener('click',hide)})})();  
 /* Automatic Spreaker episode plays counter.  
    Adds the public plays_count values for episodes returned by Spreaker.  
    This is an episode-total estimate, not the authenticated show-statistics endpoint.  
@@ -462,7 +522,28 @@ function spreakerURL(id){return id?'https://widget.spreaker.com/player?episode_i
 function findAudio(ep){const urls=[ep?.audio_url,ep?.audioUrl,ep?.mp3_url,ep?.mp3Url,ep?.download_url,ep?.downloadUrl,ep?.media_url,ep?.mediaUrl,ep?.stream_url,ep?.streamUrl,ep?.audio?.url,ep?.media?.url,ep?.file?.url,ep?.download?.url];return urls.find(u=>typeof u==='string'&&/^https?:\/\//i.test(u))||null}function loadAudio(ep){const u=findAudio(ep);if(!u){showFallback(curId);return false}audio.src=u;audio.load();playerTitle.textContent=ep.title||'KBLC Daily Devotional';showCustom();return true}  
 playButton.addEventListener('click',()=>{if(handleTTSClick())return;if(audio.paused){audio.play().then(()=>setPlaying(true)).catch(()=>setPlaying(false))}else audio.pause()});document.getElementById('skipBack').addEventListener('click',()=>audio.currentTime=Math.max(0,(audio.currentTime||0)-15));document.getElementById('skipFwd').addEventListener('click',()=>audio.currentTime=Number.isFinite(audio.duration)?Math.min(audio.duration,(audio.currentTime||0)+15):(audio.currentTime||0)+15);  
 const speeds=[1,1.25,1.5,2,.75];let speedIndex=0;speedButton.addEventListener('click',()=>{speedIndex=(speedIndex+1)%speeds.length;audio.playbackRate=speeds[speedIndex];speedButton.textContent=speeds[speedIndex]+'x'});audio.addEventListener('play',()=>setPlaying(true));audio.addEventListener('pause',()=>setPlaying(ttsPlaying));audio.addEventListener('ended',()=>{setPlaying(false);progress.value=0;fill()});audio.addEventListener('loadedmetadata',()=>{duration.textContent=fmt(audio.duration);audio.playbackRate=speeds[speedIndex]});audio.addEventListener('timeupdate',()=>{if(Number.isFinite(audio.duration)&&audio.duration>0){progress.value=audio.currentTime/audio.duration*100;fill()}currentTime.textContent=fmt(audio.currentTime)});progress.addEventListener('input',()=>{if(Number.isFinite(audio.duration)&&audio.duration>0)audio.currentTime=progress.value/100*audio.duration;fill()});volume.addEventListener('input',()=>audio.volume=Number(volume.value));audio.addEventListener('error',()=>{if(curId)showFallback(curId)});fill();  
-async function fetchEpisode(id){if(!id)return null;const endpoint='https://api.spreaker.com/v2/episodes/'+encodeURIComponent(id),urls=[endpoint,'https://corsproxy.io/?'+encodeURIComponent(endpoint),'https://api.allorigins.win/get?url='+encodeURIComponent(endpoint)];for(const url of urls){try{const r=await fetch(url);if(!r.ok)continue;let d=await r.json();if(d.contents){try{d=JSON.parse(d.contents)}catch(e){}}const ep=d.response?.episode||d.response||d.episode||d;if(ep&&(ep.title||ep.description||ep.html_description))return ep}catch(e){console.log('Episode request failed',e)}}return null}  
+async function fetchSpreakerJSON(endpoint){
+ const urls=[endpoint,'https://corsproxy.io/?url='+encodeURIComponent(endpoint),'https://api.allorigins.win/raw?url='+encodeURIComponent(endpoint),'https://api.allorigins.win/get?url='+encodeURIComponent(endpoint)];
+ for(const url of urls){
+  const controller=typeof AbortController!=='undefined'?new AbortController():null;
+  const timer=controller?setTimeout(()=>controller.abort(),9000):null;
+  try{
+   const response=await fetch(url,controller?{signal:controller.signal,cache:'default'}:{cache:'default'});
+   if(!response.ok)continue;
+   let data=await response.json();
+   if(data&&typeof data.contents==='string'){try{data=JSON.parse(data.contents)}catch(e){}}
+   if(data&&data.response)return data;
+   if(data&&data.items)return {response:data};
+  }catch(error){console.log('Spreaker source unavailable:',error&&error.message||error)}
+  finally{if(timer)clearTimeout(timer)}
+ }
+ throw new Error('Spreaker could not be reached from this connection');
+}
+async function fetchEpisode(id){
+ if(!id)return null;
+ try{const data=await fetchSpreakerJSON('https://api.spreaker.com/v2/episodes/'+encodeURIComponent(id));const ep=data.response?.episode||data.response||data.episode||data;return ep&&(ep.title||ep.description||ep.html_description)?ep:null}
+ catch(e){console.log('Episode request failed',e);return null}
+}
 function clean(raw){const doc=new DOMParser().parseFromString(String(raw||'').replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div|h[1-6])>/gi,'\n\n').replace(/<\/li>/gi,'\n'),'text/html');return(doc.body.textContent||'').replace(/\u00a0/g,' ').trim()}function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;')}  
 const BOOKS='(?:[1-3]\\s?)?(?:Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|Samuel|Kings|Chronicles|Ezra|Nehemiah|Esther|Job|Psalms?|Proverbs|Ecclesiastes|Song of Solomon|Isaiah|Jeremiah|Lamentations|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi|Matthew|Mark|Luke|John|Acts|Romans|Corinthians|Galatians|Ephesians|Philippians|Colossians|Thessalonians|Timothy|Titus|Philemon|Hebrews|James|Peter|Jude|Revelation)\\s\\d{1,3}(?::\\d{1,3}(?:\\s?[-–]\\s?\\d{1,3})?)?(?:\\s?\[A-Za-z]{2,6}\)?';const refRE=new RegExp('\\b('+BOOKS+')','g'),refOnly=new RegExp('^[()\\-–—\\s]*(?:'+BOOKS+')[)\\s.]*$');  
 const labelRE=/^(today['’]?s\s+(?:word|text|scripture|verse|rhema)|scriptures?(?:\s+reading)?|bible\s+(?:reading|text|passage|study)|key\s+text|text|memory\s+verse|key\s+verse|opening\s+scripture|theme|topic|message|meditation|reflection|devotion|exhortation|application|action\s+(?:step|steps|point|points)|prayer(?:\s+points?)?|prayer\s+focus|confession|confessions|declaration|declarations|affirmation|further\s+study|study|conclusion|point\s+to\s+ponder|thought\s+for\s+the\s+day)\s*(?:[:\-–—]\s*(.*))?$/i;  
@@ -487,7 +568,7 @@ const NOTIFY_KEY='kblc_episode_notifications_enabled',LATEST_KEY='kblc_latest_ep
  try{localStorage.setItem(NOTIFY_KEY,String(notificationEnabled))}catch(e){}
  updateNotify();if(notificationEnabled)ping()
 });function showAlert(ep){newest=ep;document.getElementById('newEpisodeTitle').textContent=ep.title||'New KBLC Daily Devotional';document.getElementById('newEpisodeAlert').classList.add('show');if(notificationEnabled)ping()}document.getElementById('closeEpisodeAlert').addEventListener('click',()=>document.getElementById('newEpisodeAlert').classList.remove('show'));document.getElementById('openNewEpisode').addEventListener('click',()=>{const id=newest&&(newest.episode_id||newest.id);if(id)location.href='?episode_id='+encodeURIComponent(id)});  
-async function checkLatest(){try{const r=await fetch('https://api.spreaker.com/v2/shows/'+SHOW_ID+'/episodes?limit=1&_='+Date.now(),{cache:'no-store'});if(!r.ok)return;const d=await r.json(),ep=d.response?.items?.[0];if(!ep)return;const id=String(ep.episode_id||ep.id);if(!knownLatest){knownLatest=id;localStorage.setItem(LATEST_KEY,id)}else if(id!==String(knownLatest)){knownLatest=id;localStorage.setItem(LATEST_KEY,id);showAlert(ep)}}catch(e){console.log('New devotional check failed',e)}}setTimeout(checkLatest,5000);setInterval(checkLatest,60000);  
+async function checkLatest(){try{const r=await fetch('https://api.spreaker.com/v2/shows/'+SHOW_ID+'/episodes?limit=1&_='+Date.now(),{cache:'no-store'});if(!r.ok)return;const d=await r.json(),ep=d.response?.items?.[0];if(!ep)return;const id=String(ep.episode_id||ep.id);if(!knownLatest){knownLatest=id;localStorage.setItem(LATEST_KEY,id)}else if(id!==String(knownLatest)){knownLatest=id;localStorage.setItem(LATEST_KEY,id);showAlert(ep)}}catch(e){console.log('New devotional check failed',e)}}setTimeout(checkLatest,20000);setInterval(checkLatest,300000);  
 function extractDescriptionImages(ep){  
  const candidates=[];  
  const add=u=>{if(typeof u==='string'&&u.trim()){u=u.trim();if(u.startsWith('//'))u=location.protocol+u;if(/^https?:\/\//i.test(u)&&!candidates.includes(u))candidates.push(u)}};  
@@ -505,8 +586,41 @@ function extractDescriptionImages(ep){
  const plain=html.match(/https?:\/\/[^\s"'<>]+\.(?:png|jpe?g|webp|gif)(?:\?[^\s"'<>]*)?/ig)||[];plain.forEach(add);  
  return candidates;  
 }  
-async function load(){try{const r=await fetch('https://api.spreaker.com/v2/shows/'+SHOW_ID+'/episodes?limit=100',{cache:'no-store'});if(!r.ok)throw Error('Could not load episodes');const d=await r.json();allEpisodes=d.response?.items||[];if(!curId&&allEpisodes.length)curId=String(allEpisodes[0].episode_id||allEpisodes[0].id);render(allEpisodes);if(!curId){document.getElementById('title').textContent='No devotional available';document.getElementById('read').textContent='No devotional episodes were found. Please try again later.';showFallback(null);return}const ep=await fetchEpisode(curId);if(ep){document.getElementById('title').textContent=ep.title||'KBLC Daily Devotional';playerTitle.textContent=ep.title||'KBLC Daily Devotional';const rawDescription=ep.html_description||ep.description||'';const desc=clean(rawDescription);devotionalImageCandidates=extractDescriptionImages(ep);devotionalImageIndex=0;const descriptionImage=devotionalImageCandidates[0]||'';if(desc)renderBook(desc,ep.title,ep.published_at,descriptionImage);else{document.getElementById('read').textContent='No description available for this devotional.';document.getElementById('pageControls').hidden=true}if(!loadAudio(ep))showFallback(curId)}else{document.getElementById('read').textContent='The devotional audio is available above. The written devotional could not be loaded at this time.';showFallback(curId)}}catch(e){console.log('Loading error:',e);document.getElementById('title').textContent='KBLC Daily Devotional';document.getElementById('read').textContent='The devotional service could not be reached at this time. Please check your internet connection and try again.';showFallback(curId)}}  
-/* Export the devotional as two crisp A4 portrait PNG pages. */  
+async function load(){
+ const titleEl=document.getElementById('title'),readEl=document.getElementById('read'),listEl=document.getElementById('list');
+ if(readEl)readEl.textContent='Loading today’s devotional…';
+ let listError=null;
+ try{
+  const data=await fetchSpreakerJSON('https://api.spreaker.com/v2/shows/'+SHOW_ID+'/episodes?limit=100');
+  allEpisodes=data.response?.items||data.items||[];
+ }catch(error){listError=error;console.log('Devotional list request failed',error);allEpisodes=[]}
+ if(!curId&&allEpisodes.length)curId=String(allEpisodes[0].episode_id||allEpisodes[0].id||'');
+ if(allEpisodes.length)render(allEpisodes);
+ else if(listEl)listEl.innerHTML='<div class="no-results">The devotional list is temporarily unavailable. Please try again shortly.</div>';
+ if(!curId){
+  if(titleEl)titleEl.textContent='KBLC Daily Devotional';
+  if(readEl)readEl.textContent='The devotional service is taking longer than usual to respond. Please refresh in a moment.';
+  showFallback(null);return;
+ }
+ const ep=await fetchEpisode(curId);
+ if(ep){
+  if(titleEl)titleEl.textContent=ep.title||'KBLC Daily Devotional';
+  playerTitle.textContent=ep.title||'KBLC Daily Devotional';
+  const rawDescription=ep.html_description||ep.description||'';
+  const desc=clean(rawDescription);
+  devotionalImageCandidates=extractDescriptionImages(ep);devotionalImageIndex=0;
+  const descriptionImage=devotionalImageCandidates[0]||'';
+  if(desc)renderBook(desc,ep.title,ep.published_at,descriptionImage);
+  else{if(readEl)readEl.textContent='The audio is available, but this episode has no written devotional.';document.getElementById('pageControls').hidden=true}
+  if(!loadAudio(ep))showFallback(curId);
+  if(!allEpisodes.length&&listEl)listEl.innerHTML='<div class="no-results">The current devotional loaded. The archive list is temporarily unavailable.</div>';
+ }else{
+  if(titleEl)titleEl.textContent='KBLC Daily Devotional';
+  if(readEl)readEl.textContent=listError?'The devotional service could not be reached. Check your connection and refresh to try again.':'The written devotional is temporarily unavailable. Please try again shortly.';
+  showFallback(curId);
+ }
+}
+/* Export the devotionalt PNG pages. */  
 function wrapCanvasText(ctx,text,maxWidth){const words=String(text).split(/\s+/);const lines=[];let line='';for(const word of words){const pieces=ctx.measureText(word).width>maxWidth?Array.from(word):[word];pieces.forEach((piece,pi)=>{const test=line+(pi===0&&line?' ':'')+piece;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=piece}else line=test})}if(line)lines.push(line);return lines}  
 function drawCanvasRoundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath()}  
 function loadChurchLogo(){return new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>resolve(null);im.src='kblc-logo.png'})}  
@@ -728,7 +842,8 @@ document.getElementById('shareDevotional').addEventListener('click',shareDevotio
    out.textContent=(BASE+pl).toLocaleString();
   }catch(e){console.log('Downloads counter error:',e)}
  }
- update();setInterval(update,300000);
+ // Defer the multi-page plays total so it cannot delay the devotional content.
+ setTimeout(update,45000);setInterval(update,900000);
 })();
 /* SGE prayer reminder popup shown when the site opens (once per visit) */
 (function(){
