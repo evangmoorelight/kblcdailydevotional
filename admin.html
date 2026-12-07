@@ -29,7 +29,8 @@
 <div class="field"><label for="scripture">Bible scripture / reference</label><input id="scripture" maxlength="180" placeholder="e.g. Ephesians 2:8–9"></div>
 <div class="field"><label for="message">Today's message *</label><textarea id="message" required placeholder="Write the devotional teaching here..."></textarea></div>
 <div class="field"><label for="prayer">Prayer (optional)</label><textarea id="prayer" placeholder="Write the closing prayer here..."></textarea></div>
-<div class="field"><label for="image">Devotional image URL (optional)</label><input id="image" type="url" placeholder="https://..."><div class="hint">Use an image URL that is already publicly accessible online. This field does not upload photos from your phone.</div></div>
+<div class="field"><label for="imageFile">Upload a devotional picture from your phone (optional)</label><input id="imageFile" type="file" accept="image/*" capture="environment"><div class="hint">Choose a photo from your phone. It will be resized, uploaded securely to your website's GitHub repository, and its public URL will be added below. You must be signed in and online.</div><div id="imageUploadStatus" class="status" role="status"></div><img id="imagePreview" alt="Devotional image preview" hidden style="display:none;max-width:100%;max-height:220px;object-fit:contain;border-radius:12px;margin-top:10px"></div>
+<div class="field"><label for="image">Devotional image URL (optional)</label><input id="image" type="url" placeholder="https://..."><div class="hint">You can also paste an image URL instead of uploading a photo.</div></div>
 <div class="actions"><button class="btn secondary" type="button" id="saveDraft">Save on phone</button><button class="btn" type="submit">Save and mark for publishing</button><button class="btn danger" type="button" id="clearForm">Clear form</button></div>
 </form><div class="status" id="status" role="status"></div>
 </section>
@@ -70,6 +71,41 @@ async function adminRequest(url, options={}) {
   if(!response.ok) throw new Error(data.error || ('Request failed ('+response.status+')'));
   return data;
 }
+
+function imageUploadMessage(message, good=false) {
+  const el=$('imageUploadStatus'); el.textContent=message; el.classList.add('show');
+  el.style.background=good?'#e9f8ef':'#edf5ff'; el.style.color=good?'#176b39':'#0758b9';
+}
+async function preparePhoneImage(file) {
+  if(!file || !file.type.startsWith('image/')) throw new Error('Please choose an image file.');
+  if(file.size > 15*1024*1024) throw new Error('Choose an image smaller than 15 MB.');
+  if(!('createImageBitmap' in window)) {
+    if(file.size > 1200*1024) throw new Error('This browser cannot resize the photo. Please choose an image under 1.2 MB.');
+    return {base64:await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=()=>reject(new Error('Could not read this photo.'));reader.readAsDataURL(file)}),mimeType:file.type};
+  }
+  const bitmap=await createImageBitmap(file);
+  const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));
+  const canvas=document.createElement('canvas'); canvas.width=Math.round(bitmap.width*scale); canvas.height=Math.round(bitmap.height*scale);
+  const ctx=canvas.getContext('2d'); ctx.drawImage(bitmap,0,0,canvas.width,canvas.height); bitmap.close();
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.82));
+  if(!blob) throw new Error('Could not prepare this photo.');
+  if(blob.size>3*1024*1024) throw new Error('The resized photo is still too large. Please choose another image.');
+  return {base64:await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=()=>reject(new Error('Could not read the prepared photo.'));reader.readAsDataURL(blob)}),mimeType:'image/jpeg'};
+}
+$('imageFile').addEventListener('change',async()=>{
+  const file=$('imageFile').files[0]; if(!file)return;
+  if(!adminSignedIn){imageUploadMessage('Please sign in securely before uploading a photo.');$('imageFile').value='';return;}
+  const input=$('imageFile');input.disabled=true;imageUploadMessage('Preparing and uploading your photo…');
+  try {
+    const prepared=await preparePhoneImage(file);
+    const result=await adminRequest('/api/admin',{method:'POST',body:JSON.stringify({action:'upload-image',imageBase64:prepared.base64,imageMimeType:prepared.mimeType,originalName:file.name})});
+    $('image').value=result.image_url;
+    $('imagePreview').src=result.image_url;$('imagePreview').hidden=false;$('imagePreview').style.display='block';
+    imageUploadMessage('Photo uploaded successfully and attached to this devotional.',true);
+  } catch(err) { imageUploadMessage(err.message||'Photo upload failed.'); }
+  finally {input.disabled=false;input.value='';}
+});
+$('image').addEventListener('change',()=>{const url=$('image').value.trim();if(url){$('imagePreview').src=url;$('imagePreview').hidden=false;$('imagePreview').style.display='block';}else{$('imagePreview').hidden=true;$('imagePreview').style.display='none';}});
 function authMessage(message, good=false) {
   const el=$('authStatus'); el.textContent=message; el.classList.add('show');
   el.style.background=good?'#e9f8ef':'#edf5ff'; el.style.color=good?'#176b39':'#0758b9';
