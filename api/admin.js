@@ -53,7 +53,7 @@ function parseBody(req) {
   }
   return new Promise((resolve,reject)=>{
     let raw='';
-    req.on('data',chunk=>{raw+=chunk;if(raw.length>1_200_000){reject(new Error('Request is too large.'));req.destroy();}});
+    req.on('data',chunk=>{raw+=chunk;if(raw.length>5_000_000){reject(new Error('Request is too large.'));req.destroy();}});
     req.on('end',()=>{try{resolve(JSON.parse(raw||'{}'));}catch(_){reject(new Error('Invalid JSON request.'));}});
     req.on('error',reject);
   });
@@ -154,6 +154,27 @@ module.exports = async function handler(req,res) {
       return send(res,200,{ok:true,devotionals:live.devotionals},{'Set-Cookie':issueCookie(secret)});
     }
     if(body.action==='logout')return send(res,200,{ok:true},{'Set-Cookie':cookieOptions(0)});
+    if(body.action==='upload-image') {
+      if(!readCookie(req,secret))return send(res,401,{error:'Your session expired. Sign in again.'});
+      const encoded=String(body.imageBase64||'');
+      if(!encoded || encoded.length>4_200_000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(encoded))
+        return send(res,400,{error:'The image is missing or too large. Please try a smaller photo.'});
+      const bytes=Buffer.from(encoded,'base64');
+      if(!bytes.length || bytes.length>3*1024*1024)
+        return send(res,400,{error:'Please upload an image smaller than 3 MB after resizing.'});
+      const mime=String(body.imageMimeType||'');
+      const extensions={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'};
+      const ext=extensions[mime];
+      if(!ext)return send(res,400,{error:'Use a JPG, PNG, WEBP or GIF image.'});
+      const {branch}=repoConfig();
+      const imagePath=(process.env.GITHUB_IMAGE_PATH||'images/devotionals').replace(/^\/+|\/+$/g,'');
+      const filename='kblc-'+Date.now()+'-'+crypto.randomBytes(4).toString('hex')+'.'+ext.toLowerCase();
+      const api=`https://api.github.com/repos/${encodeURIComponent(process.env.GITHUB_OWNER)}/${encodeURIComponent(process.env.GITHUB_REPO)}/contents/${(imagePath+'/'+filename).split('/').map(encodeURIComponent).join('/')}`;
+      const uploaded=await githubRequest(api,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'Upload KBLC devotional image',content:bytes.toString('base64'),branch})});
+      const imageUrl=uploaded.content&&uploaded.content.download_url;
+      if(!imageUrl)throw new Error('GitHub uploaded the image but did not return its public URL.');
+      return send(res,200,{ok:true,image_url:imageUrl});
+    }
     if(body.action==='publish') {
       if(!readCookie(req,secret))return send(res,401,{error:'Your session expired. Sign in again.'});
       const content=validateEntries(body.devotionals);
