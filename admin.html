@@ -5,11 +5,25 @@
 <title>KBLC Devotional Admin</title>
 <style>
 :root{color-scheme:light;--blue:#0758b9;--blue2:#1687ff;--ink:#17283d;--muted:#6d7d91;--line:#dce6f3;--bg:#eef4fc;--card:#fff}*{box-sizing:border-box}body{margin:0;padding:20px 12px 50px;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 50% -10%,#1687ff25,transparent 55%),var(--bg)}.wrap{width:min(760px,100%);margin:auto}.hero{padding:22px;border-radius:24px;color:white;background:linear-gradient(135deg,#061e49,#073b8e 55%,#0878e8);box-shadow:0 16px 35px #052b682b}.hero h1{font-size:clamp(22px,6vw,32px);margin:0 0 7px}.hero p{margin:0;color:#e5f1ff;line-height:1.6;font-size:13px}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:16px;box-shadow:0 8px 24px #143c7810}.card h2{font-size:17px;margin:0 0 14px}.field{margin:13px 0}.field label{display:block;font-size:12px;font-weight:800;margin:0 0 7px}.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px;background:#f8faff;color:var(--ink);font:inherit;font-size:14px;outline:none}.field textarea{min-height:145px;resize:vertical;line-height:1.6}.field input:focus,.field textarea:focus{border-color:var(--blue2);box-shadow:0 0 0 3px #1687ff20}.hint{font-size:11px;color:var(--muted);line-height:1.5}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.btn{border:0;border-radius:12px;padding:12px 15px;font-weight:800;font-size:12px;cursor:pointer;background:linear-gradient(135deg,#073b8e,#1687ff);color:white;min-height:44px}.btn.secondary{background:#e8f2ff;color:#0758b9;border:1px solid #cfe2fa}.btn.danger{background:#fff0f0;color:#a32424;border:1px solid #f1caca}.status{margin-top:12px;padding:11px 13px;border-radius:12px;background:#edf5ff;color:#0758b9;font-size:12px;line-height:1.5;display:none}.status.show{display:block}.entry{padding:13px;border:1px solid var(--line);border-radius:14px;margin:9px 0;background:#f9fbff}.entry strong{display:block;font-size:13px}.entry small{display:block;color:var(--muted);margin:5px 0 10px}.entry-actions{display:flex;gap:8px;flex-wrap:wrap}.entry-actions button{padding:8px 11px;min-height:36px;font-size:11px}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px}.count{font-size:11px;color:var(--muted)}.notice{font-size:12px;line-height:1.65;color:#42536a;background:#fff8e9;border:1px solid #f1dfb8;border-radius:13px;padding:13px;margin-top:14px}.back{display:inline-block;color:white;font-size:12px;font-weight:700;margin-bottom:12px;text-decoration:none}.empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px;font-size:12px} @media(min-width:650px){body{padding-top:32px}.card{padding:22px}}
-#adminLoginBtn[hidden],#adminLogoutBtn[hidden]{display:none}#publishNow:disabled{opacity:.48;cursor:not-allowed}.count{white-space:nowrap}</style>
+#adminLoginBtn[hidden],#adminLogoutBtn[hidden]{display:none}#publishNow:disabled{opacity:.48;cursor:not-allowed}.count{white-space:nowrap}
+/* Requested update: blue-and-white admin theme and circular top logo */
+:root{color-scheme:light;--blue:#0758b9;--blue2:#1687ff;--ink:#17345a;--muted:#627b99;--line:#d7e7fa;--bg:#f4f8ff;--card:#fff}
+body{background:#f4f8ff!important;color:#17345a!important}
+.wrap{width:min(100%,900px)!important}
+.hero{background:linear-gradient(135deg,#063578,#0758b9 55%,#1687ff)!important;color:#fff!important;text-align:center!important;border:1px solid #c9e0ff}
+.hero p{color:#eaf4ff!important}
+.admin-logo{display:block;width:88px;height:88px;margin:0 auto 13px;padding:5px;border-radius:50%;object-fit:contain;background:#fff;border:3px solid #dceeff;box-shadow:0 5px 20px #001e5540}
+.card{background:#fff!important;border-color:#d7e7fa!important}
+.field input,.field textarea{background:#f8fbff!important;border-color:#d7e7fa!important;color:#17345a!important}
+.btn{background:linear-gradient(135deg,#0758b9,#1687ff)!important;color:#fff!important}
+.btn.secondary{background:#eaf3ff!important;color:#0758b9!important;border-color:#cfe2fa!important}
+.status{background:#eaf3ff!important;color:#0758b9!important}
+.back{color:#0758b9!important}
+</style>
 </head>
 <body><main class="wrap">
 <a class="back" href="./index.html">← Back to KBLC website</a>
-<header class="hero"><h1>KBLC Devotional Publishing</h1><p>Write, preview and publish KBLC devotionals directly to your live website with secure administrator access.</p></header>
+<header class="hero"><img class="admin-logo" src="kblc-logo.png" alt="KBLC logo"><h1>KBLC Devotional Publishing</h1><p>Write, preview and publish KBLC devotionals directly to your live website with secure administrator access.</p></header>
 
 <section class="card" id="adminAuthCard">
   <div class="topline"><h2>Secure administrator access</h2><span class="count" id="authState">Checking access…</span></div>
@@ -29,7 +43,7 @@
 <div class="field"><label for="scripture">Bible scripture / reference</label><input id="scripture" maxlength="180" placeholder="e.g. Ephesians 2:8–9"></div>
 <div class="field"><label for="message">Today's message *</label><textarea id="message" required placeholder="Write the devotional teaching here..."></textarea></div>
 <div class="field"><label for="prayer">Prayer (optional)</label><textarea id="prayer" placeholder="Write the closing prayer here..."></textarea></div>
-<div class="field"><label for="imageFile">Upload a devotional picture from your phone (optional)</label><input id="imageFile" type="file" accept="image/*" capture="environment"><div class="hint">Choose a photo from your phone. It will be resized, uploaded securely to your website's GitHub repository, and its public URL will be added below. You must be signed in and online.</div><div id="imageUploadStatus" class="status" role="status"></div><img id="imagePreview" alt="Devotional image preview" hidden style="display:none;max-width:100%;max-height:220px;object-fit:contain;border-radius:12px;margin-top:10px"></div>
+<div class="field"><label for="imageFile">Upload a devotional picture from your phone (optional)</label><input id="imageFile" type="file" accept="image/*"><div class="hint">Choose a photo from your phone. It will be resized, uploaded securely to your website's GitHub repository, and its public URL will be added below. You must be signed in and online.</div><div id="imageUploadStatus" class="status" role="status"></div><img id="imagePreview" alt="Devotional image preview" hidden style="display:none;max-width:100%;max-height:220px;object-fit:contain;border-radius:12px;margin-top:10px"></div>
 <div class="field"><label for="image">Devotional image URL (optional)</label><input id="image" type="url" placeholder="https://..."><div class="hint">You can also paste an image URL instead of uploading a photo.</div></div>
 <div class="actions"><button class="btn secondary" type="button" id="saveDraft">Save on phone</button><button class="btn" type="submit">Save and mark for publishing</button><button class="btn danger" type="button" id="clearForm">Clear form</button></div>
 </form><div class="status" id="status" role="status"></div>

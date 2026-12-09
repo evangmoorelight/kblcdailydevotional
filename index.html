@@ -418,6 +418,14 @@ footer{color:var(--muted)!important}
 
 /* Direct text devotional mode: no Spreaker audio player is used. */
 #customPlayer,#spreakerFallback,.player-column .player{display:none!important}
+
+/* Requested update: full-width devotional reading layout */
+.container{width:100%!important;max-width:none!important;margin:0 auto!important}
+#dailyDevotional{width:100%!important;max-width:none!important}
+#dailyDevotional .devotional-layout{width:100%!important;max-width:none!important}
+#dailyDevotional .reading-column{width:100%!important;max-width:none!important;padding-left:clamp(18px,5vw,72px)!important;padding-right:clamp(18px,5vw,72px)!important}
+#dailyDevotional .book,#dailyDevotional .book-page{width:100%!important;max-width:none!important}
+@media(min-width:761px){#dailyDevotional .reading-column{align-self:stretch!important}}
 </style>  
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="kblc-logo.png">
