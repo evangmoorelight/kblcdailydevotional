@@ -42,6 +42,15 @@ body{padding:14px 12px 42px!important;background:radial-gradient(circle at 8% 0%
 @media(min-width:700px){.side-menu{inset:18px auto 18px 18px}.app-topbar{margin-bottom:14px}}
 @media(prefers-reduced-motion:reduce){.side-menu{transition:none}}
 
+
+/* Secure entry gate: show only the sign-in panel before authentication. */
+body:not(.admin-unlocked) .wrap > :not(#adminAuthCard){display:none!important}
+body:not(.admin-unlocked) #sideMenu,body:not(.admin-unlocked) #menuBackdrop{display:none!important}
+#adminAuthCard{max-width:520px;margin:9vh auto 0;background:#ffffffdf!important;border:1px solid #ffffff!important;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 24px 70px #123c7020!important}
+.admin-identity{display:none;margin-left:auto;padding:8px 12px;border:1px solid #ffffffb8;border-radius:13px;background:#ffffffa8;color:#0758b9;font-size:11px;font-weight:800;max-width:48%;overflow-wrap:anywhere}
+body.admin-unlocked .admin-identity{display:block}
+body:not(.admin-unlocked) .app-topbar{display:none!important}
+
 </style>
 </head>
 <body>
@@ -58,12 +67,13 @@ body{padding:14px 12px 42px!important;background:radial-gradient(circle at 8% 0%
   <p class="menu-foot">KBLC Daily Devotional</p>
 </aside>
 <main class="wrap">
-<div class="app-topbar"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open side menu" aria-expanded="false"><span></span><span></span><span></span></button><span class="topbar-label">KBLC ADMIN</span><a class="back" href="./index.html">View website ↗</a></div>
+<div class="app-topbar"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open side menu" aria-expanded="false"><span></span><span></span><span></span></button><span class="topbar-label">KBLC ADMIN</span><span class="admin-identity" id="adminIdentity"></span><a class="back" href="./index.html">View website ↗</a></div>
 <header class="hero"><img class="admin-logo" src="kblc-logo.png" alt="KBLC logo"><h1>KBLC Devotional Publishing</h1><p>Write, preview and publish KBLC devotionals directly to your live website with secure administrator access.</p></header>
 
 <section class="card" id="adminAuthCard">
   <div class="topline"><h2>Secure administrator access</h2><span class="count" id="authState">Checking access…</span></div>
   <form id="adminLoginForm">
+    <div class="field"><label for="adminName">Administrator name</label><input id="adminName" type="text" autocomplete="name" maxlength="60" required placeholder="Enter your name"></div>
     <div class="field"><label for="adminPassword">Administrator password</label><input id="adminPassword" type="password" autocomplete="current-password" minlength="16" required placeholder="Enter your secure admin password"></div>
     <div class="actions"><button class="btn" type="submit" id="adminLoginBtn">Sign in</button><button class="btn secondary" type="button" id="adminLogoutBtn" hidden>Sign out</button></div>
   </form>
@@ -161,14 +171,21 @@ function authMessage(message, good=false) {
   const el=$('authStatus'); el.textContent=message; el.classList.add('show');
   el.style.background=good?'#e9f8ef':'#edf5ff'; el.style.color=good?'#176b39':'#0758b9';
 }
-function setAdminState(signedIn) {
+function setAdminState(signedIn, adminName='') {
   adminSignedIn=!!signedIn;
-  $('authState').textContent=adminSignedIn?'Signed in securely':'Not signed in';
+  document.body.classList.toggle('admin-unlocked',adminSignedIn);
+  $('authState').textContent=adminSignedIn?'Signed in securely':'Sign in required';
   $('adminLoginBtn').hidden=adminSignedIn;
+  $('adminName').disabled=adminSignedIn;
   $('adminPassword').disabled=adminSignedIn;
   $('adminLogoutBtn').hidden=!adminSignedIn;
   $('publishNow').disabled=!adminSignedIn;
-  if(adminSignedIn) authMessage('Administrator session active. Direct publishing is available.',true);
+  if(adminSignedIn){
+    const name=adminName || sessionStorage.getItem('kblcAdminName') || 'Administrator';
+    $('adminIdentity').textContent='Signed in: '+name;
+    $('adminName').value=name;
+    authMessage('Welcome, '+name+'. Administrator session active.',true);
+  } else { $('adminIdentity').textContent=''; $('adminName').disabled=false; $('adminPassword').disabled=false; }
 }
 async function mergeRemoteEntries(remote) {
   const local=await all();
@@ -187,24 +204,23 @@ async function mergeRemoteEntries(remote) {
   await refresh();
 }
 async function checkAdminSession() {
-  try {
-    const data=await adminRequest('/api/admin?mode=load',{method:'GET',headers:{}});
-    setAdminState(true);
-    await mergeRemoteEntries(data.devotionals||[]);
-  } catch (_) {
-    setAdminState(false);
-    $('authState').textContent='Sign in required';
-  }
+  // A server session alone does not bypass the name-and-password entry screen.
+  // The name is kept only for this browser tab/session.
+  setAdminState(false);
+  $('authState').textContent='Enter your name and password';
 }
 $('adminLoginForm').addEventListener('submit',async e=>{
   e.preventDefault();
   const password=$('adminPassword').value;
+  const adminName=$('adminName').value.trim();
+  if(!adminName){authMessage('Please enter your administrator name.');$('adminName').focus();return;}
   if(!password) return;
   $('adminLoginBtn').disabled=true;
   try {
     const data=await adminRequest('/api/admin',{method:'POST',body:JSON.stringify({action:'login',password})});
     $('adminPassword').value='';
-    setAdminState(true);
+    sessionStorage.setItem('kblcAdminName',adminName);
+    setAdminState(true,adminName);
     await mergeRemoteEntries(data.devotionals||[]);
     authMessage('Signed in. Your published website entries have been loaded.',true);
   } catch(err) {
@@ -214,6 +230,7 @@ $('adminLoginForm').addEventListener('submit',async e=>{
 });
 $('adminLogoutBtn').addEventListener('click',async()=>{
   try { await adminRequest('/api/admin',{method:'POST',body:JSON.stringify({action:'logout'})}); } catch (_) {}
+  sessionStorage.removeItem('kblcAdminName');
   setAdminState(false); authMessage('You have signed out.');
 });
 $('publishNow').addEventListener('click',async()=>{
