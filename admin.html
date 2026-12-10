@@ -19,10 +19,46 @@ body{background:#f4f8ff!important;color:#17345a!important}
 .btn.secondary{background:#eaf3ff!important;color:#0758b9!important;border-color:#cfe2fa!important}
 .status{background:#eaf3ff!important;color:#0758b9!important}
 .back{color:#0758b9!important}
+
+/* Modern glass mobile-app navigation and collapsible cards */
+body{padding:14px 12px 42px!important;background:radial-gradient(circle at 8% 0%,#8bc5ff55,transparent 34%),radial-gradient(circle at 95% 15%,#b5d7ff66,transparent 30%),#edf4ff!important}
+.wrap{width:min(100%,900px)!important}
+.app-topbar{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:8px 4px}
+.menu-toggle{width:44px;height:44px;border:1px solid #ffffffb8;border-radius:15px;background:#ffffffa8;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 8px 24px #174b8a18;display:grid;align-content:center;justify-items:center;gap:5px;cursor:pointer}
+.menu-toggle span{display:block;width:19px;height:2px;border-radius:4px;background:#0758b9}
+.topbar-label{font-size:11px;font-weight:900;letter-spacing:1.5px;color:#0758b9}
+.app-topbar .back{margin:0 0 0 auto;padding:10px 13px;border-radius:13px;background:#ffffffa8;border:1px solid #ffffffc9;color:#0758b9!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.side-menu{position:fixed;z-index:1002;inset:12px auto 12px 12px;width:min(82vw,310px);padding:20px 15px;border:1px solid #ffffffb8;border-radius:27px;background:linear-gradient(145deg,#ffffffdf,#e9f3ffcb);backdrop-filter:blur(28px) saturate(155%);-webkit-backdrop-filter:blur(28px) saturate(155%);box-shadow:0 22px 65px #082c5a35;transform:translateX(calc(-100% - 24px));transition:transform .28s ease;display:flex;flex-direction:column}
+.side-menu.open{transform:translateX(0)}
+.menu-backdrop{position:fixed;z-index:1001;inset:0;background:#09264b55;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.menu-brand{display:flex;align-items:center;gap:12px;padding:8px 7px 22px;border-bottom:1px solid #b8d3f566}
+.menu-mark{width:43px;height:43px;border-radius:15px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:20px;background:linear-gradient(135deg,#063578,#1687ff);box-shadow:0 7px 18px #0758b933}
+.menu-brand strong,.menu-brand small{display:block}.menu-brand strong{font-size:14px;color:#12345b}.menu-brand small{font-size:10px;color:#66809f;margin-top:3px}
+.menu-links{display:grid;gap:8px;padding-top:20px}.menu-links a{display:flex;align-items:center;gap:12px;padding:13px 12px;border-radius:14px;text-decoration:none;color:#21466f;font-size:13px;font-weight:750}.menu-links a:active,.menu-links a:hover{background:#ffffffb8;color:#0758b9}.menu-links a span{width:22px;text-align:center;font-size:17px;color:#1687ff}
+.menu-foot{margin:auto 8px 4px;color:#7a91ad;font-size:10px;letter-spacing:.5px}
+.card{position:relative;background:#ffffffd9!important;border:1px solid #ffffff!important;border-radius:23px!important;box-shadow:0 12px 34px #174b8a12, inset 0 1px 0 #ffffff!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:17px!important}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px}.card-head h2{margin:0!important}.card-minimize{flex:0 0 auto;border:1px solid #cfe2fa;background:#edf5ff;color:#0758b9;border-radius:11px;min-width:38px;height:34px;font-size:18px;font-weight:800;cursor:pointer}.card.is-minimized .card-body{display:none}.card.is-minimized{padding-bottom:14px!important}
+.card-body{padding-top:13px}.hero{border-radius:26px!important;box-shadow:0 18px 40px #06357825!important}
+@media(min-width:700px){.side-menu{inset:18px auto 18px 18px}.app-topbar{margin-bottom:14px}}
+@media(prefers-reduced-motion:reduce){.side-menu{transition:none}}
+
 </style>
 </head>
-<body><main class="wrap">
-<a class="back" href="./index.html">← Back to KBLC website</a>
+<body>
+<div class="menu-backdrop" id="menuBackdrop" hidden></div>
+<aside class="side-menu" id="sideMenu" aria-label="Admin navigation" aria-hidden="true">
+  <div class="menu-brand"><span class="menu-mark">K</span><div><strong>KBLC Admin</strong><small>Devotional workspace</small></div></div>
+  <nav class="menu-links">
+    <a href="#adminAuthCard" data-menu-link><span>◉</span> Administrator access</a>
+    <a href="#writeCard" data-menu-link><span>✎</span> Write devotional</a>
+    <a href="#libraryCard" data-menu-link><span>▤</span> Phone library</a>
+    <a href="#backupCard" data-menu-link><span>⇩</span> Backup & import</a>
+    <a href="./index.html"><span>⌂</span> View website</a>
+  </nav>
+  <p class="menu-foot">KBLC Daily Devotional</p>
+</aside>
+<main class="wrap">
+<div class="app-topbar"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open side menu" aria-expanded="false"><span></span><span></span><span></span></button><span class="topbar-label">KBLC ADMIN</span><a class="back" href="./index.html">View website ↗</a></div>
 <header class="hero"><img class="admin-logo" src="kblc-logo.png" alt="KBLC logo"><h1>KBLC Devotional Publishing</h1><p>Write, preview and publish KBLC devotionals directly to your live website with secure administrator access.</p></header>
 
 <section class="card" id="adminAuthCard">
@@ -35,7 +71,7 @@ body{background:#f4f8ff!important;color:#17345a!important}
   <p class="hint">Publishing access is protected by a server-side session. Your GitHub publishing token is never sent to this page.</p>
 </section>
 
-<section class="card">
+<section class="card" id="writeCard">
 <h2 id="formHeading">Write a devotional</h2>
 <form id="devotionalForm">
 <div class="field"><label for="title">Devotional title *</label><input id="title" maxlength="160" required placeholder="e.g. Walking in God's Grace"></div>
@@ -48,8 +84,9 @@ body{background:#f4f8ff!important;color:#17345a!important}
 <div class="actions"><button class="btn secondary" type="button" id="saveDraft">Save on phone</button><button class="btn" type="submit">Save and mark for publishing</button><button class="btn danger" type="button" id="clearForm">Clear form</button></div>
 </form><div class="status" id="status" role="status"></div>
 </section>
-<section class="card"><div class="topline"><h2>Your phone library</h2><span class="count" id="count">0 devotionals</span></div><div class="hint">Drafts and published entries saved in this browser on this phone. Export a backup regularly.</div><div id="entries" style="margin-top:12px"><div class="empty">Loading your library…</div></div></section>
-<section class="card"><h2>Publish and backup</h2><p class="hint">Mark the entries you want public, then publish directly to the connected GitHub repository. Vercel will deploy the commit automatically.</p><div class="actions"><button class="btn" id="publishNow" type="button" disabled>Publish directly to live website</button><button class="btn secondary" id="importLegacy" type="button">Import existing Spreaker text archive (one-time)</button><button class="btn secondary" id="exportPublic" type="button">Export website JSON backup</button><button class="btn secondary" id="backupAll" type="button">Download full phone backup</button><label class="btn secondary" for="restoreFile" style="display:inline-flex;align-items:center;cursor:pointer">Restore backup</label><input id="restoreFile" type="file" accept="application/json,.json" hidden></div><div class="status" id="exportStatus" role="status"></div><div class="notice"><b>Direct publishing:</b> Sign in above, then tap “Publish directly to live website”. The secure Vercel API writes <code>devotionals.json</code> to GitHub; Vercel deploys the new commit. Keep the JSON backup button for safekeeping.</div></section>
+<section class="card" id="libraryCard"><div class="topline"><h2>Your phone library</h2><span class="count" id="count">0 devotionals</span></div><div class="hint">Drafts and published entries saved in this browser on this phone. Export a backup regularly.</div><div id="entries" style="margin-top:12px"><div class="empty">Loading your library…</div></div></section>
+<section class="card" id="publishCard" hidden aria-hidden="true"><h2>Publish and backup</h2><p class="hint">Direct publishing controls are kept available internally.</p><button class="btn" id="publishNow" type="button" disabled>Publish directly to live website</button></section>
+<section class="card" id="backupCard"><h2>Backup and import</h2><p class="hint">Import older devotional text or create and restore backups of your phone library.</p><div class="actions"><button class="btn secondary" id="importLegacy" type="button">Import existing Spreaker text archive (one-time)</button><button class="btn secondary" id="exportPublic" type="button">Export website JSON backup</button><button class="btn secondary" id="backupAll" type="button">Download full phone backup</button><label class="btn secondary" for="restoreFile" style="display:inline-flex;align-items:center;cursor:pointer">Restore backup</label><input id="restoreFile" type="file" accept="application/json,.json" hidden></div><div class="status" id="exportStatus" role="status"></div></section>
 </main>
 <script>
 (()=>{
@@ -198,4 +235,27 @@ $('publishNow').addEventListener('click',async()=>{
 async function init(){if(!('indexedDB'in window)){showStatus('This browser does not support local phone storage. Please use Chrome on Android.');return}db=await openDB();entries=await all();if(!entries.length){try{const r=await fetch('./devotionals.json',{cache:'no-store'});if(r.ok){const d=await r.json(),arr=Array.isArray(d)?d:(d.devotionals||[]);for(const item of arr)if(item&&item.id)await tx('readwrite',s=>s.put({...item,published:item.published!==false}))}}catch(e){/* first install or offline: start with an empty library */}}await refresh(); await checkAdminSession()}
 init().catch(e=>showStatus('Phone storage could not be opened: '+e.message));
 })();
-</script></body></html>
+</script>
+<script>
+(()=>{
+ const menu=document.getElementById('sideMenu'),backdrop=document.getElementById('menuBackdrop'),toggle=document.getElementById('menuToggle');
+ if(!menu||!backdrop||!toggle)return;
+ function setMenu(open){menu.classList.toggle('open',open);menu.setAttribute('aria-hidden',String(!open));toggle.setAttribute('aria-expanded',String(open));backdrop.hidden=!open;document.body.style.overflow=open?'hidden':'';}
+ toggle.addEventListener('click',()=>setMenu(!menu.classList.contains('open')));
+ backdrop.addEventListener('click',()=>setMenu(false));
+ menu.querySelectorAll('[data-menu-link]').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+ document.querySelectorAll('main .card:not([hidden])').forEach((card,index)=>{
+   const first=card.firstElementChild;if(!first)return;
+   const head=document.createElement('div');head.className='card-head';
+   card.insertBefore(head,first);head.appendChild(first);
+   const body=document.createElement('div');body.className='card-body';
+   while(head.nextSibling){body.appendChild(head.nextSibling)}
+   card.appendChild(body);
+   const btn=document.createElement('button');btn.type='button';btn.className='card-minimize';btn.textContent='−';btn.setAttribute('aria-label','Minimize card');btn.setAttribute('aria-expanded','true');
+   btn.addEventListener('click',()=>{const minimized=card.classList.toggle('is-minimized');btn.textContent=minimized?'+':'−';btn.setAttribute('aria-expanded',String(!minimized));btn.setAttribute('aria-label',minimized?'Expand card':'Minimize card')});
+   head.appendChild(btn);
+ });
+})();
+</script>
+</body></html>
