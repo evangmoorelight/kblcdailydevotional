@@ -49,7 +49,30 @@ body:not(.admin-unlocked) #sideMenu,body:not(.admin-unlocked) #menuBackdrop{disp
 #adminAuthCard{max-width:520px;margin:9vh auto 0;background:#ffffffdf!important;border:1px solid #ffffff!important;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 24px 70px #123c7020!important}
 .admin-identity{display:none;margin-left:auto;padding:8px 12px;border:1px solid #ffffffb8;border-radius:13px;background:#ffffffa8;color:#0758b9;font-size:11px;font-weight:800;max-width:48%;overflow-wrap:anywhere}
 body.admin-unlocked .admin-identity{display:block}
+body.admin-unlocked #adminAuthCard{display:none!important}
 body:not(.admin-unlocked) .app-topbar{display:none!important}
+
+/* Dark mode for the authenticated admin workspace. */
+body.dark-mode{background:radial-gradient(circle at 8% 0%,#17365b 0%,transparent 34%),radial-gradient(circle at 95% 15%,#162b49 0%,transparent 30%),#0b1422!important;color:#e7eef9!important}
+body.dark-mode .hero{background:linear-gradient(135deg,#071629,#102d50 55%,#174d7c)!important;border-color:#29496b!important}
+body.dark-mode .card{background:#142338ee!important;border-color:#29415e!important;color:#e7eef9!important;box-shadow:0 12px 34px #0006,inset 0 1px 0 #ffffff0a!important}
+body.dark-mode .card h2,body.dark-mode .card p,body.dark-mode .card label,body.dark-mode .topbar-label{color:#e7eef9!important}
+body.dark-mode .hint,body.dark-mode .count,body.dark-mode .entry small{color:#a9bad0!important}
+body.dark-mode .field input,body.dark-mode .field textarea{background:#0c1929!important;border-color:#35506f!important;color:#edf4ff!important}
+body.dark-mode .entry{background:#0e1d30!important;border-color:#304966!important}
+body.dark-mode .btn.secondary,body.dark-mode .card-minimize{background:#203a59!important;color:#dcecff!important;border-color:#3c5b7e!important}
+body.dark-mode .btn.danger{background:#48252d!important;color:#ffdce1!important;border-color:#74404a!important}
+body.dark-mode .status{background:#203a59!important;color:#dcecff!important}
+body.dark-mode .notice{background:#3b3322!important;color:#f5e7c5!important;border-color:#665431!important}
+body.dark-mode .empty{color:#a9bad0!important;border-color:#35506f!important}
+body.dark-mode .app-topbar .back,body.dark-mode .admin-identity,body.dark-mode .menu-toggle{background:#1b3049!important;color:#e4efff!important;border-color:#35506f!important}
+body.dark-mode .menu-toggle span{background:#e4efff!important}
+body.dark-mode .side-menu{background:linear-gradient(145deg,#172b43f2,#0e1c2df2)!important;border-color:#35506f!important}
+body.dark-mode .menu-brand strong,body.dark-mode .menu-links a{color:#e4efff!important}
+body.dark-mode .menu-brand small,body.dark-mode .menu-foot{color:#a9bad0!important}
+body.dark-mode .menu-links a:hover{background:#294563!important}
+#themeToggle{white-space:nowrap;min-height:40px;padding:9px 11px}
+@media(max-width:520px){.app-topbar{flex-wrap:wrap}.admin-identity{max-width:100%}.app-topbar .back{margin-left:auto}}
 
 </style>
 </head>
@@ -58,7 +81,6 @@ body:not(.admin-unlocked) .app-topbar{display:none!important}
 <aside class="side-menu" id="sideMenu" aria-label="Admin navigation" aria-hidden="true">
   <div class="menu-brand"><span class="menu-mark">K</span><div><strong>KBLC Admin</strong><small>Devotional workspace</small></div></div>
   <nav class="menu-links">
-    <a href="#adminAuthCard" data-menu-link><span>◉</span> Administrator access</a>
     <a href="#writeCard" data-menu-link><span>✎</span> Write devotional</a>
     <a href="#libraryCard" data-menu-link><span>▤</span> Phone library</a>
     <a href="#backupCard" data-menu-link><span>⇩</span> Backup & import</a>
@@ -67,7 +89,7 @@ body:not(.admin-unlocked) .app-topbar{display:none!important}
   <p class="menu-foot">KBLC Daily Devotional</p>
 </aside>
 <main class="wrap">
-<div class="app-topbar"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open side menu" aria-expanded="false"><span></span><span></span><span></span></button><span class="topbar-label">KBLC ADMIN</span><span class="admin-identity" id="adminIdentity"></span><a class="back" href="./index.html">View website ↗</a></div>
+<div class="app-topbar"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open side menu" aria-expanded="false"><span></span><span></span><span></span></button><span class="topbar-label">KBLC ADMIN</span><span class="admin-identity" id="adminIdentity"></span><button class="btn secondary" id="themeToggle" type="button" aria-pressed="false">🌙 Dark mode</button><a class="back" href="./index.html">View website ↗</a></div>
 <header class="hero"><img class="admin-logo" src="kblc-logo.png" alt="KBLC logo"><h1>KBLC Devotional Publishing</h1><p>Write, preview and publish KBLC devotionals directly to your live website with secure administrator access.</p></header>
 
 <section class="card" id="adminAuthCard">
@@ -256,20 +278,27 @@ init().catch(e=>showStatus('Phone storage could not be opened: '+e.message));
 <script>
 (()=>{
  const menu=document.getElementById('sideMenu'),backdrop=document.getElementById('menuBackdrop'),toggle=document.getElementById('menuToggle');
+ const themeToggle=document.getElementById('themeToggle');
+ const savedTheme=localStorage.getItem('kblcAdminTheme');
+ if(savedTheme==='dark')document.body.classList.add('dark-mode');
+ function updateThemeButton(){if(!themeToggle)return;const dark=document.body.classList.contains('dark-mode');themeToggle.textContent=dark?'☀️ Light mode':'🌙 Dark mode';themeToggle.setAttribute('aria-pressed',String(dark));}
+ updateThemeButton();
+ if(themeToggle)themeToggle.addEventListener('click',()=>{const dark=document.body.classList.toggle('dark-mode');localStorage.setItem('kblcAdminTheme',dark?'dark':'light');updateThemeButton();});
  if(!menu||!backdrop||!toggle)return;
  function setMenu(open){menu.classList.toggle('open',open);menu.setAttribute('aria-hidden',String(!open));toggle.setAttribute('aria-expanded',String(open));backdrop.hidden=!open;document.body.style.overflow=open?'hidden':'';}
  toggle.addEventListener('click',()=>setMenu(!menu.classList.contains('open')));
  backdrop.addEventListener('click',()=>setMenu(false));
  menu.querySelectorAll('[data-menu-link]').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
  document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
- document.querySelectorAll('main .card:not([hidden])').forEach((card,index)=>{
+ document.querySelectorAll('main .card:not([hidden]):not(#adminAuthCard)').forEach((card,index)=>{
    const first=card.firstElementChild;if(!first)return;
    const head=document.createElement('div');head.className='card-head';
    card.insertBefore(head,first);head.appendChild(first);
    const body=document.createElement('div');body.className='card-body';
    while(head.nextSibling){body.appendChild(head.nextSibling)}
    card.appendChild(body);
-   const btn=document.createElement('button');btn.type='button';btn.className='card-minimize';btn.textContent='−';btn.setAttribute('aria-label','Minimize card');btn.setAttribute('aria-expanded','true');
+   const btn=document.createElement('button');btn.type='button';btn.className='card-minimize';btn.textContent='+';btn.setAttribute('aria-label','Expand card');btn.setAttribute('aria-expanded','false');
+   card.classList.add('is-minimized');
    btn.addEventListener('click',()=>{const minimized=card.classList.toggle('is-minimized');btn.textContent=minimized?'+':'−';btn.setAttribute('aria-expanded',String(!minimized));btn.setAttribute('aria-label',minimized?'Expand card':'Minimize card')});
    head.appendChild(btn);
  });
