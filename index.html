@@ -419,13 +419,19 @@ footer{color:var(--muted)!important}
 /* Direct text devotional mode: no Spreaker audio player is used. */
 #customPlayer,#spreakerFallback,.player-column .player{display:none!important}
 
-/* Requested update: full-width devotional reading layout */
-.container{width:100%!important;max-width:none!important;margin:0 auto!important}
-#dailyDevotional{width:100%!important;max-width:none!important}
-#dailyDevotional .devotional-layout{width:100%!important;max-width:none!important}
-#dailyDevotional .reading-column{width:100%!important;max-width:none!important;padding-left:clamp(18px,5vw,72px)!important;padding-right:clamp(18px,5vw,72px)!important}
-#dailyDevotional .book,#dailyDevotional .book-page{width:100%!important;max-width:none!important}
-@media(min-width:761px){#dailyDevotional .reading-column{align-self:stretch!important}}
+/* Compact top controls: keep Play and new-devotional alerts near the page top. */
+.top-quick-actions{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;width:100%!important;max-width:760px!important;margin:8px auto 12px!important;padding:0 12px!important;box-sizing:border-box!important}
+.top-quick-actions .readaloud-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;width:auto!important;min-width:76px!important;min-height:36px!important;margin:0!important;padding:7px 12px!important;border:1px solid #b9d6f8!important;border-radius:11px!important;background:linear-gradient(120deg,#0758b9,#1687ff)!important;color:#fff!important;font-size:12px!important;line-height:1!important;gap:6px!important;box-shadow:0 4px 10px rgba(7,88,185,.14)!important}
+.top-quick-actions .readaloud-btn .icon{width:15px!important;height:15px!important}
+.top-quick-actions .new-episode-alert{position:static!important;right:auto!important;bottom:auto!important;z-index:1!important;display:none;flex:1 1 auto!important;width:auto!important;min-width:0!important;margin:0!important;padding:8px 10px!important;border-radius:12px!important;box-shadow:0 5px 14px rgba(5,55,125,.12)!important;gap:8px!important}
+.top-quick-actions .new-episode-alert.show{display:flex!important;align-items:center!important;justify-content:space-between!important;animation:alertIn .2s ease}
+.top-quick-actions .alert-top{gap:7px!important;min-width:0!important;flex:1 1 auto!important}
+.top-quick-actions .alert-icon{width:28px!important;height:28px!important;flex:0 0 28px!important;border-radius:9px!important;font-size:13px!important}
+.top-quick-actions .alert-label{font-size:8px!important;line-height:1.2!important}
+.top-quick-actions .alert-title{font-size:9px!important;line-height:1.25!important;margin-top:2px!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+.top-quick-actions .alert-close{font-size:13px!important;padding:2px 4px!important}
+.top-quick-actions .alert-open{flex:0 0 auto!important;width:auto!important;margin:0!important;padding:7px 9px!important;border-radius:8px!important;font-size:9px!important;white-space:nowrap!important;box-shadow:none!important}
+@media(max-width:420px){.top-quick-actions{gap:7px!important;padding:0 8px!important}.top-quick-actions .readaloud-btn{min-width:68px!important;padding:7px 9px!important;font-size:11px!important}.top-quick-actions .new-episode-alert{padding:7px!important}.top-quick-actions .alert-title{font-size:8px!important}.top-quick-actions .alert-open{padding:7px!important;font-size:8px!important}}
 </style>  
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="kblc-logo.png">
@@ -435,22 +441,6 @@ footer{color:var(--muted)!important}
 (function(w,d,s,id){if(typeof(w.webpushr)!=='undefined')return;w.webpushr=w.webpushr||function(){(w.webpushr.q=w.webpushr.q||[]).push(arguments)};var js,fjs=d.getElementsByTagName(s)[0];js=d.createElement(s);js.id=id;js.async=1;js.src="https://cdn.webpushr.com/app.min.js";fjs.parentNode.appendChild(js);}(window,document,'script','webpushr-jssdk'));
 webpushr('setup',{'key':'BBSZo9PZPh4TH0kG-wOFDHn4nljCWkgfZUYmh8DT1ns7mQHd63C7yXw6sWccqTUoOZ5cAWx2sHP-L-zGnsbbHXc'});
 </script>
-
-<style id="kblc-plain-full-width-devotional">
-/* Plain, full-width devotional text: no card/book container. */
-.container{width:100%!important;max-width:none!important;margin:0!important}
-#dailyDevotional{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0 0 30px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
-#dailyDevotional .devotional-layout{display:block!important;width:100%!important;max-width:none!important;margin:0!important}
-#dailyDevotional .reading-column{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding-left:clamp(16px,4vw,64px)!important;padding-right:clamp(16px,4vw,64px)!important;align-self:stretch!important}
-#dailyDevotional .book{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
-#dailyDevotional .book:before,#dailyDevotional .book:after,#dailyDevotional .book-ribbon{display:none!important}
-#dailyDevotional .book-page{display:block!important;width:100%!important;max-width:none!important;min-height:0!important;margin:0!important;padding:8px 0 24px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:var(--text,#172536)!important;font-family:Georgia,'Times New Roman',serif!important;font-size:clamp(16px,1.7vw,20px)!important;line-height:1.85!important}
-#dailyDevotional .book-page p{display:block!important;width:100%!important;margin:0 0 18px!important;text-align:justify!important;text-align-last:auto!important;text-justify:inter-word!important;line-height:1.85!important;overflow-wrap:anywhere!important;hyphens:auto!important}
-#dailyDevotional .book-page blockquote.verse,#dailyDevotional .book-page .verse{background:transparent!important;border:0!important;border-left:3px solid #1687ff!important;border-radius:0!important;padding:4px 0 4px 14px!important;text-align:left!important}
-#dailyDevotional .book-page .prayer-section,#dailyDevotional .book-page .confession-section{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;text-align:justify!important}
-#dailyDevotional .book-page .prayer-section p,#dailyDevotional .book-page .confession-section p{text-align:justify!important}
-@media(min-width:761px){#dailyDevotional .reading-column{padding-left:clamp(32px,6vw,100px)!important;padding-right:clamp(32px,6vw,100px)!important}}
-</style>
 </head>  
 <body class="splash-active">  
 <div id="splash"><img class="splash-logo" src="kblc-logo.png" alt="KBLC Logo"><div class="splash-title">KBLC <span>DAILY DEVOTIONAL</span></div><div class="splash-subtitle">Read • Reflect • Pray • Grow</div><div class="splash-bar"></div></div>  
@@ -478,7 +468,8 @@ webpushr('setup',{'key':'BBSZo9PZPh4TH0kG-wOFDHn4nljCWkgfZUYmh8DT1ns7mQHd63C7yXw
   <section class="card" id="allDevotionals" aria-label="Previous devotionals"><div class="episodes-head"><div><h3>All Devotionals</h3><div style="color:var(--muted);font-size:10px;margin-top:5px">Explore previous messages</div></div><button class="minimize-btn" id="minimizeBtn" aria-label="Minimize devotionals" title="Minimize">−</button></div><div id="devotionalContent"><div class="search-box"><input type="search" id="episodeSearch" placeholder="Search devotionals by title..." autocomplete="off"><span class="search-icon"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg></span></div><div id="list">Loading devotional list...</div></div></section>
   <div class="menu-footer"><div class="menu-footer-card"><strong>Welcome to KBLC</strong><p>Grow in God's Word every day. Listen, reflect, pray and keep your faith alive.</p><button class="pwa-install-btn" id="installAppBtn" type="button">Install KBLC App</button></div><div class="menu-footer-copy">© <span id="menuYear"></span> Kingdom Builders Lovelife Church INC.<br><a href="admin.html" style="color:inherit;text-decoration:underline">Devotional Admin</a></div></div>  
 </aside>  
-<main class="container">  
+<main class="container">
+  <div class="top-quick-actions" aria-label="Quick devotional controls"><button class="notification-btn readaloud-btn" id="readAloudBtn" type="button"><svg class="icon" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4zM16 9.5a4 4 0 0 1 0 5M18.5 7a7.5 7.5 0 0 1 0 10"/></svg><span>Play</span></button><div class="new-episode-alert" id="newEpisodeAlert"><div class="alert-top"><div class="alert-icon">🔔</div><div class="alert-text"><div class="alert-label">New Devotional</div><div class="alert-title" id="newEpisodeTitle">New KBLC Daily Devotional available</div></div><button class="alert-close" id="closeEpisodeAlert" aria-label="Close">✕</button></div><button class="alert-open" id="openNewEpisode">Listen Now</button></div></div>  
   <section class="church-masthead" aria-label="Kingdom Builders Lovelife Church">  
     <div class="logo-stage" id="logoStage"><canvas id="logoViz" aria-hidden="true"></canvas><span class="logo-ring r1"></span><span class="logo-ring r2"></span><div class="church-logo-glow"><img src="kblc-logo.png" alt="Kingdom Builders Lovelife Church logo"></div></div>  
     <div class="church-name notranslate" translate="no">KINGDOM BUILDERS<br>LOVELIFE CHURCH INC.</div>  
@@ -508,7 +499,7 @@ webpushr('setup',{'key':'BBSZo9PZPh4TH0kG-wOFDHn4nljCWkgfZUYmh8DT1ns7mQHd63C7yXw
     <h1>TODAY'S RHEMA<br><span>WORD</span></h1>  
     <p>Welcome to KBLC Daily Devotional. Take a moment each day to listen, read, reflect and grow in God's Word.</p>  
     <div class="hero-bottom"><a href="#dailyDevotional" class="hero-cta"><svg class="icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg>Today's Devotional</a><div class="spreaker-counter" title="Published written devotionals"><span class="today-dot"></span><span><strong id="devotionalCountHero">0</strong> devotionals available</span></div></div>  
-  </div></div></section>    <section id="dailyDevotional">  
+  </div></div></section>    <section class="card" id="dailyDevotional">  
     <div class="reference-date" id="referenceDate"><span>Today</span><strong>Loading today’s date…</strong><small>KBLC DAILY DEVOTIONAL</small></div>  
     <div class="devotional-title-row"><div class="section-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22Z"/><path d="M4 5.5v14A2.5 2.5 0 0 1 6.5 17H20"/></svg></div><div class="section-heading-text"><h2 id="title">Loading devotional...</h2><p>Read today's message and spend time in the Word.</p></div><span class="badge">DAILY DEVOTIONAL</span></div>  
     <div class="devotional-layout">  
@@ -527,7 +518,7 @@ webpushr('setup',{'key':'BBSZo9PZPh4TH0kG-wOFDHn4nljCWkgfZUYmh8DT1ns7mQHd63C7yXw
           <div class="player-bottom"><div class="volume-area"><span class="volume-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4zM16 9.5a4 4 0 0 1 0 5M18.5 7a7.5 7.5 0 0 1 0 10"/></svg></span><input class="volume" id="volume" type="range" min="0" max="1" step=".01" value="1" aria-label="Volume"></div><button class="speed-button" id="speedButton" aria-label="Playback speed">1x</button></div>  
           <p class="player-note">Take a quiet moment, listen carefully, and let the Word strengthen your faith.</p>  
         </div><div class="spreaker-fallback" id="spreakerFallback"><iframe id="mainPlayer" src="" allow="autoplay" title="KBLC Daily Devotional Player"></iframe></div></div>  
-        <button class="notification-btn readaloud-btn" id="readAloudBtn" type="button"><svg class="icon" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4zM16 9.5a4 4 0 0 1 0 5M18.5 7a7.5 7.5 0 0 1 0 10"/></svg><span>Play</span></button><button class="notification-btn" id="notificationBtn"><svg class="icon" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Enable New Devotional Alerts</span></button>  
+        <button class="notification-btn" id="notificationBtn"><svg class="icon" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Enable New Devotional Alerts</span></button>  
       </div>  
     </div>  
   </section>    <section class="card sge-card" id="sgeGroup">
@@ -540,7 +531,7 @@ webpushr('setup',{'key':'BBSZo9PZPh4TH0kG-wOFDHn4nljCWkgfZUYmh8DT1ns7mQHd63C7yXw
   <footer><strong>KBLC DAILY DEVOTIONAL</strong><br>Read • Reflect • Pray • Grow<br><br>© <span id="year"></span> Kingdom Builders Lovelife Church INC.</footer>  
 </main>  
 <div class="sge-pop" id="sgePop" role="dialog" aria-modal="true" aria-labelledby="sgePopTitle"><div class="sge-pop-box"><button class="sge-pop-x" id="sgePopX" aria-label="Close">✕</button><div class="sge-pop-icon">🙏</div><h3 id="sgePopTitle">Join the SGE Prayer</h3><p>When you are done with today's devotional, don't forget to join the <strong>SGE Prayer</strong> and seek God early with us.</p><a class="sge-pop-join" id="sgePopJoin" href="https://t.me/+fcuP97Z4W604MDc0" target="_blank" rel="noopener">Join SGE Prayer</a><button class="sge-pop-later" id="sgePopLater" type="button">I will join later</button></div></div>
-<div class="new-episode-alert" id="newEpisodeAlert"><div class="alert-top"><div class="alert-icon">🔔</div><div class="alert-text"><div class="alert-label">New Devotional</div><div class="alert-title" id="newEpisodeTitle">New KBLC Daily Devotional available</div></div><button class="alert-close" id="closeEpisodeAlert" aria-label="Close">✕</button></div><button class="alert-open" id="openNewEpisode">Listen Now</button></div>  
+  
 <script>
 /* Annual birthday countdown: January 28, local device time. */
 (function(){
