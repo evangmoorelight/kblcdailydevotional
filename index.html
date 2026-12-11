@@ -455,6 +455,23 @@ webpushr('setup',{'key':'BBSZo9PZPh4TH0kG-wOFDHn4nljCWkgfZUYmh8DT1ns7mQHd63C7yXw
   text-align: center !important;
 }
 </style>
+
+<style id="kblc-plain-full-width-devotional">
+/* Display the Daily Devotional as plain page content, not inside a card or book. */
+.container{width:100%!important;max-width:none!important;margin:0 auto!important}
+#dailyDevotional{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0 0 30px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#dailyDevotional .devotional-layout{display:block!important;width:100%!important;max-width:none!important;margin:0!important}
+#dailyDevotional .reading-column{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding-left:clamp(16px,4vw,64px)!important;padding-right:clamp(16px,4vw,64px)!important;align-self:stretch!important}
+#dailyDevotional .book{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#dailyDevotional .book:before,#dailyDevotional .book:after,#dailyDevotional .book-ribbon{display:none!important}
+#dailyDevotional .book-page{display:block!important;width:100%!important;max-width:none!important;min-height:0!important;margin:0!important;padding:8px 0 24px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:var(--text,#172536)!important;font-family:Georgia,'Times New Roman',serif!important;font-size:clamp(16px,1.7vw,20px)!important;line-height:1.85!important}
+#dailyDevotional .book-page p{display:block!important;width:100%!important;margin:0 0 18px!important;text-align:justify!important;text-align-last:auto!important;text-justify:inter-word!important;line-height:1.85!important;overflow-wrap:anywhere!important;hyphens:auto!important}
+#dailyDevotional .book-page blockquote.verse,#dailyDevotional .book-page .verse{background:transparent!important;border:0!important;border-left:3px solid #1687ff!important;border-radius:0!important;padding:4px 0 4px 14px!important;text-align:left!important}
+#dailyDevotional .book-page .prayer-section,#dailyDevotional .book-page .confession-section{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;text-align:justify!important}
+#dailyDevotional .book-page .prayer-section p,#dailyDevotional .book-page .confession-section p{text-align:justify!important}
+@media(min-width:761px){#dailyDevotional .reading-column{padding-left:clamp(32px,6vw,100px)!important;padding-right:clamp(32px,6vw,100px)!important}}
+</style>
+
 </head>  
 <body class="splash-active">  
 <div id="splash"><img class="splash-logo" src="kblc-logo.png" alt="KBLC Logo"><div class="splash-title">KBLC <span>DAILY DEVOTIONAL</span></div><div class="splash-subtitle">Read • Reflect • Pray • Grow</div><div class="splash-bar"></div></div>  
@@ -513,7 +530,7 @@ webpushr('setup',{'key':'BBSZo9PZPh4TH0kG-wOFDHn4nljCWkgfZUYmh8DT1ns7mQHd63C7yXw
     <h1>TODAY'S RHEMA<br><span>WORD</span></h1>  
     <p>Welcome to KBLC Daily Devotional. Take a moment each day to listen, read, reflect and grow in God's Word.</p>  
     <div class="hero-bottom"><a href="#dailyDevotional" class="hero-cta"><svg class="icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg>Today's Devotional</a><div class="spreaker-counter" title="Published written devotionals"><span class="today-dot"></span><span><strong id="devotionalCountHero">0</strong> devotionals available</span></div></div>  
-  </div></div></section>    <section class="card" id="dailyDevotional">  
+  </div></div></section>    <section id="dailyDevotional">  
     <div class="reference-date" id="referenceDate"><span>Today</span><strong>Loading today’s date…</strong><small>KBLC DAILY DEVOTIONAL</small></div>  
     <div class="devotional-title-row"><div class="section-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22Z"/><path d="M4 5.5v14A2.5 2.5 0 0 1 6.5 17H20"/></svg></div><div class="section-heading-text"><h2 id="title">Loading devotional...</h2><p>Read today's message and spend time in the Word.</p></div><span class="badge">DAILY DEVOTIONAL</span></div>  
     <div class="devotional-layout">  
