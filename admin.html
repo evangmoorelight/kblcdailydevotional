@@ -75,11 +75,80 @@ body.dark-mode .menu-links a:hover{background:#294563!important}
 @media(max-width:520px){.app-topbar{flex-wrap:wrap}.admin-identity{max-width:100%}.app-topbar .back{margin-left:auto}}
 
 
-/* Pastor Study Guide — responsive mobile-first study workspace */
-.study-hero{display:flex;align-items:center;gap:13px;padding:15px;border-radius:19px;background:linear-gradient(135deg,#092e68,#0869c9 65%,#4ca5ff);color:#fff}.study-icon{flex:0 0 48px;width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:#ffffff24;border:1px solid #ffffff55;font-size:24px}.study-kicker{font-size:9px;letter-spacing:1.5px;font-weight:900;color:#cfe7ff}.study-hero h2{font-size:20px;margin:3px 0 4px;color:#fff}.study-hero p{font-size:11px;line-height:1.5;margin:0;color:#e4f2ff}.study-tabs{display:flex;gap:7px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:thin}.study-tab{flex:1 0 auto;border:1px solid #d4e5fa;background:#f1f7ff;color:#315477;border-radius:12px;padding:11px 12px;font-size:11px;font-weight:800;cursor:pointer}.study-tab.active{background:#0758b9;color:white;border-color:#0758b9;box-shadow:0 5px 14px #0758b92b}.study-panel{padding-top:14px}.study-panel h3{font-size:15px;margin:4px 0 6px;color:#183b65}.study-note,.study-attribution{font-size:11px;line-height:1.6;color:#71839b}.study-controls{display:grid;gap:10px;margin:13px 0}.study-field{display:grid;gap:6px;font-size:11px;font-weight:800;color:#315477}.study-field input,.study-field select{width:100%;min-height:46px;border:1px solid #d7e7fa;border-radius:13px;padding:12px;background:#f8fbff;color:#17345a;font:inherit;font-size:13px}.study-result{min-height:70px;padding:14px;border:1px solid #dce9f8;border-radius:16px;background:#f8fbff;color:#1c3656;font-size:13px;line-height:1.75;overflow-wrap:anywhere}.study-empty{color:#8293a8;font-size:12px}.study-verse{padding:9px 0;border-bottom:1px solid #e1eaf5}.study-verse:last-child{border-bottom:0}.study-verse strong{color:#0758b9;margin-right:7px}.study-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.study-links a{display:inline-flex;align-items:center;padding:10px 12px;border-radius:12px;background:#eaf3ff;color:#0758b9;text-decoration:none;font-size:11px;font-weight:800}.study-audio{width:100%;margin-top:8px}.study-definition{padding:10px 0;border-bottom:1px solid #e2ebf5}.study-definition:last-child{border:0}.study-tag{display:inline-block;padding:3px 7px;margin:3px;border-radius:7px;background:#eaf3ff;color:#0758b9;font-size:10px;font-weight:800}body.dark-mode .study-hero{background:linear-gradient(135deg,#071629,#123e6a 65%,#17619c)!important}body.dark-mode .study-panel h3{color:#e4efff!important}body.dark-mode .study-note,body.dark-mode .study-attribution{color:#a9bad0!important}body.dark-mode .study-tab{background:#203a59;color:#dcecff;border-color:#3c5b7e}body.dark-mode .study-tab.active{background:#1269c1;color:#fff}body.dark-mode .study-field{color:#c8dcf5}body.dark-mode .study-field input,body.dark-mode .study-field select,body.dark-mode .study-result{background:#0c1929!important;border-color:#35506f!important;color:#edf4ff!important}body.dark-mode .study-verse,body.dark-mode .study-definition{border-color:#304966}body.dark-mode .study-links a,body.dark-mode .study-tag{background:#203a59;color:#dcecff}@media(min-width:620px){.study-controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end}.study-controls .btn{white-space:nowrap}.study-field{min-width:0}}
+/* KBLC modern blue mobile-first administrator sign-in */
+body:not(.admin-unlocked){
+  min-height:100svh!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:24px 16px calc(24px + env(safe-area-inset-bottom))!important;
+  overflow-x:hidden;
+  background:
+    radial-gradient(circle at 15% 12%,#70c1ff55 0,transparent 30%),
+    radial-gradient(circle at 90% 88%,#9ed6ff38 0,transparent 34%),
+    linear-gradient(145deg,#041d49 0%,#0758b9 48%,#1687ff 100%)!important;
+}
+body:not(.admin-unlocked):before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.09;
+  background-image:radial-gradient(#fff 0.7px,transparent 0.7px);
+  background-size:22px 22px;z-index:0;
+}
+body:not(.admin-unlocked) .wrap{
+  position:relative;z-index:1;width:min(100%,430px)!important;margin:auto!important;
+}
+body:not(.admin-unlocked) #adminAuthCard{
+  width:100%;max-width:430px!important;margin:0 auto!important;
+  padding:30px 25px 26px!important;border:1px solid #ffffffb8!important;
+  border-radius:30px!important;background:#fffffffa!important;
+  box-shadow:0 28px 80px #001b4e66,0 3px 12px #001b4e20!important;
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  color:#15345c!important;
+}
+.auth-brand{text-align:center;margin:0 0 23px}
+.auth-logo-ring{
+  width:112px;height:112px;margin:0 auto 15px;padding:6px;border-radius:50%;
+  display:grid;place-items:center;background:linear-gradient(145deg,#fff,#dceeff);
+  border:3px solid #fff;box-shadow:0 0 0 5px #1687ff25,0 10px 28px #0758b933;
+}
+.auth-logo-ring img{display:block;width:100%;height:100%;border-radius:50%;object-fit:contain;background:#fff}
+.auth-church-name{margin:0;color:#0758b9;font-size:11px;font-weight:950;letter-spacing:1.15px;line-height:1.5}
+.auth-portal-label{display:inline-block;margin-top:13px;padding:7px 11px;border-radius:30px;
+  background:#eaf3ff;color:#0758b9;font-size:9px;font-weight:900;letter-spacing:1.3px}
+.auth-brand h1{margin:13px 0 5px;color:#102f57;font-size:clamp(25px,7vw,30px);font-weight:850;letter-spacing:-.8px}
+.auth-subtitle{max-width:290px;margin:0 auto;color:#6c7f98;font-size:12px;line-height:1.65}
+.auth-state-line{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 16px;color:#55708f;font-size:11px;font-weight:750}
+.auth-state-dot{width:7px;height:7px;border-radius:50%;background:#1687ff;box-shadow:0 0 0 4px #1687ff19}
+body:not(.admin-unlocked) #adminLoginForm .field{margin:15px 0}
+body:not(.admin-unlocked) #adminLoginForm .field label{margin:0 0 8px;color:#28486e;font-size:11px;font-weight:850}
+body:not(.admin-unlocked) #adminLoginForm .field input{
+  min-height:52px;padding:14px 15px;border:1px solid #d6e5f6!important;border-radius:15px!important;
+  background:#f6f9fe!important;color:#15345c!important;font-size:14px!important;
+  box-shadow:inset 0 1px 2px #0b39700a;
+}
+body:not(.admin-unlocked) #adminLoginForm .field input:focus{
+  border-color:#1687ff!important;background:#fff!important;box-shadow:0 0 0 4px #1687ff20!important;
+}
+body:not(.admin-unlocked) .auth-actions{display:block;margin-top:21px}
+body:not(.admin-unlocked) .auth-submit{
+  width:100%;min-height:54px;display:flex;align-items:center;justify-content:center;gap:12px;
+  border-radius:16px!important;font-size:14px!important;letter-spacing:.1px;
+  background:linear-gradient(110deg,#06489e,#087cf0)!important;
+  box-shadow:0 9px 20px #0758b933!important;
+}
+body:not(.admin-unlocked) .auth-submit span{font-size:20px;line-height:1}
+body:not(.admin-unlocked) #adminAuthCard .hint{
+  display:block;margin:18px 2px 0;text-align:center;color:#8494a9!important;font-size:10px;line-height:1.65;
+}
+body:not(.admin-unlocked) #adminAuthCard .status{margin-top:14px}
+@media(max-width:380px){
+  body:not(.admin-unlocked){padding:16px 12px!important}
+  body:not(.admin-unlocked) #adminAuthCard{padding:25px 19px 22px!important;border-radius:25px!important}
+  .auth-logo-ring{width:96px;height:96px}
+}
+@media(min-width:700px){
+  body:not(.admin-unlocked) #adminAuthCard{padding:36px 34px 30px!important}
+}
 
-
-.study-bible-controls{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));align-items:end}.study-bible-controls .btn{min-height:46px}.study-version-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 18px}.study-version-link{display:flex;flex-direction:column;gap:6px;padding:14px;border:1px solid #d8e5f5;border-radius:14px;background:rgba(255,255,255,.78);color:#124477;text-decoration:none;min-height:90px}.study-version-link b{font-size:14px}.study-version-link span{font-size:12px;line-height:1.45;color:#52677f}.study-version-link:focus,.study-version-link:hover{border-color:#3183dc;box-shadow:0 5px 18px rgba(27,91,157,.12)}
 </style>
 </head>
 <body>
@@ -90,7 +159,6 @@ body.dark-mode .menu-links a:hover{background:#294563!important}
     <a href="#writeCard" data-menu-link><span>✎</span> Write devotional</a>
     <a href="#libraryCard" data-menu-link><span>▤</span> Phone library</a>
     <a href="#backupCard" data-menu-link><span>⇩</span> Backup & import</a>
-    <a href="#pastorStudyGuide" data-menu-link><span>✝</span> Pastor Study Guide</a>
     <a href="./index.html"><span>⌂</span> View website</a>
   </nav>
   <p class="menu-foot">KBLC Daily Devotional</p>
@@ -100,11 +168,18 @@ body.dark-mode .menu-links a:hover{background:#294563!important}
 <header class="hero"><img class="admin-logo" src="kblc-logo.png" alt="KBLC logo"><h1>KBLC Devotional Publishing</h1><p>Write, preview and publish KBLC devotionals directly to your live website with secure administrator access.</p></header>
 
 <section class="card" id="adminAuthCard">
-  <div class="topline"><h2>Secure administrator access</h2><span class="count" id="authState">Checking access…</span></div>
+  <div class="auth-brand">
+    <div class="auth-logo-ring"><img src="kblc-logo.png" alt="Kingdom Builders Lovelife Church logo"></div>
+    <p class="auth-church-name">KINGDOM BUILDERS LOVELIFE CHURCH</p>
+    <span class="auth-portal-label">ADMINISTRATOR PORTAL</span>
+    <h1>Welcome back</h1>
+    <p class="auth-subtitle">Sign in to manage and publish your daily devotionals.</p>
+  </div>
+  <div class="auth-state-line"><span class="auth-state-dot"></span><span id="authState">Checking access…</span></div>
   <form id="adminLoginForm">
     <div class="field"><label for="adminName">Administrator name</label><input id="adminName" type="text" autocomplete="name" maxlength="60" required placeholder="Enter your name"></div>
     <div class="field"><label for="adminPassword">Administrator password</label><input id="adminPassword" type="password" autocomplete="current-password" minlength="16" required placeholder="Enter your secure admin password"></div>
-    <div class="actions"><button class="btn" type="submit" id="adminLoginBtn">Sign in</button><button class="btn secondary" type="button" id="adminLogoutBtn" hidden>Sign out</button></div>
+    <div class="actions auth-actions"><button class="btn auth-submit" type="submit" id="adminLoginBtn">Sign in securely <span aria-hidden="true">→</span></button><button class="btn secondary" type="button" id="adminLogoutBtn" hidden>Sign out</button></div>
   </form>
   <div class="status" id="authStatus" role="status"></div>
   <p class="hint">Publishing access is protected by a server-side session. Your GitHub publishing token is never sent to this page.</p>
@@ -126,25 +201,6 @@ body.dark-mode .menu-links a:hover{background:#294563!important}
 <section class="card" id="libraryCard"><div class="topline"><h2>Your phone library</h2><span class="count" id="count">0 devotionals</span></div><div class="hint">Drafts and published entries saved in this browser on this phone. Export a backup regularly.</div><div id="entries" style="margin-top:12px"><div class="empty">Loading your library…</div></div></section>
 <section class="card" id="publishCard"><h2>Publish directly to live website</h2><p class="hint">Send your saved and marked devotionals to the live KBLC website. You must be signed in as an administrator.</p><button class="btn" id="publishNow" type="button" disabled>Publish directly to live website</button></section>
 <section class="card" id="backupCard"><h2>Backup and import</h2><p class="hint">Import older devotional text or create and restore backups of your phone library.</p><div class="actions"><button class="btn secondary" id="importLegacy" type="button">Import existing Spreaker text archive (one-time)</button><button class="btn secondary" id="exportPublic" type="button">Export website JSON backup</button><button class="btn secondary" id="backupAll" type="button">Download full phone backup</button><label class="btn secondary" for="restoreFile" style="display:inline-flex;align-items:center;cursor:pointer">Restore backup</label><input id="restoreFile" type="file" accept="application/json,.json" hidden></div><div class="status" id="exportStatus" role="status"></div></section>
-
-<section class="card" id="pastorStudyGuide">
-  <div class="study-hero"><div class="study-icon">✝</div><div><span class="study-kicker">PRIVATE ADMIN WORKSPACE</span><h2>Pastor Study Guide</h2><p>Study the Bible across world editions, explore original-language tools and prepare sermons.</p></div></div>
-  <div class="study-tabs" role="tablist" aria-label="Study tools"><button class="study-tab active" type="button" data-study-tab="bible">📖 Bible library</button><button class="study-tab" type="button" data-study-tab="strongs">🔎 Strong's</button><button class="study-tab" type="button" data-study-tab="dictionary">📚 Dictionary</button></div>
-  <div class="study-panel" id="studyBiblePanel"><h3>Complete Bible Reader</h3><p class="study-note">Choose a Bible version, a book from the standard Bible or the additional ancient writings, and a chapter. The reader displays every verse returned by the selected text source. You can also enter a direct Scripture reference.</p>
-    <div class="study-controls study-bible-controls">
-      <label class="study-field"><span>Bible version / language</span><select id="studyVersion"><optgroup label="English"><option value="web" selected>World English Bible (WEB)</option><option value="kjv">King James Version (KJV)</option><option value="asv">American Standard Version (ASV)</option><option value="bsb">Berean Standard Bible (BSB)</option><option value="bbe">Bible in Basic English (BBE)</option><option value="darby">Darby Bible</option><option value="dra">Douay-Rheims</option><option value="oeb-us">Open English Bible (US)</option><option value="oeb-cw">Open English Bible (Commonwealth)</option><option value="webbe">World English Bible (British)</option></optgroup><optgroup label="World languages"><option value="swahili">Swahili</option><option value="tagalog">Tagalog</option><option value="bes">Spanish — Biblia en Español Sencillo</option><option value="rv1909">Spanish — Reina Valera 1909</option><option value="pddpt">Spanish — Palabra de Dios para ti</option><option value="vbl">Spanish — Versión Biblia Libre</option><option value="cuv-simp">Chinese — Simplified</option><option value="cuv">Chinese — Traditional</option><option value="luther1912">German — Luther 1912</option><option value="riveduta">Italian — Riveduta</option><option value="rccv">Romanian — Corrected Cornilescu</option><option value="synodal">Russian — Synodal</option><option value="gdanska">Polish — Gdańska</option><option value="statenvertaling">Dutch — Statenvertaling</option><option value="danish">Danish Bible</option><option value="norwegian">Norwegian Bible</option><option value="swedish">Swedish Bible</option><option value="biblia">Finnish Bible</option><option value="bkr">Czech — Bible kralická</option><option value="karoli">Hungarian — Károli</option><option value="bungo">Japanese — Classical</option><option value="kougo">Japanese — Colloquial</option><option value="korean">Korean Revised Version</option><option value="cadman">Vietnamese — Cadman</option><option value="cherokee">Cherokee New Testament</option><option value="clementine">Latin Vulgate</option><option value="leningrad">Hebrew Leningrad Codex (Old Testament)</option></optgroup></select></label>
-      <label class="study-field"><span>Bible book / ancient writing</span><select id="studyBook"></select></label>
-      <label class="study-field"><span>Chapter</span><select id="studyChapter"></select></label>
-      <button class="btn" id="studySearchBible" type="button">Read chapter</button>
-    </div>
-    <div class="study-controls study-bible-controls" style="margin-top:4px"><label class="study-field"><span>Or enter a Scripture reference</span><input id="studyReference" type="text" placeholder="e.g. Romans 8:28 or John 3:16-18"></label><button class="btn secondary" id="studySearchReference" type="button">Read reference</button></div>
-    <div class="study-result" id="studyBibleResult" aria-live="polite"><div class="study-empty">Select a book and chapter, then tap Read chapter.</div></div>
-    <p class="study-attribution">The additional writings are commonly called the Apocrypha or Deuterocanonical books; traditions differ on which writings belong in the Bible. Enoch and Jubilees are also included as other ancient Jewish writings. Text availability depends on the selected version and the connected Bible text service; a title appearing in the list does not guarantee that its full text is available there.</p>
-  </div>
-  <div class="study-panel" id="studyStrongsPanel" hidden><h3>Strong's Hebrew & Greek Concordance</h3><p class="study-note">Enter a Strong's number (for example H430 or G26) to identify the Hebrew or Greek entry. External lexicon links have been removed from this page.</p><div class="study-controls"><label class="study-field"><span>Strong's number</span><input id="strongsNumber" type="text" placeholder="H430 or G26" autocomplete="off"></label><button class="btn" id="studySearchStrongs" type="button">Look up word</button></div><div class="study-result" id="studyStrongsResult"><div class="study-empty">Examples: H430 (Elohim), H3068 (YHWH), G26 (agape).</div></div></div>
-  <div class="study-panel" id="studyDictionaryPanel" hidden><h3>Advanced English Dictionary</h3><p class="study-note">Find definitions, pronunciation, phonetics, parts of speech, examples, synonyms and antonyms.</p><div class="study-controls"><label class="study-field"><span>English word</span><input id="dictionaryWord" type="text" placeholder="Enter a word"></label><button class="btn" id="studySearchDictionary" type="button">Define word</button></div><div class="study-result" id="studyDictionaryResult"><div class="study-empty">Your dictionary entry will appear here.</div></div><p class="study-attribution">Dictionary entries are provided by the Free Dictionary API and may include Wiktionary-derived material.</p></div>
-</section>
-
 </main>
 <script>
 (()=>{
@@ -330,30 +386,4 @@ init().catch(e=>showStatus('Phone storage could not be opened: '+e.message));
  });
 })();
 </script>
-
-<script>
-(()=>{
- const $=id=>document.getElementById(id);const buttons=[...document.querySelectorAll('[data-study-tab]')];const panels={bible:$('studyBiblePanel'),strongs:$('studyStrongsPanel'),dictionary:$('studyDictionaryPanel')};
- buttons.forEach(btn=>btn.addEventListener('click',()=>{buttons.forEach(b=>b.classList.toggle('active',b===btn));Object.entries(panels).forEach(([k,p])=>p.hidden=k!==btn.dataset.studyTab)}));
- const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const busy=(el,msg)=>el.innerHTML='<div class="study-empty">'+esc(msg)+'</div>';
- const bibleBooks=[['Genesis','GEN',50],['Exodus','EXO',40],['Leviticus','LEV',27],['Numbers','NUM',36],['Deuteronomy','DEU',34],['Joshua','JOS',24],['Judges','JDG',21],['Ruth','RUT',4],['1 Samuel','1SA',31],['2 Samuel','2SA',24],['1 Kings','1KI',22],['2 Kings','2KI',25],['1 Chronicles','1CH',29],['2 Chronicles','2CH',36],['Ezra','EZR',10],['Nehemiah','NEH',13],['Esther','EST',10],['Job','JOB',42],['Psalms','PSA',150],['Proverbs','PRO',31],['Ecclesiastes','ECC',12],['Song of Solomon','SNG',8],['Isaiah','ISA',66],['Jeremiah','JER',52],['Lamentations','LAM',5],['Ezekiel','EZK',48],['Daniel','DAN',12],['Hosea','HOS',14],['Joel','JOL',3],['Amos','AMO',9],['Obadiah','OBA',1],['Jonah','JON',4],['Micah','MIC',7],['Nahum','NAM',3],['Habakkuk','HAB',3],['Zephaniah','ZEP',3],['Haggai','HAG',2],['Zechariah','ZEC',14],['Malachi','MAL',4],['Matthew','MAT',28],['Mark','MRK',16],['Luke','LUK',24],['John','JHN',21],['Acts','ACT',28],['Romans','ROM',16],['1 Corinthians','1CO',16],['2 Corinthians','2CO',13],['Galatians','GAL',6],['Ephesians','EPH',6],['Philippians','PHP',4],['Colossians','COL',4],['1 Thessalonians','1TH',5],['2 Thessalonians','2TH',3],['1 Timothy','1TI',6],['2 Timothy','2TI',4],['Titus','TIT',3],['Philemon','PHM',1],['Hebrews','HEB',13],['James','JAS',5],['1 Peter','1PE',5],['2 Peter','2PE',3],['1 John','1JN',5],['2 John','2JN',1],['3 John','3JN',1],['Jude','JUD',1],['Revelation','REV',22]];
- const additionalWritings=[
-  ['Tobit','TOB',14],['Judith','JDT',16],['Wisdom of Solomon','WIS',19],['Sirach (Ecclesiasticus)','SIR',51],['Baruch','BAR',6],['Letter of Jeremiah','LJE',1],['1 Maccabees','1MA',16],['2 Maccabees','2MA',15],['1 Esdras','1ES',9],['2 Esdras','2ES',16],['Prayer of Manasseh','MAN',1],['Psalm 151','PS151',1],['Additions to Esther','AEST',6],['Prayer of Azariah and Song of the Three','AZAR',1],['Susanna','SUS',1],['Bel and the Dragon','BEL',1],['3 Maccabees','3MA',7],['4 Maccabees','4MA',18]
- ];
- const otherAncientWritings=[['1 Enoch','ENOCH',108],['Jubilees','JUB',50]];
- const allBooks=[...bibleBooks,...additionalWritings,...otherAncientWritings];
- const bookSelect=$('studyBook'),chapterSelect=$('studyChapter');
- bookSelect.innerHTML='<optgroup label="Old and New Testament">'+bibleBooks.map((b,i)=>'<option value="'+i+'"'+(b[0]==='John'?' selected':'')+'>'+b[0]+'</option>').join('')+'</optgroup><optgroup label="Apocrypha / Deuterocanonical writings">'+additionalWritings.map((b,i)=>'<option value="'+(bibleBooks.length+i)+'">'+b[0]+'</option>').join('')+'</optgroup><optgroup label="Other ancient Jewish writings">'+otherAncientWritings.map((b,i)=>'<option value="'+(bibleBooks.length+additionalWritings.length+i)+'">'+b[0]+'</option>').join('')+'</optgroup>';
- function fillChapters(){const b=allBooks[Number(bookSelect.value)];chapterSelect.innerHTML=Array.from({length:b[2]},(_,i)=>'<option value="'+(i+1)+'"'+(i===2&&b[0]==='John'?' selected':'')+'>'+(i+1)+'</option>').join('')}
- fillChapters();bookSelect.addEventListener('change',fillChapters);
- async function loadBible(ref,button){const tr=$('studyVersion').value,out=$('studyBibleResult');if(!ref){busy(out,'Choose a book and chapter or enter a Scripture reference.');return}busy(out,'Loading '+ref+'…');if(button)button.disabled=true;try{const url='https://bible-api.com/'+encodeURIComponent(ref)+'?translation='+encodeURIComponent(tr)+'&single_chapter_book_matching=indifferent';const r=await fetch(url);if(!r.ok)throw Error('This writing is not available from the selected Bible text source/version. Many editions do not include the Apocrypha, Enoch or Jubilees. Try a different version; the book list includes titles for study reference, but full text access depends on the source.');const d=await r.json(),v=d.verses||[];if(!v.length)throw Error('No verses were returned for this selection.');out.innerHTML='<div style="font-weight:900;color:#0758b9;margin-bottom:8px">'+esc(d.reference||ref)+' · '+esc(d.translation_name||$('studyVersion').selectedOptions[0].textContent)+'</div>'+v.map(x=>'<div class="study-verse"><strong>'+esc(x.verse)+'.</strong>'+esc(x.text)+'</div>').join('')}catch(e){busy(out,e.message+' Please check the selection and try again.')}finally{if(button)button.disabled=false}}
- $('studySearchBible').addEventListener('click',()=>{const b=allBooks[Number(bookSelect.value)];loadBible(b[0]+' '+chapterSelect.value,$('studySearchBible'))});
- $('studySearchReference').addEventListener('click',()=>loadBible($('studyReference').value.trim(),$('studySearchReference')));$('studyReference').addEventListener('keydown',e=>{if(e.key==='Enter')loadBible(e.target.value.trim(),$('studySearchReference'))});
- function strongs(){const m=$('strongsNumber').value.trim().toUpperCase().match(/^([HG])\s*0*(\d+)$/),out=$('studyStrongsResult');if(!m){busy(out,'Enter a valid Strong’s number, such as H430 or G26.');return}const code=m[1]+String(Number(m[2]));out.innerHTML='<strong style="font-size:19px;color:#0758b9">'+esc(code)+'</strong><p>Strong’s reference recognized. The original Hebrew or Greek word, pronunciation, definition and Scripture occurrences are not yet available in the built-in offline lexicon.</p>'}
- $('studySearchStrongs').addEventListener('click',strongs);$('strongsNumber').addEventListener('keydown',e=>{if(e.key==='Enter')strongs()});
- async function dictionary(){const w=$('dictionaryWord').value.trim(),out=$('studyDictionaryResult');if(!w||! /^[a-zA-Z][a-zA-Z -]*$/.test(w)){busy(out,'Enter an English word using letters only.');return}busy(out,'Searching dictionary…');$('studySearchDictionary').disabled=true;try{const r=await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(w));if(!r.ok)throw Error('No dictionary entry found for that word.');const data=await r.json();out.innerHTML=data.map(e=>{const phon=e.phonetic||e.phonetics?.find(p=>p.text)?.text||'',audio=e.phonetics?.find(p=>p.audio)?.audio;return'<div><div style="font-size:19px;font-weight:900;color:#0758b9">'+esc(e.word)+'</div><div>'+esc(phon)+'</div>'+(audio?'<audio class="study-audio" controls src="'+esc(audio)+'"></audio>':'')+(e.meanings||[]).map(m=>'<div class="study-definition"><span class="study-tag">'+esc(m.partOfSpeech)+'</span>'+(m.definitions||[]).map((d,i)=>'<p><b>'+(i+1)+'.</b> '+esc(d.definition)+(d.example?'<br><i>Example: '+esc(d.example)+'</i>':'')+'</p>').join('')+(m.synonyms?.length?'<p><b>Synonyms:</b> '+esc(m.synonyms.slice(0,12).join(', '))+'</p>':'')+(m.antonyms?.length?'<p><b>Antonyms:</b> '+esc(m.antonyms.slice(0,12).join(', '))+'</p>':'')+'</div>').join('')+'</div>'}).join('')}catch(e){busy(out,e.message)}finally{$('studySearchDictionary').disabled=false}}
- $('studySearchDictionary').addEventListener('click',dictionary);$('dictionaryWord').addEventListener('keydown',e=>{if(e.key==='Enter')dictionary()});
-})();
-</script>
-
 </body></html>
