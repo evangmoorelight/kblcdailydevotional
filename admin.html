@@ -74,81 +74,6 @@ body.dark-mode .menu-links a:hover{background:#294563!important}
 #themeToggle{white-space:nowrap;min-height:40px;padding:9px 11px}
 @media(max-width:520px){.app-topbar{flex-wrap:wrap}.admin-identity{max-width:100%}.app-topbar .back{margin-left:auto}}
 
-
-/* KBLC modern blue mobile-first administrator sign-in */
-body:not(.admin-unlocked){
-  min-height:100svh!important;
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  padding:24px 16px calc(24px + env(safe-area-inset-bottom))!important;
-  overflow-x:hidden;
-  background:
-    radial-gradient(circle at 15% 12%,#70c1ff55 0,transparent 30%),
-    radial-gradient(circle at 90% 88%,#9ed6ff38 0,transparent 34%),
-    linear-gradient(145deg,#041d49 0%,#0758b9 48%,#1687ff 100%)!important;
-}
-body:not(.admin-unlocked):before{
-  content:"";position:fixed;inset:0;pointer-events:none;opacity:.09;
-  background-image:radial-gradient(#fff 0.7px,transparent 0.7px);
-  background-size:22px 22px;z-index:0;
-}
-body:not(.admin-unlocked) .wrap{
-  position:relative;z-index:1;width:min(100%,430px)!important;margin:auto!important;
-}
-body:not(.admin-unlocked) #adminAuthCard{
-  width:100%;max-width:430px!important;margin:0 auto!important;
-  padding:30px 25px 26px!important;border:1px solid #ffffffb8!important;
-  border-radius:30px!important;background:#fffffffa!important;
-  box-shadow:0 28px 80px #001b4e66,0 3px 12px #001b4e20!important;
-  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
-  color:#15345c!important;
-}
-.auth-brand{text-align:center;margin:0 0 23px}
-.auth-logo-ring{
-  width:112px;height:112px;margin:0 auto 15px;padding:6px;border-radius:50%;
-  display:grid;place-items:center;background:linear-gradient(145deg,#fff,#dceeff);
-  border:3px solid #fff;box-shadow:0 0 0 5px #1687ff25,0 10px 28px #0758b933;
-}
-.auth-logo-ring img{display:block;width:100%;height:100%;border-radius:50%;object-fit:contain;background:#fff}
-.auth-church-name{margin:0;color:#0758b9;font-size:11px;font-weight:950;letter-spacing:1.15px;line-height:1.5}
-.auth-portal-label{display:inline-block;margin-top:13px;padding:7px 11px;border-radius:30px;
-  background:#eaf3ff;color:#0758b9;font-size:9px;font-weight:900;letter-spacing:1.3px}
-.auth-brand h1{margin:13px 0 5px;color:#102f57;font-size:clamp(25px,7vw,30px);font-weight:850;letter-spacing:-.8px}
-.auth-subtitle{max-width:290px;margin:0 auto;color:#6c7f98;font-size:12px;line-height:1.65}
-.auth-state-line{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 16px;color:#55708f;font-size:11px;font-weight:750}
-.auth-state-dot{width:7px;height:7px;border-radius:50%;background:#1687ff;box-shadow:0 0 0 4px #1687ff19}
-body:not(.admin-unlocked) #adminLoginForm .field{margin:15px 0}
-body:not(.admin-unlocked) #adminLoginForm .field label{margin:0 0 8px;color:#28486e;font-size:11px;font-weight:850}
-body:not(.admin-unlocked) #adminLoginForm .field input{
-  min-height:52px;padding:14px 15px;border:1px solid #d6e5f6!important;border-radius:15px!important;
-  background:#f6f9fe!important;color:#15345c!important;font-size:14px!important;
-  box-shadow:inset 0 1px 2px #0b39700a;
-}
-body:not(.admin-unlocked) #adminLoginForm .field input:focus{
-  border-color:#1687ff!important;background:#fff!important;box-shadow:0 0 0 4px #1687ff20!important;
-}
-body:not(.admin-unlocked) .auth-actions{display:block;margin-top:21px}
-body:not(.admin-unlocked) .auth-submit{
-  width:100%;min-height:54px;display:flex;align-items:center;justify-content:center;gap:12px;
-  border-radius:16px!important;font-size:14px!important;letter-spacing:.1px;
-  background:linear-gradient(110deg,#06489e,#087cf0)!important;
-  box-shadow:0 9px 20px #0758b933!important;
-}
-body:not(.admin-unlocked) .auth-submit span{font-size:20px;line-height:1}
-body:not(.admin-unlocked) #adminAuthCard .hint{
-  display:block;margin:18px 2px 0;text-align:center;color:#8494a9!important;font-size:10px;line-height:1.65;
-}
-body:not(.admin-unlocked) #adminAuthCard .status{margin-top:14px}
-@media(max-width:380px){
-  body:not(.admin-unlocked){padding:16px 12px!important}
-  body:not(.admin-unlocked) #adminAuthCard{padding:25px 19px 22px!important;border-radius:25px!important}
-  .auth-logo-ring{width:96px;height:96px}
-}
-@media(min-width:700px){
-  body:not(.admin-unlocked) #adminAuthCard{padding:36px 34px 30px!important}
-}
-
 </style>
 </head>
 <body>
@@ -158,6 +83,7 @@ body:not(.admin-unlocked) #adminAuthCard .status{margin-top:14px}
   <nav class="menu-links">
     <a href="#writeCard" data-menu-link><span>✎</span> Write devotional</a>
     <a href="#libraryCard" data-menu-link><span>▤</span> Phone library</a>
+    <a href="#analysisCard" data-menu-link><span>▥</span> Website analysis</a>
     <a href="#backupCard" data-menu-link><span>⇩</span> Backup & import</a>
     <a href="./index.html"><span>⌂</span> View website</a>
   </nav>
@@ -168,18 +94,11 @@ body:not(.admin-unlocked) #adminAuthCard .status{margin-top:14px}
 <header class="hero"><img class="admin-logo" src="kblc-logo.png" alt="KBLC logo"><h1>KBLC Devotional Publishing</h1><p>Write, preview and publish KBLC devotionals directly to your live website with secure administrator access.</p></header>
 
 <section class="card" id="adminAuthCard">
-  <div class="auth-brand">
-    <div class="auth-logo-ring"><img src="kblc-logo.png" alt="Kingdom Builders Lovelife Church logo"></div>
-    <p class="auth-church-name">KINGDOM BUILDERS LOVELIFE CHURCH</p>
-    <span class="auth-portal-label">ADMINISTRATOR PORTAL</span>
-    <h1>Welcome back</h1>
-    <p class="auth-subtitle">Sign in to manage and publish your daily devotionals.</p>
-  </div>
-  <div class="auth-state-line"><span class="auth-state-dot"></span><span id="authState">Checking access…</span></div>
+  <div class="topline"><h2>Secure administrator access</h2><span class="count" id="authState">Checking access…</span></div>
   <form id="adminLoginForm">
     <div class="field"><label for="adminName">Administrator name</label><input id="adminName" type="text" autocomplete="name" maxlength="60" required placeholder="Enter your name"></div>
     <div class="field"><label for="adminPassword">Administrator password</label><input id="adminPassword" type="password" autocomplete="current-password" minlength="16" required placeholder="Enter your secure admin password"></div>
-    <div class="actions auth-actions"><button class="btn auth-submit" type="submit" id="adminLoginBtn">Sign in securely <span aria-hidden="true">→</span></button><button class="btn secondary" type="button" id="adminLogoutBtn" hidden>Sign out</button></div>
+    <div class="actions"><button class="btn" type="submit" id="adminLoginBtn">Sign in</button><button class="btn secondary" type="button" id="adminLogoutBtn" hidden>Sign out</button></div>
   </form>
   <div class="status" id="authStatus" role="status"></div>
   <p class="hint">Publishing access is protected by a server-side session. Your GitHub publishing token is never sent to this page.</p>
@@ -199,6 +118,13 @@ body:not(.admin-unlocked) #adminAuthCard .status{margin-top:14px}
 </form><div class="status" id="status" role="status"></div>
 </section>
 <section class="card" id="libraryCard"><div class="topline"><h2>Your phone library</h2><span class="count" id="count">0 devotionals</span></div><div class="hint">Drafts and published entries saved in this browser on this phone. Export a backup regularly.</div><div id="entries" style="margin-top:12px"><div class="empty">Loading your library…</div></div></section>
+<section class="card" id="analysisCard">
+  <div class="topline"><h2>Website analysis</h2><span class="count" id="analyticsRangeLabel">Last 7 days</span></div>
+  <p class="hint">Live visitor statistics from GoatCounter. Sign in first, then refresh the report.</p>
+  <div class="actions" style="margin:12px 0"><button class="btn secondary" type="button" data-analytics-days="7">7 days</button><button class="btn secondary" type="button" data-analytics-days="30">30 days</button><button class="btn secondary" type="button" data-analytics-days="90">90 days</button><button class="btn" type="button" id="refreshAnalytics" disabled>Refresh analysis</button></div>
+  <div class="status" id="analyticsStatus" role="status"></div>
+  <div id="analyticsResults"><div class="empty">Sign in and refresh to load website statistics.</div></div>
+</section>
 <section class="card" id="publishCard"><h2>Publish directly to live website</h2><p class="hint">Send your saved and marked devotionals to the live KBLC website. You must be signed in as an administrator.</p><button class="btn" id="publishNow" type="button" disabled>Publish directly to live website</button></section>
 <section class="card" id="backupCard"><h2>Backup and import</h2><p class="hint">Import older devotional text or create and restore backups of your phone library.</p><div class="actions"><button class="btn secondary" id="importLegacy" type="button">Import existing Spreaker text archive (one-time)</button><button class="btn secondary" id="exportPublic" type="button">Export website JSON backup</button><button class="btn secondary" id="backupAll" type="button">Download full phone backup</button><label class="btn secondary" for="restoreFile" style="display:inline-flex;align-items:center;cursor:pointer">Restore backup</label><input id="restoreFile" type="file" accept="application/json,.json" hidden></div><div class="status" id="exportStatus" role="status"></div></section>
 </main>
@@ -284,6 +210,7 @@ function setAdminState(signedIn, adminName='') {
   $('adminPassword').disabled=adminSignedIn;
   $('adminLogoutBtn').hidden=!adminSignedIn;
   $('publishNow').disabled=!adminSignedIn;
+  $('refreshAnalytics').disabled=!adminSignedIn;
   if(adminSignedIn){
     const name=adminName || sessionStorage.getItem('kblcAdminName') || 'Administrator';
     $('adminIdentity').textContent='Signed in: '+name;
@@ -353,6 +280,13 @@ $('publishNow').addEventListener('click',async()=>{
   } finally {btn.disabled=!adminSignedIn;btn.textContent='Publish directly to live website';}
 });
 
+let analyticsDays=7;
+function metricCard(label,value){return `<div class="entry"><small>${escapeHTML(label)}</small><strong style="display:block;font-size:1.45rem;margin-top:5px">${escapeHTML(value)}</strong></div>`}
+function statsList(title,items){const rows=(Array.isArray(items)?items:[]).slice(0,8);return `<div class="entry"><strong>${escapeHTML(title)}</strong>${rows.length?rows.map(x=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #dce5ef"><span>${escapeHTML(x.name||x.path||x.title||x.label||'Other')}</span><b>${escapeHTML(String(x.count??x.total??x.visitors??x.pageviews??0))}</b></div>`).join(''):'<p class="hint">No data yet.</p>'}</div>`}
+function showAnalytics(data){const total=data.total||{};const hits=data.hits||{};const stats=data.stats||{};const totalVisitors=total.total??total.visitors??0;const pageviews=hits.total??hits.pageviews??hits.count??0;const paths=hits.hits||hits.stats||hits.paths||[];$('analyticsResults').innerHTML=`<div class="entry" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px">${metricCard('Visitors',totalVisitors)}${metricCard('Page views',pageviews)}${metricCard('Popular pages',paths.length)}</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px">${statsList('Most visited pages',paths)}${statsList('Top referrers',stats.toprefs?.stats||stats.toprefs)}${statsList('Countries',stats.locations?.stats||stats.locations)}${statsList('Browsers',stats.browsers?.stats||stats.browsers)}${statsList('Devices / systems',stats.systems?.stats||stats.systems)}${statsList('Campaigns',stats.campaigns?.stats||stats.campaigns)}</div>`}
+async function loadAnalytics(){if(!adminSignedIn){$('analyticsStatus').textContent='Please sign in to view website analysis.';return}const btn=$('refreshAnalytics');btn.disabled=true;btn.textContent='Loading…';$('analyticsStatus').textContent='Loading GoatCounter statistics…';try{const r=await adminRequest('/api/admin',{method:'POST',body:JSON.stringify({action:'analytics',days:analyticsDays})});showAnalytics(r);$('analyticsRangeLabel').textContent='Last '+analyticsDays+' days';$('analyticsStatus').textContent='Statistics updated.';}catch(e){$('analyticsStatus').textContent=e.message||'Could not load statistics.';}finally{btn.disabled=!adminSignedIn;btn.textContent='Refresh analysis'}}
+$('refreshAnalytics').addEventListener('click',loadAnalytics);
+document.querySelectorAll('[data-analytics-days]').forEach(b=>b.addEventListener('click',()=>{analyticsDays=Number(b.dataset.analyticsDays);loadAnalytics()}));
 async function init(){if(!('indexedDB'in window)){showStatus('This browser does not support local phone storage. Please use Chrome on Android.');return}db=await openDB();entries=await all();if(!entries.length){try{const r=await fetch('./devotionals.json',{cache:'no-store'});if(r.ok){const d=await r.json(),arr=Array.isArray(d)?d:(d.devotionals||[]);for(const item of arr)if(item&&item.id)await tx('readwrite',s=>s.put({...item,published:item.published!==false}))}}catch(e){/* first install or offline: start with an empty library */}}await refresh(); await checkAdminSession()}
 init().catch(e=>showStatus('Phone storage could not be opened: '+e.message));
 })();
