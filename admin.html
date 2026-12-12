@@ -235,10 +235,18 @@ async function mergeRemoteEntries(remote) {
   await refresh();
 }
 async function checkAdminSession() {
-  // A server session alone does not bypass the name-and-password entry screen.
-  // The name is kept only for this browser tab/session.
-  setAdminState(false);
-  $('authState').textContent='Enter your name and password';
+  // Restore the signed-in state from the secure HttpOnly server cookie.
+  // The cookie is checked by the protected GET /api/admin endpoint.
+  try {
+    const data = await adminRequest('/api/admin', {method:'GET'});
+    const name = sessionStorage.getItem('kblcAdminName') || 'Administrator';
+    setAdminState(true, name);
+    await mergeRemoteEntries(data.devotionals || []);
+    authMessage('Administrator session active. Welcome back.', true);
+  } catch (_) {
+    setAdminState(false);
+    $('authState').textContent='Enter your name and password';
+  }
 }
 $('adminLoginForm').addEventListener('submit',async e=>{
   e.preventDefault();
