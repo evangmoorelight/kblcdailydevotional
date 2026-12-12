@@ -184,7 +184,10 @@ module.exports = async function handler(req,res) {
       const cached=analyticsCache.get(cacheKey);
       if(cached && Date.now()-cached.at<45000) return send(res,200,{...cached.data,cached:true});
       const end=new Date(); const start=new Date(Date.now()-days*24*60*60*1000);
-      const params=new URLSearchParams({start:start.toISOString(),end:end.toISOString(),limit:'20'});
+      // GoatCounter /stats/total does not accept a limit parameter.
+      // The hits and category endpoints do support limit.
+      const dateParams=new URLSearchParams({start:start.toISOString(),end:end.toISOString()});
+      const limitedParams=new URLSearchParams({start:start.toISOString(),end:end.toISOString(),limit:'20'});
       const base='https://kblcdailydevotional.goatcounter.com/api/v0';
       let lastGoatRequest=0;
       const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -207,13 +210,13 @@ module.exports = async function handler(req,res) {
           const error=new Error(message);error.status=response.status;throw error;
         }
       }
-      const total=await goat('/stats/total?'+params);
-      const hits=await goat('/stats/hits?'+params);
-      const toprefs=await goat('/stats/toprefs?'+params);
-      const browsers=await goat('/stats/browsers?'+params);
-      const systems=await goat('/stats/systems?'+params);
-      const locations=await goat('/stats/locations?'+params);
-      const campaigns=await goat('/stats/campaigns?'+params);
+      const total=await goat('/stats/total?'+dateParams);
+      const hits=await goat('/stats/hits?'+limitedParams);
+      const toprefs=await goat('/stats/toprefs?'+limitedParams);
+      const browsers=await goat('/stats/browsers?'+limitedParams);
+      const systems=await goat('/stats/systems?'+limitedParams);
+      const locations=await goat('/stats/locations?'+limitedParams);
+      const campaigns=await goat('/stats/campaigns?'+limitedParams);
       const result={ok:true,total,hits,stats:{toprefs,browsers,systems,locations,campaigns},days};
       analyticsCache.set(cacheKey,{at:Date.now(),data:result});
       return send(res,200,result);
