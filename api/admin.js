@@ -175,6 +175,24 @@ module.exports = async function handler(req,res) {
       if(!imageUrl)throw new Error('GitHub uploaded the image but did not return its public URL.');
       return send(res,200,{ok:true,image_url:imageUrl});
     }
+    if(body.action==='analytics') {
+      if(!readCookie(req,secret))return send(res,401,{error:'Your session expired. Sign in again.'});
+      if(!process.env.GOATCOUNTER_API_KEY)return send(res,503,{error:'Analytics is not connected yet. Add GOATCOUNTER_API_KEY in Vercel Environment Variables.'});
+      const days=Math.max(1,Math.min(90,Number(body.days)||7));
+      const end=new Date(); const start=new Date(Date.now()-days*24*60*60*1000);
+      const params=new URLSearchParams({start:start.toISOString(),end:end.toISOString(),limit:'20'});
+      const base='https://kblcdailydevotional.goatcounter.com/api/v0';
+      async function goat(path){
+        const response=await fetch(base+path,{headers:{'Authorization':'Bearer '+process.env.GOATCOUNTER_API_KEY,'Content-Type':'application/json','Accept':'application/json'}});
+        const data=await response.json().catch(()=>({}));
+        if(!response.ok){const error=new Error(data.error||'GoatCounter returned '+response.status);error.status=response.status;throw error;}
+        return data;
+      }
+      const [total,hits,toprefs,browsers,systems,locations,campaigns]=await Promise.all([
+        goat('/stats/total?'+params),goat('/stats/hits?'+params),goat('/stats/toprefs?'+params),goat('/stats/browsers?'+params),goat('/stats/systems?'+params),goat('/stats/locations?'+params),goat('/stats/campaigns?'+params)
+      ]);
+      return send(res,200,{ok:true,total,hits,stats:{toprefs,browsers,systems,locations,campaigns},days});
+    }
     if(body.action==='publish') {
       if(!readCookie(req,secret))return send(res,401,{error:'Your session expired. Sign in again.'});
       const content=validateEntries(body.devotionals);
