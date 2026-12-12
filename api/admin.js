@@ -4,6 +4,7 @@ const crypto = require('crypto');
 const COOKIE = 'kblc_admin_session';
 const SESSION_SECONDS = 8 * 60 * 60;
 const attempts = globalThis.__kblcLoginAttempts || (globalThis.__kblcLoginAttempts = new Map());
+const analyticsCache = globalThis.__kblcAnalyticsCache || (globalThis.__kblcAnalyticsCache = new Map());
 
 function send(res, status, data, extraHeaders={}) {
   res.statusCode = status;
@@ -179,19 +180,43 @@ module.exports = async function handler(req,res) {
       if(!readCookie(req,secret))return send(res,401,{error:'Your session expired. Sign in again.'});
       if(!process.env.GOATCOUNTER_API_KEY)return send(res,503,{error:'Analytics is not connected yet. Add GOATCOUNTER_API_KEY in Vercel Environment Variables.'});
       const days=Math.max(1,Math.min(90,Number(body.days)||7));
+      const cacheKey=String(days);
+      const cached=analyticsCache.get(cacheKey);
+      if(cached && Date.now()-cached.at<45000) return send(res,200,{...cached.data,cached:true});
       const end=new Date(); const start=new Date(Date.now()-days*24*60*60*1000);
       const params=new URLSearchParams({start:start.toISOString(),end:end.toISOString(),limit:'20'});
       const base='https://kblcdailydevotional.goatcounter.com/api/v0';
+      let lastGoatRequest=0;
+      const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
       async function goat(path){
-        const response=await fetch(base+path,{headers:{'Authorization':'Bearer '+process.env.GOATCOUNTER_API_KEY,'Content-Type':'application/json','Accept':'application/json'}});
-        const data=await response.json().catch(()=>({}));
-        if(!response.ok){const error=new Error(data.error||'GoatCounter returned '+response.status);error.status=response.status;throw error;}
-        return data;
+        // GoatCounter rate-limits API tokens. Serialize requests and honor its retry hint.
+        const wait=Math.max(0,1100-(Date.now()-lastGoatRequest));
+        if(wait) await pause(wait);
+        for(let attempt=0;attempt<3;attempt++){
+          lastGoatRequest=Date.now();
+          const response=await fetch(base+path,{headers:{'Authorization':'Bearer '+process.env.GOATCOUNTER_API_KEY,'Content-Type':'application/json','Accept':'application/json'}});
+          const data=await response.json().catch(()=>({}));
+          if(response.ok) return data;
+          const message=data.error||data.message||'GoatCounter returned '+response.status;
+          if(response.status===429 && attempt<2){
+            const hint=String(message).match(/try again in\s*([0-9.]+)\s*ms/i);
+            const retryMs=hint?Math.ceil(Number(hint[1]))+150:1500;
+            await pause(Math.max(1100,Math.min(retryMs,10000)));
+            continue;
+          }
+          const error=new Error(message);error.status=response.status;throw error;
+        }
       }
-      const [total,hits,toprefs,browsers,systems,locations,campaigns]=await Promise.all([
-        goat('/stats/total?'+params),goat('/stats/hits?'+params),goat('/stats/toprefs?'+params),goat('/stats/browsers?'+params),goat('/stats/systems?'+params),goat('/stats/locations?'+params),goat('/stats/campaigns?'+params)
-      ]);
-      return send(res,200,{ok:true,total,hits,stats:{toprefs,browsers,systems,locations,campaigns},days});
+      const total=await goat('/stats/total?'+params);
+      const hits=await goat('/stats/hits?'+params);
+      const toprefs=await goat('/stats/toprefs?'+params);
+      const browsers=await goat('/stats/browsers?'+params);
+      const systems=await goat('/stats/systems?'+params);
+      const locations=await goat('/stats/locations?'+params);
+      const campaigns=await goat('/stats/campaigns?'+params);
+      const result={ok:true,total,hits,stats:{toprefs,browsers,systems,locations,campaigns},days};
+      analyticsCache.set(cacheKey,{at:Date.now(),data:result});
+      return send(res,200,result);
     }
     if(body.action==='publish') {
       if(!readCookie(req,secret))return send(res,401,{error:'Your session expired. Sign in again.'});
