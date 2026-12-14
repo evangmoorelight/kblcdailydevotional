@@ -74,31 +74,6 @@ body.dark-mode .menu-links a:hover{background:#294563!important}
 #themeToggle{white-space:nowrap;min-height:40px;padding:9px 11px}
 @media(max-width:520px){.app-topbar{flex-wrap:wrap}.admin-identity{max-width:100%}.app-topbar .back{margin-left:auto}}
 
-
-/* Modern mobile-app sign-in screen. Only the pre-login view is affected. */
-body:not(.admin-unlocked){min-height:100svh!important;padding:24px 16px 40px!important;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 0%,#9dcaff 0%,#e8f2ff 42%,#f4f8ff 100%)!important}
-body:not(.admin-unlocked) .wrap{width:min(100%,440px)!important;margin:auto!important}
-body:not(.admin-unlocked) #adminAuthCard{width:100%;max-width:440px;margin:0 auto!important;padding:30px 25px 22px!important;border-radius:30px!important;background:rgba(255,255,255,.82)!important;border:1px solid rgba(255,255,255,.96)!important;box-shadow:0 24px 70px rgba(18,60,112,.17),inset 0 1px 0 #fff!important;backdrop-filter:blur(26px) saturate(145%)!important;-webkit-backdrop-filter:blur(26px) saturate(145%)!important}
-.login-brand{text-align:center;margin:0 0 23px}
-.login-logo-wrap{width:88px;height:88px;margin:0 auto 15px;padding:5px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#eaf4ff);border:1px solid #d6e8fb;box-shadow:0 9px 24px rgba(7,88,185,.15),0 0 0 6px rgba(255,255,255,.52)}
-.login-logo-wrap img{display:block;width:100%;height:100%;border-radius:50%;object-fit:contain;background:#fff}
-.login-eyebrow{font-size:9px;font-weight:900;letter-spacing:1.55px;color:#3973ad;margin-bottom:8px}
-.login-brand h1{font-size:29px;line-height:1.12;letter-spacing:-.8px;color:#14375f;margin:0 0 8px}
-.login-brand p{font-size:13px;line-height:1.5;color:#70849c;margin:0}
-.login-status{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 20px;padding:10px 12px;border:1px solid #dceafa;border-radius:13px;background:#f3f8ff;color:#55718f;font-size:11px;font-weight:700}
-.login-status-dot{width:7px;height:7px;border-radius:50%;background:#1687ff;box-shadow:0 0 0 4px #1687ff18}
-body:not(.admin-unlocked) #adminAuthCard .field{margin:15px 0}
-body:not(.admin-unlocked) #adminAuthCard .field label{font-size:11px;color:#294c73;margin:0 0 8px 3px}
-body:not(.admin-unlocked) #adminAuthCard .field input{height:51px;padding:0 15px;border-radius:15px;background:#f7faff!important;border:1px solid #d8e6f5!important;color:#17345a!important;font-size:14px;box-shadow:inset 0 1px 2px #153d6908}
-body:not(.admin-unlocked) #adminAuthCard .field input:focus{border-color:#1687ff!important;box-shadow:0 0 0 4px #1687ff18!important}
-body:not(.admin-unlocked) #adminAuthCard .auth-actions{display:block;margin-top:22px}
-body:not(.admin-unlocked) #adminLoginBtn{width:100%;min-height:53px;border-radius:16px;font-size:14px;letter-spacing:.1px;box-shadow:0 10px 22px #0758b936}
-body:not(.admin-unlocked) #adminLoginBtn span{font-size:19px;margin-left:8px}
-.login-security{text-align:center;margin:19px 0 0;color:#8496aa;font-size:10px;line-height:1.5}
-.login-security span{color:#1687a8;margin-right:4px}
-body:not(.admin-unlocked) #adminAuthCard .status{border-radius:13px}
-@media(max-width:380px){body:not(.admin-unlocked){padding:16px 12px 28px!important}body:not(.admin-unlocked) #adminAuthCard{padding:25px 19px 20px!important;border-radius:26px!important}.login-logo-wrap{width:80px;height:80px}.login-brand h1{font-size:26px}}
-
 </style>
 </head>
 <body>
@@ -119,20 +94,14 @@ body:not(.admin-unlocked) #adminAuthCard .status{border-radius:13px}
 <header class="hero"><img class="admin-logo" src="kblc-logo.png" alt="KBLC logo"><h1>KBLC Devotional Publishing</h1><p>Write, preview and publish KBLC devotionals directly to your live website with secure administrator access.</p></header>
 
 <section class="card" id="adminAuthCard">
-  <div class="login-brand">
-    <div class="login-logo-wrap"><img src="kblc-logo.png" alt="Kingdom Builders Lovelife Church logo"></div>
-    <div class="login-eyebrow">KINGDOM BUILDERS LOVELIFE CHURCH</div>
-    <h1>Welcome back</h1>
-    <p>Sign in to your devotional workspace</p>
-  </div>
-  <div class="login-status"><span class="login-status-dot"></span><span id="authState">Checking access…</span></div>
+  <div class="topline"><h2>Secure administrator access</h2><span class="count" id="authState">Checking access…</span></div>
   <form id="adminLoginForm">
     <div class="field"><label for="adminName">Administrator name</label><input id="adminName" type="text" autocomplete="name" maxlength="60" required placeholder="Enter your name"></div>
     <div class="field"><label for="adminPassword">Administrator password</label><input id="adminPassword" type="password" autocomplete="current-password" minlength="16" required placeholder="Enter your secure admin password"></div>
-    <div class="actions auth-actions"><button class="btn" type="submit" id="adminLoginBtn">Sign in securely <span aria-hidden="true">→</span></button><button class="btn secondary" type="button" id="adminLogoutBtn" hidden>Sign out</button></div>
+    <div class="actions"><button class="btn" type="submit" id="adminLoginBtn">Sign in</button><button class="btn secondary" type="button" id="adminLogoutBtn" hidden>Sign out</button></div>
   </form>
   <div class="status" id="authStatus" role="status"></div>
-  <div class="login-security"><span aria-hidden="true">♧</span> Protected administrator access · Secure session</div>
+  <p class="hint">Publishing access is protected by a server-side session. Your GitHub publishing token is never sent to this page.</p>
 </section>
 
 <section class="card" id="writeCard">
@@ -156,7 +125,7 @@ body:not(.admin-unlocked) #adminAuthCard .status{border-radius:13px}
   <div class="status" id="analyticsStatus" role="status"></div>
   <div id="analyticsResults"><div class="empty">Sign in and refresh to load website statistics.</div></div>
 </section>
-<section class="card" id="publishCard"><h2>Publish directly to live website</h2><p class="hint">Send your saved and marked devotionals to the live KBLC website. You must be signed in as an administrator.</p><button class="btn" id="publishNow" type="button" disabled>Publish directly to live website</button></section>
+<section class="card" id="publishCard"><h2>Publish one devotional</h2><p class="hint">Each devotional has its own <b>Publish this devotional</b> button in the phone library. Publish only the entry you choose. Other live devotionals will remain on the website.</p></section>
 <section class="card" id="backupCard"><h2>Backup and import</h2><p class="hint">Import older devotional text or create and restore backups of your phone library.</p><div class="actions"><button class="btn secondary" id="importLegacy" type="button">Import existing Spreaker text archive (one-time)</button><button class="btn secondary" id="exportPublic" type="button">Export website JSON backup</button><button class="btn secondary" id="backupAll" type="button">Download full phone backup</button><label class="btn secondary" for="restoreFile" style="display:inline-flex;align-items:center;cursor:pointer">Restore backup</label><input id="restoreFile" type="file" accept="application/json,.json" hidden></div><div class="status" id="exportStatus" role="status"></div></section>
 </main>
 <script>
@@ -171,7 +140,7 @@ function makeDescription(){const out=[];const scripture=$('scripture').value.tri
 function readForm(published){const date=$('date').value;if(!date)throw new Error('Choose a publication date.');const title=$('title').value.trim(),message=$('message').value.trim();if(!title||!message)throw new Error('Enter a title and today’s message.');return{id:editingId||('kblc-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)),title,published_at:new Date(date+'T12:00:00').toISOString(),description:makeDescription(),image_url:$('image').value.trim(),published:!!published,updated_at:new Date().toISOString()}}
 async function save(published){try{const item=readForm(published);const old=entries.find(x=>x.id===item.id);if(old)item.created_at=old.created_at;else item.created_at=new Date().toISOString();await tx('readwrite',s=>s.put(item));editingId=item.id;await refresh();showStatus(published?'Saved on this phone and marked for website publishing. Sign in and tap Publish directly to live website when ready.':'Draft saved on this phone.');}catch(e){showStatus(e.message)}}
 function clearForm(){editingId=null;$('devotionalForm').reset();$('date').value=today();$('formHeading').textContent='Write a devotional'}
-async function refresh(){entries=await all();$('count').textContent=entries.length+' devotional'+(entries.length===1?'':'s');const root=$('entries');if(!entries.length){root.innerHTML='<div class="empty">No devotionals saved on this phone yet.</div>';return}root.innerHTML=entries.map(e=>`<article class="entry"><strong>${escapeHTML(e.title)}</strong><small>${escapeHTML((e.published_at||'').slice(0,10))} · ${e.published?'Marked for publishing':'Draft'}</small><div class="entry-actions"><button class="btn secondary" data-edit="${escapeHTML(e.id)}">Edit</button><button class="btn secondary" data-toggle="${escapeHTML(e.id)}">${e.published?'Unpublish':'Mark to publish'}</button><button class="btn danger" data-delete="${escapeHTML(e.id)}">Delete</button></div></article>`).join('');root.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>edit(b.dataset.edit));root.querySelectorAll('[data-toggle]').forEach(b=>b.onclick=()=>toggle(b.dataset.toggle));root.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>remove(b.dataset.delete))}
+async function refresh(){entries=await all();$('count').textContent=entries.length+' devotional'+(entries.length===1?'':'s');const root=$('entries');if(!entries.length){root.innerHTML='<div class="empty">No devotionals saved on this phone yet.</div>';return}root.innerHTML=entries.map(e=>`<article class="entry"><strong>${escapeHTML(e.title)}</strong><small>${escapeHTML((e.published_at||'').slice(0,10))} · ${e.published?'Marked for publishing':'Draft'}</small><div class="entry-actions"><button class="btn secondary" data-edit="${escapeHTML(e.id)}">Edit</button><button class="btn" data-publish-one="${escapeHTML(e.id)}">Publish this devotional</button><button class="btn secondary" data-toggle="${escapeHTML(e.id)}">${e.published?'Unpublish':'Mark to publish'}</button><button class="btn danger" data-delete="${escapeHTML(e.id)}">Delete</button></div></article>`).join('');root.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>edit(b.dataset.edit));root.querySelectorAll('[data-publish-one]').forEach(b=>b.onclick=()=>publishOne(b.dataset.publishOne));root.querySelectorAll('[data-toggle]').forEach(b=>b.onclick=()=>toggle(b.dataset.toggle));root.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>remove(b.dataset.delete))}
 function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function edit(id){const e=entries.find(x=>x.id===id);if(!e)return;editingId=id;$('title').value=e.title||'';$('date').value=(e.published_at||today()).slice(0,10);$('image').value=e.image_url||'';const raw=e.description||'';const sec=raw.match(/SCRIPTURE:\s*([\s\S]*?)(?=\n\s*MESSAGE:|$)/i);const msg=raw.match(/MESSAGE:\s*([\s\S]*?)(?=\n\s*PRAYER:|$)/i);const pray=raw.match(/PRAYER:\s*([\s\S]*)$/i);$('scripture').value=sec?sec[1].trim():'';$('message').value=msg?msg[1].trim():raw;$('prayer').value=pray?pray[1].trim():'';$('formHeading').textContent='Edit devotional';window.scrollTo({top:0,behavior:'smooth'})}
 async function toggle(id){const e=entries.find(x=>x.id===id);if(!e)return;e.published=!e.published;await tx('readwrite',s=>s.put(e));await refresh()}
@@ -240,7 +209,6 @@ function setAdminState(signedIn, adminName='') {
   $('adminName').disabled=adminSignedIn;
   $('adminPassword').disabled=adminSignedIn;
   $('adminLogoutBtn').hidden=!adminSignedIn;
-  $('publishNow').disabled=!adminSignedIn;
   $('refreshAnalytics').disabled=!adminSignedIn;
   if(adminSignedIn){
     const name=adminName || sessionStorage.getItem('kblcAdminName') || 'Administrator';
@@ -303,42 +271,26 @@ $('adminLogoutBtn').addEventListener('click',async()=>{
   sessionStorage.removeItem('kblcAdminName');
   setAdminState(false); authMessage('You have signed out.');
 });
-$('publishNow').addEventListener('click',async()=>{
+async function publishOne(id){
   if(!adminSignedIn){authMessage('Please sign in before publishing.');return;}
-  const btn=$('publishNow');btn.disabled=true;btn.textContent='Checking saved devotionals…';
-  try {
-    // Always fetch the current server copy immediately before publishing. This
-    // prevents an out-of-date phone library from accidentally omitting entries.
-    const remote=await adminRequest('/api/admin',{method:'GET'});
-    await mergeRemoteEntries(remote.devotionals||[]);
-    const published=entries.filter(e=>e&&e.published===true).map(({id,title,published_at,description,image_url,updated_at})=>({
-      id,title,published_at,description,image_url,published:true,updated_at:updated_at||new Date().toISOString()
-    })).sort((a,b)=>String(b.published_at).localeCompare(String(a.published_at)));
-    if(!published.length)throw new Error('There are no devotionals marked for publishing. Open Your phone library and tap “Mark to publish” first.');
-    if(!confirm('Publish '+published.length+' devotional(s) to the live KBLC website now? Existing published entries will be included.'))return;
-    btn.textContent='Publishing…';
-    const result=await adminRequest('/api/admin',{method:'POST',body:JSON.stringify({action:'publish',devotionals:published})});
-    // Verify that the protected GitHub-backed endpoint can read every submitted
-    // item back after the commit; do not report success on an unverified write.
-    const verify=await adminRequest('/api/admin',{method:'GET'});
-    const verifiedIds=new Set((verify.devotionals||[]).map(x=>String(x.id)));
-    const missing=published.filter(x=>!verifiedIds.has(String(x.id)));
-    if(missing.length)throw new Error('GitHub accepted the request, but '+missing.length+' devotional(s) could not be verified in the published file. Check the Vercel production branch setting.');
-    authMessage('Published and verified: '+published.length+' devotional(s). GitHub commit '+(result.commit||'created')+'.',true);
-    showStatus('GitHub file verified. Vercel must finish deploying the same branch before the public homepage updates. If the new entries still do not appear after deployment, check Vercel → Settings → Git → Production Branch against the GITHUB_BRANCH environment variable.','exportStatus');
-  } catch(err) {
-    authMessage(err.message||'Publishing failed. Your local drafts are still saved.');
-    showStatus(err.message||'Publishing failed. Your phone library has not been deleted.','exportStatus');
-  } finally {btn.disabled=!adminSignedIn;btn.textContent='Publish directly to live website';}
-});
+  const entry=entries.find(e=>e.id===id);
+  if(!entry){authMessage('That devotional could not be found in your phone library.');return;}
+  if(!confirm('Publish only “'+entry.title+'” to the live KBLC website? Other published devotionals will be kept.'))return;
+  const button=Array.from(document.querySelectorAll('[data-publish-one]')).find(b=>b.dataset.publishOne===id);
+  if(button){button.disabled=true;button.textContent='Publishing…';}
+  try{
+    const devotional={id:entry.id,title:entry.title,published_at:entry.published_at,description:entry.description,image_url:entry.image_url||'',published:true,updated_at:new Date().toISOString()};
+    const result=await adminRequest('/api/admin',{method:'POST',body:JSON.stringify({action:'publish-one',devotional})});
+    entry.published=true;entry.updated_at=devotional.updated_at;
+    await tx('readwrite',s=>s.put(entry));
+    await refresh();
+    authMessage('Published “'+entry.title+'” successfully. GitHub commit '+(result.commit||'created')+'. Other live devotionals were preserved.',true);
+  }catch(err){
+    authMessage(err.message||'Publishing failed. Your phone copy is still saved.');
+    if(button){button.disabled=false;button.textContent='Publish this devotional';}
+  }
+}
 
-let analyticsDays=7;
-function metricCard(label,value){return `<div class="entry"><small>${escapeHTML(label)}</small><strong style="display:block;font-size:1.45rem;margin-top:5px">${escapeHTML(value)}</strong></div>`}
-function statsList(title,items){const rows=(Array.isArray(items)?items:[]).slice(0,8);return `<div class="entry"><strong>${escapeHTML(title)}</strong>${rows.length?rows.map(x=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #dce5ef"><span>${escapeHTML(x.name||x.path||x.title||x.label||'Other')}</span><b>${escapeHTML(String(x.count??x.total??x.visitors??x.pageviews??0))}</b></div>`).join(''):'<p class="hint">No data yet.</p>'}</div>`}
-function showAnalytics(data){const total=data.total||{};const hits=data.hits||{};const stats=data.stats||{};const totalVisitors=total.total??total.visitors??0;const pageviews=hits.total??hits.pageviews??hits.count??0;const paths=hits.hits||hits.stats||hits.paths||[];$('analyticsResults').innerHTML=`<div class="entry" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px">${metricCard('Visitors',totalVisitors)}${metricCard('Page views',pageviews)}${metricCard('Popular pages',paths.length)}</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px">${statsList('Most visited pages',paths)}${statsList('Top referrers',stats.toprefs?.stats||stats.toprefs)}${statsList('Countries',stats.locations?.stats||stats.locations)}${statsList('Browsers',stats.browsers?.stats||stats.browsers)}${statsList('Devices / systems',stats.systems?.stats||stats.systems)}${statsList('Campaigns',stats.campaigns?.stats||stats.campaigns)}</div>`}
-async function loadAnalytics(){const status=$('analyticsStatus');status.classList.add('show');if(!adminSignedIn){status.textContent='Your admin session is not active. Sign in again, then refresh the report.';return}const btn=$('refreshAnalytics');btn.disabled=true;btn.textContent='Loading…';status.textContent='Loading GoatCounter statistics…';try{const r=await adminRequest('/api/admin',{method:'POST',body:JSON.stringify({action:'analytics',days:analyticsDays})});showAnalytics(r);$('analyticsRangeLabel').textContent='Last '+analyticsDays+' days';status.textContent='Statistics updated successfully.';}catch(e){status.textContent='Analytics error: '+(e.message||'Could not load statistics.');}finally{btn.disabled=!adminSignedIn;btn.textContent='Refresh analysis'}}
-$('refreshAnalytics').addEventListener('click',loadAnalytics);
-document.querySelectorAll('[data-analytics-days]').forEach(b=>b.addEventListener('click',()=>{analyticsDays=Number(b.dataset.analyticsDays);loadAnalytics()}));
 async function init(){if(!('indexedDB'in window)){showStatus('This browser does not support local phone storage. Please use Chrome on Android.');return}db=await openDB();entries=await all();if(!entries.length){try{const r=await fetch('./devotionals.json',{cache:'no-store'});if(r.ok){const d=await r.json(),arr=Array.isArray(d)?d:(d.devotionals||[]);for(const item of arr)if(item&&item.id)await tx('readwrite',s=>s.put({...item,published:item.published!==false}))}}catch(e){/* first install or offline: start with an empty library */}}await refresh(); await checkAdminSession()}
 init().catch(e=>showStatus('Phone storage could not be opened: '+e.message));
 })();
