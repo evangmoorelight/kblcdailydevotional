@@ -124,6 +124,25 @@ function validateEntries(value) {
   if(Buffer.byteLength(json,'utf8')>900000)throw new Error('Published content is too large for the GitHub file limit. Reduce image-free text or the number of entries.');
   return json;
 }
+
+async function goatCounterRequest(path, start, end) {
+  const site = String(process.env.GOATCOUNTER_SITE || '').trim().replace(/^https?:\/\//,'').replace(/\/+$/,'');
+  const token = process.env.GOATCOUNTER_API_KEY;
+  if (!site || !token) throw new Error('Website analysis is not configured. Add GOATCOUNTER_SITE and GOATCOUNTER_API_KEY in Vercel Environment Variables.');
+  if (!/^[a-z0-9.-]+$/i.test(site)) throw new Error('GOATCOUNTER_SITE must be your GoatCounter site host, without https:// or a path.');
+  const url = new URL(`https://${site}/api/v0/${path}`);
+  url.searchParams.set('start', start);
+  url.searchParams.set('end', end);
+  const response = await fetch(url, {headers: {'Authorization':'Bearer '+token, 'Accept':'application/json'}});
+  const data = await response.json().catch(()=>({}));
+  if (!response.ok) {
+    const err = new Error(data.error || data.message || ('GoatCounter API returned '+response.status));
+    err.status = response.status;
+    throw err;
+  }
+  return data;
+}
+
 module.exports = async function handler(req,res) {
   res.setHeader('Cache-Control','no-store, max-age=0');
   try {
@@ -154,6 +173,51 @@ module.exports = async function handler(req,res) {
       return send(res,200,{ok:true,devotionals:live.devotionals},{'Set-Cookie':issueCookie(secret)});
     }
     if(body.action==='logout')return send(res,200,{ok:true},{'Set-Cookie':cookieOptions(0)});
+    if(body.action==='upload-image') {
+      if(!readCookie(req,secret))return send(res,401,{error:'Your session expired. Sign in again.'});
+      const encoded=String(body.imageBase64||'');
+      if(!encoded || encoded.length>4_200_000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(encoded))
+        return send(res,400,{error:'The image is missing or too large. Please try a smaller photo.'});
+      const bytes=Buffer.from(encoded,'base64');
+      if(!bytes.length || bytes.length>3*1024*1024)
+        return send(res,400,{error:'Please upload an image smaller than 3 MB after resizing.'});
+      const mime=String(body.imageMimeType||'');
+      const extensions={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'};
+      const ext=extensions[mime];
+      if(!ext)return send(res,400,{error:'Use a JPG, PNG, WEBP or GIF image.'});
+      const {branch}=repoConfig();
+      const imagePath=(process.env.GITHUB_IMAGE_PATH||'images/devotionals').replace(/^\/+|\/+$/g,'');
+      const filename='kblc-'+Date.now()+'-'+crypto.randomBytes(4).toString('hex')+'.'+ext.toLowerCase();
+      const imageApi=`https://api.github.com/repos/${encodeURIComponent(process.env.GITHUB_OWNER)}/${encodeURIComponent(process.env.GITHUB_REPO)}/contents/${(imagePath+'/'+filename).split('/').map(encodeURIComponent).join('/')}`;
+      const uploaded=await githubRequest(imageApi,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'Upload KBLC devotional image',content:bytes.toString('base64'),branch})});
+      const imageUrl=uploaded.content&&uploaded.content.download_url;
+      if(!imageUrl)throw new Error('GitHub uploaded the image but did not return its public URL.');
+      return send(res,200,{ok:true,image_url:imageUrl});
+    }
+    if(body.action==='analytics') {
+      if(!readCookie(req,secret))return send(res,401,{error:'Your session expired. Sign in again.'});
+      const days=Math.max(1,Math.min(90,Number(body.days)||7));
+      const endDate=new Date();
+      const startDate=new Date(endDate.getTime()-days*24*60*60*1000);
+      const isoDate=d=>d.toISOString().slice(0,10);
+      const start=isoDate(startDate), end=isoDate(endDate);
+      const [total,hits,toprefs,locations,browsers,systems,campaigns] = await Promise.all([
+        goatCounterRequest('stats/total',start,end),
+        goatCounterRequest('stats/hits',start,end),
+        goatCounterRequest('stats/toprefs',start,end),
+        goatCounterRequest('stats/locations',start,end),
+        goatCounterRequest('stats/browsers',start,end),
+        goatCounterRequest('stats/systems',start,end),
+        goatCounterRequest('stats/campaigns',start,end)
+      ]);
+      const list = v => Array.isArray(v) ? v : (Array.isArray(v?.stats) ? v.stats : []);
+      const hitRows = list(hits.hits || hits);
+      return send(res,200,{
+        total,
+        hits:{...hits,hits:hitRows},
+        stats:{toprefs:list(toprefs.stats || toprefs),locations:list(locations.stats || locations),browsers:list(browsers.stats || browsers),systems:list(systems.stats || systems),campaigns:list(campaigns.stats || campaigns)}
+      });
+    }
     if(body.action==='publish-one') {
       if(!readCookie(req,secret))return send(res,401,{error:'Your session expired. Sign in again.'});
       // A successful single-item publish becomes the newest homepage devotional.
