@@ -443,6 +443,23 @@ webpushr('setup',{'key':'BBSZo9PZPh4TH0kG-wOFDHn4nljCWkgfZUYmh8DT1ns7mQHd63C7yXw
 @media(min-width:761px){#dailyDevotional .reading-column{padding-left:clamp(32px,6vw,100px)!important;padding-right:clamp(32px,6vw,100px)!important}}
 </style>
 
+
+<style id="kblc-birthday-slideshow-styles">
+.kblc-birthday-slideshow{width:100vw;max-width:none;margin:18px 0 22px;position:relative;left:50%;transform:translateX(-50%);overflow:hidden;border-radius:0;background:#071b36;box-shadow:0 14px 34px rgba(5,35,75,.18);color:#fff;isolation:isolate}
+.kblc-birthday-slideshow .birthday-slide{display:none;position:relative;width:100%;height:auto;min-height:0;padding:0;background:#071b36;overflow:hidden}
+.kblc-birthday-slideshow .birthday-slide.active{display:block;animation:kblcBirthdayFade .7s ease both}
+.kblc-birthday-slideshow .birthday-slide img{display:block;width:100%;height:auto;max-height:none;object-fit:initial;object-position:center;border:0;border-radius:0;box-shadow:none}
+.kblc-birthday-slideshow .birthday-copy{display:none}
+.kblc-birthday-slideshow .birthday-eyebrow{font-size:clamp(9px,1.6vw,12px);font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#f7d889;margin:0 0 9px}
+.kblc-birthday-slideshow h2{font-size:clamp(19px,3.6vw,34px);line-height:1.12;margin:0 0 9px;color:#fff}
+.kblc-birthday-slideshow p{font-size:clamp(12px,1.8vw,15px);margin:0;color:#e3efff}
+.kblc-birthday-slideshow .birthday-dots{position:absolute;bottom:12px;right:18px;display:flex;gap:7px;z-index:3}
+.kblc-birthday-slideshow .birthday-dot{width:8px;height:8px;border:0;border-radius:50%;padding:0;background:rgba(255,255,255,.48);cursor:pointer}
+.kblc-birthday-slideshow .birthday-dot[aria-current="true"]{background:#ffd978;transform:scale(1.25)}
+@keyframes kblcBirthdayFade{from{opacity:.35}to{opacity:1}}
+@media(max-width:520px){.kblc-birthday-slideshow{width:100vw;margin:14px 0 18px;border-radius:0}.kblc-birthday-slideshow .birthday-slide{height:auto;padding:0}.kblc-birthday-slideshow .birthday-slide img{width:100%;height:auto;object-fit:initial}.kblc-birthday-slideshow .birthday-dots{bottom:9px;right:13px}}
+@media(prefers-reduced-motion:reduce){.kblc-birthday-slideshow .birthday-slide.active{animation:none}}
+</style>
 </head>  
 <body class="splash-active">  
 <div id="splash"><img class="splash-logo" src="kblc-logo.png" alt="KBLC Logo"><div class="splash-title">KBLC <span>DAILY DEVOTIONAL</span></div><div class="splash-subtitle">Read • Reflect • Pray • Grow</div><div class="splash-bar"></div></div>  
@@ -478,6 +495,21 @@ webpushr('setup',{'key':'BBSZo9PZPh4TH0kG-wOFDHn4nljCWkgfZUYmh8DT1ns7mQHd63C7yXw
     <div class="church-rhema">TODAY'S RHEMA WORD</div>
     <div class="church-downloads" title="Published devotionals"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg><span><strong id="devotionalCount">0</strong> Published Devotionals</span></div>  
   </section>
+
+<section class="kblc-birthday-slideshow" id="kblcBirthdaySlideshow" aria-label="Celebrating our pastors' birthdays" aria-roledescription="carousel">
+  <article class="birthday-slide active" aria-hidden="false">
+    <img src="Abie_Osale_Birthday_Blue.jpg" alt="Pst. (Barr.) Abie Osale" loading="eager">
+    <div class="birthday-copy"><div class="birthday-eyebrow">Celebrating our pastor</div><h2>Pst. (Barr.) Abie Osale</h2><p>Birthday celebration • December 21</p></div>
+  </article>
+  <article class="birthday-slide" aria-hidden="true">
+    <img src="Billmatt_Osale_Birthday_Blue.jpg" alt="Pastor Billmatt Osale" loading="lazy">
+    <div class="birthday-copy"><div class="birthday-eyebrow">Celebrating our pastor</div><h2>Pastor Billmatt Osale</h2><p>Birthday celebration • January 28</p></div>
+  </article>
+  <div class="birthday-dots" aria-label="Choose birthday slide"><button class="birthday-dot" type="button" aria-label="Show Abie Osale" aria-current="true"></button><button class="birthday-dot" type="button" aria-label="Show Billmatt Osale" aria-current="false"></button></div>
+</section>
+<script id="kblc-birthday-slideshow-script">
+(function(){var root=document.getElementById('kblcBirthdaySlideshow');if(!root)return;var slides=[].slice.call(root.querySelectorAll('.birthday-slide'));var dots=[].slice.call(root.querySelectorAll('.birthday-dot'));var index=0;var timer;function show(n){index=(n+slides.length)%slides.length;slides.forEach(function(slide,i){var active=i===index;slide.classList.toggle('active',active);slide.setAttribute('aria-hidden',active?'false':'true');});dots.forEach(function(dot,i){dot.setAttribute('aria-current',i===index?'true':'false');});}function start(){stop();timer=window.setInterval(function(){show(index+1);},5000);}function stop(){if(timer){window.clearInterval(timer);timer=null;}}dots.forEach(function(dot,i){dot.addEventListener('click',function(){show(i);start();});});root.addEventListener('mouseenter',stop);root.addEventListener('mouseleave',start);root.addEventListener('focusin',stop);root.addEventListener('focusout',start);document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else start();});show(0);start();})();
+</script>
   <section class="hero"><div class="hero-panel"><div class="hero-content">  
     <div class="hero-photo"><img src="hero-photo.jpg" alt="Pastors"></div>  
     <div class="hero-top"><img class="hero-logo" src="kblc-logo.png" alt="KBLC Logo"><div class="hero-brand-text">Kingdom Builders<br>Lovelife Church</div></div>  
