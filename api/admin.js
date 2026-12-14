@@ -156,7 +156,10 @@ module.exports = async function handler(req,res) {
     if(body.action==='logout')return send(res,200,{ok:true},{'Set-Cookie':cookieOptions(0)});
     if(body.action==='publish-one') {
       if(!readCookie(req,secret))return send(res,401,{error:'Your session expired. Sign in again.'});
-      const one=JSON.parse(validateEntries([body.devotional])).devotionals[0];
+      // A successful single-item publish becomes the newest homepage devotional.
+      // Do not trust an old draft date when determining publication order.
+      const submitted=body.devotional&&typeof body.devotional==='object'?body.devotional:{};
+      const one=JSON.parse(validateEntries([{...submitted,published_at:new Date().toISOString()}])).devotionals[0];
       const {branch,api}=repoConfig();
       const current=await readPublished();
       const byId=new Map((current.devotionals||[]).map(item=>[item.id,item]));
