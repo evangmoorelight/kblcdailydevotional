@@ -322,30 +322,12 @@ img,canvas,svg{max-width:100%}
 .sge-card .sge-note{color:var(--muted);font-size:12px;line-height:1.7;margin:18px 0 0}
 
 
-/* Compact birthday countdown with Pastor's portrait on the right */
-.birthday-countdown{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:14px;width:min(100% - 28px,760px);margin:14px auto 28px;padding:16px;border:1px solid #d5e5f7;border-radius:22px;background:linear-gradient(145deg,#fff,#f2f7ff);box-shadow:0 12px 30px #0758b91a;text-align:left;overflow:hidden}
-.birthday-image-wrap{order:2;flex:0 0 104px;width:104px;height:104px;border-radius:50%;overflow:hidden;background:#edf4fc;border:4px solid #fff;box-shadow:0 4px 16px #0758b933;}
-.birthday-image-wrap img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%;border-radius:50%}
-.birthday-countdown-copy{order:1;min-width:0;flex:1;padding:0}
-.birthday-kicker{color:#c92332;font-size:10px;font-weight:900;letter-spacing:1.2px}
-.birthday-countdown h2{margin:6px 0 4px;color:#073b8e;font-size:clamp(17px,3vw,25px);font-weight:900;line-height:1.2}
-.birthday-countdown-copy>p{margin:0 0 12px;color:#6685a2;font-size:11px;font-weight:700}
-.birthday-timer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:480px;margin:0}
-.birthday-timer div{padding:9px 3px;border:1px solid #d5e5f7;border-radius:11px;background:#fff;text-align:center}
-.birthday-timer strong{display:block;color:#073b8e;font-size:clamp(18px,4vw,27px);font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1}
-.birthday-timer span{display:block;margin-top:5px;color:#c8951d;font-size:8px;font-weight:900;letter-spacing:.7px}
-.birthday-message{margin-top:9px;color:#6685a2;font-size:10px;font-weight:700}
-body:not(.light-theme) .birthday-countdown{background:linear-gradient(145deg,#10213a,#0b1b31);border-color:#294766}
-body:not(.light-theme) .birthday-countdown h2,body:not(.light-theme) .birthday-timer strong{color:#b9dcff}
-body:not(.light-theme) .birthday-countdown-copy>p,body:not(.light-theme) .birthday-message{color:#a7bfd9}
-body:not(.light-theme) .birthday-timer div{background:#132b48;border-color:#31577f}
+
 .side-menu #allDevotionals{margin:14px 0 20px!important;padding:14px!important;width:100%;box-shadow:none;border-radius:16px}
 .side-menu #allDevotionals .episodes-head h3{font-size:14px}
 .side-menu #allDevotionals .episode-item{padding:11px}
 .side-menu #allDevotionals .episode-item b{font-size:10px}
 .side-menu #allDevotionals .search-box input{font-size:11px}
-.birthday-image-wrap{border-color:#ffffffcc}
-@media(max-width:420px){.birthday-countdown{width:calc(100% - 20px);gap:9px;padding:11px;margin:10px auto 20px}.birthday-image-wrap{flex-basis:76px;width:76px;height:76px;border-width:3px}.birthday-kicker{font-size:8px;letter-spacing:.8px}.birthday-countdown h2{font-size:15px}.birthday-countdown-copy>p{font-size:9px;margin-bottom:8px}.birthday-timer{gap:4px}.birthday-timer div{padding:7px 2px}.birthday-timer strong{font-size:17px}.birthday-timer span{font-size:7px;letter-spacing:0}.birthday-message{font-size:8px;margin-top:7px}}
 
 /* Offline/PWA controls */
 .pwa-install-btn{display:none;width:100%;margin-top:12px;padding:12px;border:1px solid #ffffff70;border-radius:12px;background:#ffffff;color:#073b8e;font-size:11px;font-weight:900}
@@ -398,22 +380,11 @@ header:after{color:var(--heading)!important;text-shadow:0 1px 12px rgba(22,135,2
 .book-page{background:rgba(255,255,255,.92)!important;border:1px solid rgba(255,255,255,.7)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 8px 24px rgba(5,55,125,.08)!important}
 .page-controls,.search-box input,.episode-item,.notification-btn{background:var(--soft)!important;border-color:var(--line)!important;color:var(--text)!important;backdrop-filter:blur(12px)!important}
 .page-btn,.share-devotional-btn,.alert-open{background:linear-gradient(120deg,#062b67,#0758b9,#1687ff)!important;box-shadow:0 8px 18px rgba(7,88,185,.22)!important}
-.birthday-countdown{background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(224,239,255,.58))!important;border:1px solid rgba(255,255,255,.78)!important;box-shadow:0 18px 42px rgba(5,55,125,.14),inset 0 1px 0 rgba(255,255,255,.85)!important;backdrop-filter:blur(24px) saturate(160%)!important;-webkit-backdrop-filter:blur(24px) saturate(160%)!important}
-.birthday-countdown h2{color:#062b67!important}
-.birthday-countdown-copy>p,.birthday-message{color:#54769a!important}
-.birthday-timer div{background:rgba(255,255,255,.58)!important;border:1px solid rgba(111,169,229,.28)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.85)!important}
-.birthday-timer strong{color:#073b8e!important}
-.birthday-timer span{color:#1687ff!important}
-.birthday-image-wrap{border:3px solid rgba(255,255,255,.9)!important;box-shadow:0 8px 24px rgba(5,55,125,.2)!important}
-body:not(.light-theme) .birthday-countdown{background:linear-gradient(135deg,rgba(8,42,87,.84),rgba(8,67,130,.62))!important;border-color:rgba(130,190,255,.25)!important}
-body:not(.light-theme) .birthday-countdown h2,body:not(.light-theme) .birthday-timer strong{color:#e8f4ff!important}
-body:not(.light-theme) .birthday-countdown-copy>p,body:not(.light-theme) .birthday-message{color:#b5d3f1!important}
-body:not(.light-theme) .birthday-timer div{background:rgba(3,25,58,.55)!important;border-color:rgba(130,190,255,.22)!important}
 footer{color:var(--muted)!important}
 #splash{background:radial-gradient(circle at 50% 40%,rgba(22,135,255,.22),transparent 55%),var(--bg)!important}
 .connection-status{background:linear-gradient(120deg,#062b67,#0758b9,#1687ff)!important;backdrop-filter:blur(16px)!important}
 @media(max-width:760px){.player-column{padding-left:5%!important;padding-right:5%!important}.reading-column{padding-left:5%!important;padding-right:5%!important}}
-@media(prefers-reduced-transparency:reduce){header,.side-menu,#dailyDevotional.card,.card,.birthday-countdown,.page-controls{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+@media(prefers-reduced-transparency:reduce){header,.side-menu,#dailyDevotional.card,.card,.page-controls{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 
 
 /* Direct text devotional mode: no Spreaker audio player is used. */
@@ -432,23 +403,6 @@ footer{color:var(--muted)!important}
 .top-quick-actions .alert-close{font-size:13px!important;padding:2px 4px!important}
 .top-quick-actions .alert-open{flex:0 0 auto!important;width:auto!important;margin:0!important;padding:7px 9px!important;border-radius:8px!important;font-size:9px!important;white-space:nowrap!important;box-shadow:none!important}
 @media(max-width:420px){.top-quick-actions{gap:7px!important;padding:0 8px!important}.top-quick-actions .readaloud-btn{min-width:68px!important;padding:7px 9px!important;font-size:11px!important}.top-quick-actions .new-episode-alert{padding:7px!important}.top-quick-actions .alert-title{font-size:8px!important}.top-quick-actions .alert-open{padding:7px!important;font-size:8px!important}}
-
-/* KBLC automatic birthday picture slideshow */
-.kblc-birthday-slideshow{width:min(1120px,calc(100% - 24px));margin:14px auto 22px;position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(135deg,#062b67,#1687ff);border:1px solid rgba(255,255,255,.55);box-shadow:0 16px 38px rgba(5,55,125,.2);isolation:isolate}
-.kblc-birthday-slideshow .slide-track{position:relative;aspect-ratio:16/9;min-height:180px}
-.kblc-birthday-slideshow .birthday-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s ease; margin:0}
-.kblc-birthday-slideshow .birthday-slide.is-active{opacity:1;visibility:visible}
-.kblc-birthday-slideshow .birthday-slide img{display:block;width:100%;height:100%;object-fit:contain;background:#082b59}
-.kblc-birthday-slideshow .slide-shade{position:absolute;inset:auto 0 0;padding:24px 18px 14px;background:linear-gradient(transparent,rgba(0,20,55,.55));color:#fff;font-weight:700;font-size:clamp(13px,2.4vw,18px);text-shadow:0 1px 5px rgba(0,0,0,.5);pointer-events:none}
-.kblc-birthday-slideshow .slide-control{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:42px;height:42px;border:1px solid rgba(255,255,255,.7);border-radius:50%;background:rgba(4,38,86,.55);backdrop-filter:blur(8px);color:#fff;font-size:25px;line-height:1;display:grid;place-items:center;cursor:pointer}
-.kblc-birthday-slideshow .slide-control.prev{left:12px}.kblc-birthday-slideshow .slide-control.next{right:12px}
-.kblc-birthday-slideshow .slide-dots{position:absolute;z-index:3;left:0;right:0;bottom:9px;display:flex;justify-content:center;gap:8px}
-.kblc-birthday-slideshow .slide-dot{width:9px;height:9px;padding:0;border:1px solid #fff;border-radius:99px;background:rgba(255,255,255,.5);cursor:pointer}
-.kblc-birthday-slideshow .slide-dot[aria-current="true"]{width:24px;background:#fff}
-.kblc-birthday-slideshow .slide-control:focus-visible,.kblc-birthday-slideshow .slide-dot:focus-visible{outline:3px solid #ffd66b;outline-offset:3px}
-@media(max-width:600px){.kblc-birthday-slideshow{width:calc(100% - 18px);border-radius:17px;margin:10px auto 16px}.kblc-birthday-slideshow .slide-track{min-height:160px}.kblc-birthday-slideshow .slide-control{width:36px;height:36px;font-size:21px}.kblc-birthday-slideshow .slide-control.prev{left:8px}.kblc-birthday-slideshow .slide-control.next{right:8px}}
-@media(prefers-reduced-motion:reduce){.kblc-birthday-slideshow .birthday-slide{transition:none}}
-
 </style>  
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="kblc-logo.png">
@@ -517,45 +471,12 @@ webpushr('setup',{'key':'BBSZo9PZPh4TH0kG-wOFDHn4nljCWkgfZUYmh8DT1ns7mQHd63C7yXw
   <div class="menu-footer"><div class="menu-footer-card"><strong>Welcome to KBLC</strong><p>Grow in God's Word every day. Listen, reflect, pray and keep your faith alive.</p><button class="pwa-install-btn" id="installAppBtn" type="button">Install KBLC App</button></div><div class="menu-footer-copy">© <span id="menuYear"></span> Kingdom Builders Lovelife Church INC.<br><a href="admin.html" style="color:inherit;text-decoration:underline">Devotional Admin</a></div></div>  
 </aside>  
 <main class="container">
-  <section class="kblc-birthday-slideshow" id="kblcBirthdaySlideshow" aria-label="Church family birthday celebrations" aria-roledescription="carousel">
-    <div class="slide-track">
-      <figure class="birthday-slide is-active" aria-hidden="false">
-        <img src="./Abie_Osale_Birthday_Blue.jpg" alt="Happy birthday in advance to Pst. (Barr.) Abie Osale, December 21" loading="eager" fetchpriority="high">
-      </figure>
-      <figure class="birthday-slide" aria-hidden="true">
-        <img src="./Billmatt_Osale_Birthday_Blue.jpg" alt="Happy birthday in advance to Pastor Billmatt Osale (FMC), January 28" loading="lazy">
-      </figure>
-    </div>
-    <button class="slide-control prev" type="button" aria-label="Previous birthday picture">‹</button>
-    <button class="slide-control next" type="button" aria-label="Next birthday picture">›</button>
-    <div class="slide-dots" aria-label="Choose birthday picture">
-      <button class="slide-dot" type="button" aria-label="Show Abie Osale birthday picture" aria-current="true"></button>
-      <button class="slide-dot" type="button" aria-label="Show Billmatt Osale birthday picture" aria-current="false"></button>
-    </div>
-  </section>
-
   <div class="top-quick-actions" aria-label="Quick devotional controls"><button class="notification-btn readaloud-btn" id="readAloudBtn" type="button"><svg class="icon" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4zM16 9.5a4 4 0 0 1 0 5M18.5 7a7.5 7.5 0 0 1 0 10"/></svg><span>Play</span></button><div class="new-episode-alert" id="newEpisodeAlert"><div class="alert-top"><div class="alert-icon">🔔</div><div class="alert-text"><div class="alert-label">New Devotional</div><div class="alert-title" id="newEpisodeTitle">New KBLC Daily Devotional available</div></div><button class="alert-close" id="closeEpisodeAlert" aria-label="Close">✕</button></div><button class="alert-open" id="openNewEpisode">Listen Now</button></div></div>  
   <section class="church-masthead" aria-label="Kingdom Builders Lovelife Church">  
     <div class="logo-stage" id="logoStage"><canvas id="logoViz" aria-hidden="true"></canvas><span class="logo-ring r1"></span><span class="logo-ring r2"></span><div class="church-logo-glow"><img src="kblc-logo.png" alt="Kingdom Builders Lovelife Church logo"></div></div>  
     <div class="church-name notranslate" translate="no">KINGDOM BUILDERS<br>LOVELIFE CHURCH INC.</div>  
     <div class="church-rhema">TODAY'S RHEMA WORD</div>
     <div class="church-downloads" title="Published devotionals"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg><span><strong id="devotionalCount">0</strong> Published Devotionals</span></div>  
-  </section>
-
-  <section class="birthday-countdown" aria-label="Pastor Billmatt Osale birthday countdown">
-    <div class="birthday-image-wrap"><img src="pastor-billmatt-circle.jpg" alt="Pastor Billmatt Osale"></div>
-    <div class="birthday-countdown-copy">
-      <div class="birthday-kicker">🎉 CELEBRATING OUR PASTOR</div>
-      <h2>Pastor Billmatt Osale’s Birthday</h2>
-      <p>Counting down to January 28</p>
-      <div class="birthday-timer" role="timer" aria-live="off">
-        <div><strong id="birthdayDays">--</strong><span>DAYS</span></div>
-        <div><strong id="birthdayHours">--</strong><span>HOURS</span></div>
-        <div><strong id="birthdayMinutes">--</strong><span>MINUTES</span></div>
-        <div><strong id="birthdaySeconds">--</strong><span>SECONDS</span></div>
-      </div>
-      <div class="birthday-message" id="birthdayMessage">The celebration is getting closer!</div>
-    </div>
   </section>
   <section class="hero"><div class="hero-panel"><div class="hero-content">  
     <div class="hero-photo"><img src="hero-photo.jpg" alt="Pastors"></div>  
@@ -597,26 +518,6 @@ webpushr('setup',{'key':'BBSZo9PZPh4TH0kG-wOFDHn4nljCWkgfZUYmh8DT1ns7mQHd63C7yXw
 </main>  
 <div class="sge-pop" id="sgePop" role="dialog" aria-modal="true" aria-labelledby="sgePopTitle"><div class="sge-pop-box"><button class="sge-pop-x" id="sgePopX" aria-label="Close">✕</button><div class="sge-pop-icon">🙏</div><h3 id="sgePopTitle">Join the SGE Prayer</h3><p>When you are done with today's devotional, don't forget to join the <strong>SGE Prayer</strong> and seek God early with us.</p><a class="sge-pop-join" id="sgePopJoin" href="https://t.me/+fcuP97Z4W604MDc0" target="_blank" rel="noopener">Join SGE Prayer</a><button class="sge-pop-later" id="sgePopLater" type="button">I will join later</button></div></div>
   
-<script>
-/* Annual birthday countdown: January 28, local device time. */
-(function(){
-  const ids=['birthdayDays','birthdayHours','birthdayMinutes','birthdaySeconds'];
-  const els=ids.map(id=>document.getElementById(id));
-  const message=document.getElementById('birthdayMessage');
-  if(els.some(el=>!el))return;
-  function tick(){
-    const now=new Date();
-    let target=new Date(now.getFullYear(),0,28,0,0,0,0);
-    const isBirthday=now.getMonth()===0&&now.getDate()===28;
-    if(target<=now&&!isBirthday)target=new Date(now.getFullYear()+1,0,28,0,0,0,0);
-    let ms=Math.max(0,target-now);
-    const values=[Math.floor(ms/86400000),Math.floor(ms/3600000)%24,Math.floor(ms/60000)%60,Math.floor(ms/1000)%60];
-    els.forEach((el,i)=>el.textContent=String(values[i]).padStart(2,'0'));
-    if(message)message.textContent=isBirthday?'🎂 Happy Birthday, Pastor Billmatt! We celebrate you today!':'We are counting down to January 28 — a special day of celebration!';
-  }
-  tick();setInterval(tick,1000);
-})();
-</script>
 <script>/* old-browser fail-safe (plain ES5) */
 setTimeout(function(){var s=document.getElementById('splash');if(s){s.style.display='none'}document.body.className=document.body.className.replace('splash-active','')},2500);
 </script>
@@ -1027,65 +928,5 @@ setPlaying(false);load();
  navigator.serviceWorker.register("./service-worker.js").then(reg=>{if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"})}).catch(err=>console.log("KBLC offline setup unavailable:",err));
 })();
 </script>
-
-<!-- KBLC welcome audio: attempted automatically on every page visit. -->
-<style>
-#kblcWelcomePlay{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:99999;display:none;align-items:center;gap:9px;padding:12px 18px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:linear-gradient(135deg,#0758b9,#1687ff);color:#fff;font-weight:700;box-shadow:0 10px 28px rgba(0,0,0,.24)}
-#kblcWelcomePlay.show{display:flex}
-</style>
-<audio id="kblcWelcomeAudio" src="./welcome.mp3" preload="auto" playsinline></audio>
-<button id="kblcWelcomePlay" type="button" aria-label="Play welcome audio">▶ Play welcome message</button>
-<script>
-(function(){
-  var player=document.getElementById('kblcWelcomeAudio');
-  var button=document.getElementById('kblcWelcomePlay');
-  if(!player||!button)return;
-  function showFallback(){button.classList.add('show');}
-  function tryPlay(){
-    var result=player.play();
-    if(result&&typeof result.then==='function'){
-      result.then(function(){button.classList.remove('show');}).catch(showFallback);
-    }else{button.classList.remove('show');}
-  }
-  button.addEventListener('click',function(){tryPlay();});
-  window.addEventListener('pageshow',function(){player.currentTime=0;tryPlay();});
-  if(document.readyState==='complete'){tryPlay();}
-  else{window.addEventListener('load',tryPlay,{once:true});}
-})();
-</script>
-
-<script data-goatcounter="https://kblcdailydevotional.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-
-<!-- KBLC birthday slideshow: automatically rotates every 5 seconds -->
-<script>
-(function(){
-  var root=document.getElementById('kblcBirthdaySlideshow');
-  if(!root)return;
-  var slides=Array.prototype.slice.call(root.querySelectorAll('.birthday-slide'));
-  var dots=Array.prototype.slice.call(root.querySelectorAll('.slide-dot'));
-  var current=0,timer=null,delay=5000;
-  function show(index){
-    current=(index+slides.length)%slides.length;
-    slides.forEach(function(slide,i){
-      var active=i===current;
-      slide.classList.toggle('is-active',active);
-      slide.setAttribute('aria-hidden',active?'false':'true');
-    });
-    dots.forEach(function(dot,i){dot.setAttribute('aria-current',i===current?'true':'false');});
-  }
-  function stop(){if(timer){clearInterval(timer);timer=null;}}
-  function start(){stop();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){timer=setInterval(function(){show(current+1);},delay);}}
-  root.querySelector('.prev').addEventListener('click',function(){show(current-1);start();});
-  root.querySelector('.next').addEventListener('click',function(){show(current+1);start();});
-  dots.forEach(function(dot,i){dot.addEventListener('click',function(){show(i);start();});});
-  root.addEventListener('mouseenter',stop);
-  root.addEventListener('mouseleave',start);
-  root.addEventListener('focusin',stop);
-  root.addEventListener('focusout',function(e){if(!root.contains(e.relatedTarget))start();});
-  document.addEventListener('visibilitychange',function(){document.hidden?stop():start();});
-  show(0);start();
-})();
-</script>
-
 </body>  
 </html>
