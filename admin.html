@@ -305,17 +305,30 @@ $('adminLogoutBtn').addEventListener('click',async()=>{
 });
 $('publishNow').addEventListener('click',async()=>{
   if(!adminSignedIn){authMessage('Please sign in before publishing.');return;}
-  const published=entries.filter(e=>e.published).map(({id,title,published_at,description,image_url,updated_at})=>({
-    id,title,published_at,description,image_url,published:true,updated_at:updated_at||new Date().toISOString()
-  })).sort((a,b)=>String(b.published_at).localeCompare(String(a.published_at)));
-  if(!confirm('Publish '+published.length+' devotional(s) to the live KBLC website now? Vercel will deploy the GitHub commit.'))return;
-  const btn=$('publishNow');btn.disabled=true;btn.textContent='Publishing…';
+  const btn=$('publishNow');btn.disabled=true;btn.textContent='Checking saved devotionals…';
   try {
+    // Always fetch the current server copy immediately before publishing. This
+    // prevents an out-of-date phone library from accidentally omitting entries.
+    const remote=await adminRequest('/api/admin',{method:'GET'});
+    await mergeRemoteEntries(remote.devotionals||[]);
+    const published=entries.filter(e=>e&&e.published===true).map(({id,title,published_at,description,image_url,updated_at})=>({
+      id,title,published_at,description,image_url,published:true,updated_at:updated_at||new Date().toISOString()
+    })).sort((a,b)=>String(b.published_at).localeCompare(String(a.published_at)));
+    if(!published.length)throw new Error('There are no devotionals marked for publishing. Open Your phone library and tap “Mark to publish” first.');
+    if(!confirm('Publish '+published.length+' devotional(s) to the live KBLC website now? Existing published entries will be included.'))return;
+    btn.textContent='Publishing…';
     const result=await adminRequest('/api/admin',{method:'POST',body:JSON.stringify({action:'publish',devotionals:published})});
-    authMessage('Published successfully. GitHub commit '+(result.commit||'created')+'. Vercel deployment should start automatically.',true);
-    showStatus('Published '+published.length+' devotional(s) to GitHub. Allow Vercel a short time to finish deploying.','exportStatus');
+    // Verify that the protected GitHub-backed endpoint can read every submitted
+    // item back after the commit; do not report success on an unverified write.
+    const verify=await adminRequest('/api/admin',{method:'GET'});
+    const verifiedIds=new Set((verify.devotionals||[]).map(x=>String(x.id)));
+    const missing=published.filter(x=>!verifiedIds.has(String(x.id)));
+    if(missing.length)throw new Error('GitHub accepted the request, but '+missing.length+' devotional(s) could not be verified in the published file. Check the Vercel production branch setting.');
+    authMessage('Published and verified: '+published.length+' devotional(s). GitHub commit '+(result.commit||'created')+'.',true);
+    showStatus('GitHub file verified. Vercel must finish deploying the same branch before the public homepage updates. If the new entries still do not appear after deployment, check Vercel → Settings → Git → Production Branch against the GITHUB_BRANCH environment variable.','exportStatus');
   } catch(err) {
     authMessage(err.message||'Publishing failed. Your local drafts are still saved.');
+    showStatus(err.message||'Publishing failed. Your phone library has not been deleted.','exportStatus');
   } finally {btn.disabled=!adminSignedIn;btn.textContent='Publish directly to live website';}
 });
 
