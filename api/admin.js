@@ -4,7 +4,6 @@ const crypto = require('crypto');
 const COOKIE = 'kblc_admin_session';
 const SESSION_SECONDS = 8 * 60 * 60;
 const attempts = globalThis.__kblcLoginAttempts || (globalThis.__kblcLoginAttempts = new Map());
-const analyticsCache = globalThis.__kblcAnalyticsCache || (globalThis.__kblcAnalyticsCache = new Map());
 
 function send(res, status, data, extraHeaders={}) {
   res.statusCode = status;
@@ -54,7 +53,7 @@ function parseBody(req) {
   }
   return new Promise((resolve,reject)=>{
     let raw='';
-    req.on('data',chunk=>{raw+=chunk;if(raw.length>5_000_000){reject(new Error('Request is too large.'));req.destroy();}});
+    req.on('data',chunk=>{raw+=chunk;if(raw.length>1_200_000){reject(new Error('Request is too large.'));req.destroy();}});
     req.on('end',()=>{try{resolve(JSON.parse(raw||'{}'));}catch(_){reject(new Error('Invalid JSON request.'));}});
     req.on('error',reject);
   });
@@ -155,71 +154,18 @@ module.exports = async function handler(req,res) {
       return send(res,200,{ok:true,devotionals:live.devotionals},{'Set-Cookie':issueCookie(secret)});
     }
     if(body.action==='logout')return send(res,200,{ok:true},{'Set-Cookie':cookieOptions(0)});
-    if(body.action==='upload-image') {
+    if(body.action==='publish-one') {
       if(!readCookie(req,secret))return send(res,401,{error:'Your session expired. Sign in again.'});
-      const encoded=String(body.imageBase64||'');
-      if(!encoded || encoded.length>4_200_000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(encoded))
-        return send(res,400,{error:'The image is missing or too large. Please try a smaller photo.'});
-      const bytes=Buffer.from(encoded,'base64');
-      if(!bytes.length || bytes.length>3*1024*1024)
-        return send(res,400,{error:'Please upload an image smaller than 3 MB after resizing.'});
-      const mime=String(body.imageMimeType||'');
-      const extensions={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'};
-      const ext=extensions[mime];
-      if(!ext)return send(res,400,{error:'Use a JPG, PNG, WEBP or GIF image.'});
-      const {branch}=repoConfig();
-      const imagePath=(process.env.GITHUB_IMAGE_PATH||'images/devotionals').replace(/^\/+|\/+$/g,'');
-      const filename='kblc-'+Date.now()+'-'+crypto.randomBytes(4).toString('hex')+'.'+ext.toLowerCase();
-      const api=`https://api.github.com/repos/${encodeURIComponent(process.env.GITHUB_OWNER)}/${encodeURIComponent(process.env.GITHUB_REPO)}/contents/${(imagePath+'/'+filename).split('/').map(encodeURIComponent).join('/')}`;
-      const uploaded=await githubRequest(api,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'Upload KBLC devotional image',content:bytes.toString('base64'),branch})});
-      const imageUrl=uploaded.content&&uploaded.content.download_url;
-      if(!imageUrl)throw new Error('GitHub uploaded the image but did not return its public URL.');
-      return send(res,200,{ok:true,image_url:imageUrl});
-    }
-    if(body.action==='analytics') {
-      if(!readCookie(req,secret))return send(res,401,{error:'Your session expired. Sign in again.'});
-      if(!process.env.GOATCOUNTER_API_KEY)return send(res,503,{error:'Analytics is not connected yet. Add GOATCOUNTER_API_KEY in Vercel Environment Variables.'});
-      const days=Math.max(1,Math.min(90,Number(body.days)||7));
-      const cacheKey=String(days);
-      const cached=analyticsCache.get(cacheKey);
-      if(cached && Date.now()-cached.at<45000) return send(res,200,{...cached.data,cached:true});
-      const end=new Date(); const start=new Date(Date.now()-days*24*60*60*1000);
-      // GoatCounter /stats/total does not accept a limit parameter.
-      // The hits and category endpoints do support limit.
-      const dateParams=new URLSearchParams({start:start.toISOString(),end:end.toISOString()});
-      const limitedParams=new URLSearchParams({start:start.toISOString(),end:end.toISOString(),limit:'20'});
-      const base='https://kblcdailydevotional.goatcounter.com/api/v0';
-      let lastGoatRequest=0;
-      const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-      async function goat(path){
-        // GoatCounter rate-limits API tokens. Serialize requests and honor its retry hint.
-        const wait=Math.max(0,1100-(Date.now()-lastGoatRequest));
-        if(wait) await pause(wait);
-        for(let attempt=0;attempt<3;attempt++){
-          lastGoatRequest=Date.now();
-          const response=await fetch(base+path,{headers:{'Authorization':'Bearer '+process.env.GOATCOUNTER_API_KEY,'Content-Type':'application/json','Accept':'application/json'}});
-          const data=await response.json().catch(()=>({}));
-          if(response.ok) return data;
-          const message=data.error||data.message||'GoatCounter returned '+response.status;
-          if(response.status===429 && attempt<2){
-            const hint=String(message).match(/try again in\s*([0-9.]+)\s*ms/i);
-            const retryMs=hint?Math.ceil(Number(hint[1]))+150:1500;
-            await pause(Math.max(1100,Math.min(retryMs,10000)));
-            continue;
-          }
-          const error=new Error(message);error.status=response.status;throw error;
-        }
-      }
-      const total=await goat('/stats/total?'+dateParams);
-      const hits=await goat('/stats/hits?'+limitedParams);
-      const toprefs=await goat('/stats/toprefs?'+limitedParams);
-      const browsers=await goat('/stats/browsers?'+limitedParams);
-      const systems=await goat('/stats/systems?'+limitedParams);
-      const locations=await goat('/stats/locations?'+limitedParams);
-      const campaigns=await goat('/stats/campaigns?'+limitedParams);
-      const result={ok:true,total,hits,stats:{toprefs,browsers,systems,locations,campaigns},days};
-      analyticsCache.set(cacheKey,{at:Date.now(),data:result});
-      return send(res,200,result);
+      const one=JSON.parse(validateEntries([body.devotional])).devotionals[0];
+      const {branch,api}=repoConfig();
+      const current=await readPublished();
+      const byId=new Map((current.devotionals||[]).map(item=>[item.id,item]));
+      byId.set(one.id,one);
+      const content=validateEntries(Array.from(byId.values()));
+      const requestBody={message:'Publish one KBLC devotional from secure admin dashboard',content:Buffer.from(content,'utf8').toString('base64'),branch};
+      if(current.sha)requestBody.sha=current.sha;
+      const result=await githubRequest(api,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(requestBody)});
+      return send(res,200,{ok:true,commit:result.commit&&result.commit.sha?result.commit.sha.slice(0,7):'created',deployment:'GitHub commit submitted',published_id:one.id});
     }
     if(body.action==='publish') {
       if(!readCookie(req,secret))return send(res,401,{error:'Your session expired. Sign in again.'});
