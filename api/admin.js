@@ -198,9 +198,11 @@ module.exports = async function handler(req,res) {
       if(!readCookie(req,secret))return send(res,401,{error:'Your session expired. Sign in again.'});
       const days=Math.max(1,Math.min(90,Number(body.days)||7));
       const endDate=new Date();
+      endDate.setUTCMinutes(0,0,0);
       const startDate=new Date(endDate.getTime()-days*24*60*60*1000);
-      const isoDate=d=>d.toISOString().slice(0,10);
-      const start=isoDate(startDate), end=isoDate(endDate);
+      startDate.setUTCHours(0,0,0,0);
+      // GoatCounter expects RFC3339 date-time values, rounded to the hour.
+      const start=startDate.toISOString(), end=endDate.toISOString();
       const [total,hits,toprefs,locations,browsers,systems,campaigns] = await Promise.all([
         goatCounterRequest('stats/total',start,end),
         goatCounterRequest('stats/hits',start,end),
