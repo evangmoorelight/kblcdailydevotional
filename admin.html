@@ -242,6 +242,7 @@ async function checkAdminSession() {
     setAdminState(true, name);
     await mergeRemoteEntries(data.devotionals || []);
     authMessage('Administrator session active. Welcome back.', true);
+    await loadAnalytics(analyticsDays);
   } catch (_) {
     setAdminState(false);
     $('authState').textContent='Enter your name and password';
@@ -261,6 +262,7 @@ $('adminLoginForm').addEventListener('submit',async e=>{
     setAdminState(true,adminName);
     await mergeRemoteEntries(data.devotionals||[]);
     authMessage('Signed in. Your published website entries have been loaded.',true);
+    await loadAnalytics(analyticsDays);
   } catch(err) {
     setAdminState(false);
     authMessage(err.message||'Sign-in failed.');
@@ -271,6 +273,51 @@ $('adminLogoutBtn').addEventListener('click',async()=>{
   sessionStorage.removeItem('kblcAdminName');
   setAdminState(false); authMessage('You have signed out.');
 });
+
+// Website analysis dashboard: load statistics through the authenticated server API.
+let analyticsDays=7;
+function analyticsNumber(value){const n=Number(value);return Number.isFinite(n)?n.toLocaleString(): '0';}
+function analyticsRows(title,rows){
+  const safeRows=(Array.isArray(rows)?rows:[]).slice(0,8);
+  if(!safeRows.length)return `<div class="empty">No ${escapeHTML(title.toLowerCase())} data for this period.</div>`;
+  return `<div class="entry"><strong>${escapeHTML(title)}</strong>${safeRows.map(row=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:12px"><span style="overflow-wrap:anywhere">${escapeHTML(row.name||row.path||row.title||row.id||'Other')}</span><b>${analyticsNumber(row.count??row.count_unique??0)}</b></div>`).join('')}</div>`;
+}
+function renderAnalytics(data,days){
+  const total=Number(data?.total?.total??data?.total?.total_utc??0);
+  const pageRows=Array.isArray(data?.hits?.hits)?data.hits.hits:[];
+  const daily=Array.isArray(data?.total?.stats)?data.total.stats:[];
+  const stats=data?.stats||{};
+  const cards=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:9px;margin:12px 0">
+    <div class="entry"><small>Total visitors / views</small><strong style="font-size:25px">${analyticsNumber(total)}</strong></div>
+    <div class="entry"><small>Pages tracked</small><strong style="font-size:25px">${analyticsNumber(pageRows.length)}</strong></div>
+    <div class="entry"><small>Reporting period</small><strong style="font-size:20px">${days} days</strong></div>
+  </div>`;
+  const dailyRows=daily.slice(-14).map(r=>({name:r.day||'Day',count:r.daily??(Array.isArray(r.hourly)?r.hourly.reduce((a,b)=>a+Number(b||0),0):0)}));
+  const dailyHtml=analyticsRows('Daily visitor activity',dailyRows);
+  const pagesHtml=analyticsRows('Most visited pages',pageRows);
+  const dimensions=[['Top referrers',stats.toprefs],['Visitor locations',stats.locations],['Browsers',stats.browsers],['Operating systems',stats.systems],['Campaigns',stats.campaigns]].map(([title,rows])=>analyticsRows(title,rows)).join('');
+  $('analyticsResults').innerHTML=cards+dailyHtml+pagesHtml+dimensions;
+  $('analyticsRangeLabel').textContent='Last '+days+' days';
+}
+async function loadAnalytics(days=analyticsDays){
+  if(!adminSignedIn){showStatus('Please sign in before viewing website analysis.','analyticsStatus');return;}
+  analyticsDays=days;
+  $('analyticsRangeLabel').textContent='Loading…';
+  $('refreshAnalytics').disabled=true;
+  $('analyticsStatus').classList.remove('show');
+  $('analyticsResults').innerHTML='<div class="empty">Loading website statistics…</div>';
+  try{
+    const data=await adminRequest('/api/admin',{method:'POST',body:JSON.stringify({action:'analytics',days})});
+    renderAnalytics(data,days);
+    showStatus('Website analysis updated successfully.','analyticsStatus');
+  }catch(err){
+    $('analyticsRangeLabel').textContent='Unavailable';
+    $('analyticsResults').innerHTML='<div class="empty">The report could not be loaded. Check the message above, then try again.</div>';
+    showStatus(err.message||'Could not load website analysis.','analyticsStatus');
+  }finally{$('refreshAnalytics').disabled=!adminSignedIn;}
+}
+$('refreshAnalytics').addEventListener('click',()=>loadAnalytics(analyticsDays));
+document.querySelectorAll('[data-analytics-days]').forEach(button=>button.addEventListener('click',()=>loadAnalytics(Number(button.dataset.analyticsDays)||7)));
 async function publishOne(id){
   if(!adminSignedIn){authMessage('Please sign in before publishing.');return;}
   const entry=entries.find(e=>e.id===id);
