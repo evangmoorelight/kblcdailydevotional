@@ -203,15 +203,15 @@ module.exports = async function handler(req,res) {
       startDate.setUTCHours(0,0,0,0);
       // GoatCounter expects RFC3339 date-time values, rounded to the hour.
       const start=startDate.toISOString(), end=endDate.toISOString();
-      const [total,hits,toprefs,locations,browsers,systems,campaigns] = await Promise.all([
-        goatCounterRequest('stats/total',start,end),
-        goatCounterRequest('stats/hits',start,end),
-        goatCounterRequest('stats/toprefs',start,end),
-        goatCounterRequest('stats/locations',start,end),
-        goatCounterRequest('stats/browsers',start,end),
-        goatCounterRequest('stats/systems',start,end),
-        goatCounterRequest('stats/campaigns',start,end)
-      ]);
+      // GoatCounter allows only 4 API requests per second. Fetch reports
+      // sequentially with a pause so the dashboard does not trigger HTTP 429.
+      const reportPaths=['stats/total','stats/hits','stats/toprefs','stats/locations','stats/browsers','stats/systems','stats/campaigns'];
+      const reports=[];
+      for (let i=0; i<reportPaths.length; i++) {
+        if (i>0) await new Promise(resolve=>setTimeout(resolve,400));
+        reports.push(await goatCounterRequest(reportPaths[i],start,end));
+      }
+      const [total,hits,toprefs,locations,browsers,systems,campaigns]=reports;
       const list = v => Array.isArray(v) ? v : (Array.isArray(v?.stats) ? v.stats : []);
       const hitRows = list(hits.hits || hits);
       return send(res,200,{
