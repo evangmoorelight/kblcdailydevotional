@@ -5,7 +5,7 @@
 <title>KBLC Devotional Admin</title>
 <style>
 :root{color-scheme:light;--blue:#0758b9;--blue2:#1687ff;--ink:#17283d;--muted:#6d7d91;--line:#dce6f3;--bg:#eef4fc;--card:#fff}*{box-sizing:border-box}body{margin:0;padding:20px 12px 50px;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 50% -10%,#1687ff25,transparent 55%),var(--bg)}.wrap{width:min(760px,100%);margin:auto}.hero{padding:22px;border-radius:24px;color:white;background:linear-gradient(135deg,#061e49,#073b8e 55%,#0878e8);box-shadow:0 16px 35px #052b682b}.hero h1{font-size:clamp(22px,6vw,32px);margin:0 0 7px}.hero p{margin:0;color:#e5f1ff;line-height:1.6;font-size:13px}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:16px;box-shadow:0 8px 24px #143c7810}.card h2{font-size:17px;margin:0 0 14px}.field{margin:13px 0}.field label{display:block;font-size:12px;font-weight:800;margin:0 0 7px}.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px;background:#f8faff;color:var(--ink);font:inherit;font-size:14px;outline:none}.field textarea{min-height:145px;resize:vertical;line-height:1.6}.field input:focus,.field textarea:focus{border-color:var(--blue2);box-shadow:0 0 0 3px #1687ff20}.hint{font-size:11px;color:var(--muted);line-height:1.5}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.btn{border:0;border-radius:12px;padding:12px 15px;font-weight:800;font-size:12px;cursor:pointer;background:linear-gradient(135deg,#073b8e,#1687ff);color:white;min-height:44px}.btn.secondary{background:#e8f2ff;color:#0758b9;border:1px solid #cfe2fa}.btn.danger{background:#fff0f0;color:#a32424;border:1px solid #f1caca}.status{margin-top:12px;padding:11px 13px;border-radius:12px;background:#edf5ff;color:#0758b9;font-size:12px;line-height:1.5;display:none}.status.show{display:block}.entry{padding:13px;border:1px solid var(--line);border-radius:14px;margin:9px 0;background:#f9fbff}.entry strong{display:block;font-size:13px}.entry small{display:block;color:var(--muted);margin:5px 0 10px}.entry-actions{display:flex;gap:8px;flex-wrap:wrap}.entry-actions button{padding:8px 11px;min-height:36px;font-size:11px}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px}.count{font-size:11px;color:var(--muted)}.notice{font-size:12px;line-height:1.65;color:#42536a;background:#fff8e9;border:1px solid #f1dfb8;border-radius:13px;padding:13px;margin-top:14px}.back{display:inline-block;color:white;font-size:12px;font-weight:700;margin-bottom:12px;text-decoration:none}.empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px;font-size:12px} @media(min-width:650px){body{padding-top:32px}.card{padding:22px}}
-#adminLoginBtn[hidden],#adminLogoutBtn[hidden]{display:none}#publishNow:disabled{opacity:.48;cursor:not-allowed}.count{white-space:nowrap}
+#adminLoginBtn[hidden],#adminLogoutBtn[hidden],#topbarLogoutBtn[hidden]{display:none}#publishNow:disabled{opacity:.48;cursor:not-allowed}.count{white-space:nowrap}
 /* Requested update: blue-and-white admin theme and circular top logo */
 :root{color-scheme:light;--blue:#0758b9;--blue2:#1687ff;--ink:#17345a;--muted:#627b99;--line:#d7e7fa;--bg:#f4f8ff;--card:#fff}
 body{background:#f4f8ff!important;color:#17345a!important}
@@ -113,7 +113,7 @@ body:not(.admin-unlocked) #adminAuthCard{width:100%;max-width:440px;margin:0 aut
   <p class="menu-foot">KBLC Daily Devotional</p>
 </aside>
 <main class="wrap">
-<div class="app-topbar"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open side menu" aria-expanded="false"><span></span><span></span><span></span></button><span class="topbar-label">KBLC ADMIN</span><span class="admin-identity" id="adminIdentity"></span><button class="btn secondary" id="themeToggle" type="button" aria-pressed="false">🌙 Dark mode</button><a class="back" href="./index.html">View website ↗</a></div>
+<div class="app-topbar"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open side menu" aria-expanded="false"><span></span><span></span><span></span></button><span class="topbar-label">KBLC ADMIN</span><span class="admin-identity" id="adminIdentity"></span><button class="btn danger" id="topbarLogoutBtn" type="button" hidden>Sign out</button><button class="btn secondary" id="themeToggle" type="button" aria-pressed="false">🌙 Dark mode</button><a class="back" href="./index.html">View website ↗</a></div>
 <header class="hero"><img class="admin-logo" src="kblc-logo.png" alt="KBLC logo"><h1>KBLC Devotional Publishing</h1><p>Write, preview and publish KBLC devotionals directly to your live website with secure administrator access.</p></header>
 
 <section class="card" id="adminAuthCard">
@@ -237,6 +237,7 @@ function setAdminState(signedIn, adminName='') {
   $('adminName').disabled=adminSignedIn;
   $('adminPassword').disabled=adminSignedIn;
   $('adminLogoutBtn').hidden=!adminSignedIn;
+  $('topbarLogoutBtn').hidden=!adminSignedIn;
   $('refreshAnalytics').disabled=!adminSignedIn;
   if(adminSignedIn){
     const name=adminName || sessionStorage.getItem('kblcAdminName') || 'Administrator';
@@ -296,11 +297,14 @@ $('adminLoginForm').addEventListener('submit',async e=>{
     authMessage(err.message||'Sign-in failed.');
   } finally { $('adminLoginBtn').disabled=false; }
 });
-$('adminLogoutBtn').addEventListener('click',async()=>{
+async function signOutAdmin(){
   try { await adminRequest('/api/admin',{method:'POST',body:JSON.stringify({action:'logout'})}); } catch (_) {}
   sessionStorage.removeItem('kblcAdminName');
-  setAdminState(false); authMessage('You have signed out.');
-});
+  setAdminState(false);
+  authMessage('You have signed out.');
+}
+$('adminLogoutBtn').addEventListener('click',signOutAdmin);
+$('topbarLogoutBtn').addEventListener('click',signOutAdmin);
 
 // Website analysis dashboard: load statistics through the authenticated server API.
 let analyticsDays=7;
