@@ -403,6 +403,47 @@ footer{color:var(--muted)!important}
 .top-quick-actions .alert-close{font-size:13px!important;padding:2px 4px!important}
 .top-quick-actions .alert-open{flex:0 0 auto!important;width:auto!important;margin:0!important;padding:7px 9px!important;border-radius:8px!important;font-size:9px!important;white-space:nowrap!important;box-shadow:none!important}
 @media(max-width:420px){.top-quick-actions{gap:7px!important;padding:0 8px!important}.top-quick-actions .readaloud-btn{min-width:68px!important;padding:7px 9px!important;font-size:11px!important}.top-quick-actions .new-episode-alert{padding:7px!important}.top-quick-actions .alert-title{font-size:8px!important}.top-quick-actions .alert-open{padding:7px!important;font-size:8px!important}}
+
+/* KBLC mobile-app Bible experience */
+.bible-app-launch{position:relative}
+.bible-app-launch .side-link-icon{background:linear-gradient(145deg,#d9ebff,#eef6ff);color:#0758b9}
+#kblcBibleApp{position:fixed;inset:0;z-index:3000;display:none;background:var(--bg);color:var(--text);overflow:auto;padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+#kblcBibleApp.open{display:block;animation:kblcAppIn .22s ease}
+@keyframes kblcAppIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.kba-shell{width:min(100%,760px);min-height:100%;margin:auto;padding:0 0 24px}
+.kba-top{position:sticky;top:0;z-index:5;padding:calc(12px + env(safe-area-inset-top)) 16px 14px;background:linear-gradient(135deg,#052b68,#0758b9 60%,#1687ff);color:#fff;box-shadow:0 8px 24px #052b6830}
+.kba-topline{display:flex;align-items:center;gap:12px}
+.kba-back{width:42px;height:42px;border:1px solid #ffffff44;border-radius:14px;background:#ffffff1c;color:white;font-size:22px}
+.kba-brand{flex:1;min-width:0}.kba-brand strong{display:block;font-size:16px;font-weight:900}.kba-brand small{display:block;margin-top:3px;font-size:10px;opacity:.8}
+.kba-pill{border-radius:999px;background:#ffffff20;padding:7px 10px;font-size:10px;font-weight:800}
+.kba-content{padding:16px}
+.kba-hero{padding:19px;border-radius:24px;color:#fff;background:linear-gradient(135deg,#073b8e,#0878e8);box-shadow:0 12px 30px #0758b933}
+.kba-hero h2{margin:0 0 7px;font-size:22px}.kba-hero p{margin:0;color:#e5f2ff;font-size:12px;line-height:1.6}
+.kba-progress-head{display:flex;justify-content:space-between;align-items:center;margin-top:17px;font-size:11px;font-weight:800}
+.kba-progress{height:8px;margin-top:8px;border-radius:99px;background:#ffffff40;overflow:hidden}.kba-progress span{display:block;height:100%;width:0;background:#fff;border-radius:99px;transition:width .25s}
+.kba-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:15px 0}
+.kba-tab{border:1px solid var(--line);border-radius:13px;background:var(--card);color:var(--text);padding:11px 6px;font-size:11px;font-weight:800}
+.kba-tab.active{background:#0758b9;color:#fff;border-color:#0758b9}
+.kba-panel{display:none}.kba-panel.active{display:block}
+.kba-section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:17px 2px 10px}.kba-section-title h3{margin:0;font-size:15px;color:var(--heading)}
+.kba-day-card,.kba-reader-card,.kba-tool-card{padding:15px;border:1px solid var(--line);border-radius:19px;background:var(--card);box-shadow:var(--shadow);margin-bottom:11px}
+.kba-day-row{display:flex;align-items:center;gap:12px}.kba-day-number{width:46px;height:46px;flex-shrink:0;display:grid;place-items:center;border-radius:15px;background:var(--blue-soft);color:var(--blue);font-size:13px;font-weight:900}
+.kba-day-meta{flex:1;min-width:0}.kba-day-meta strong{display:block;color:var(--heading);font-size:13px}.kba-day-meta small{display:block;color:var(--muted);font-size:10px;margin-top:4px;line-height:1.45}
+.kba-action{border:0;border-radius:13px;padding:11px 14px;background:#0758b9;color:#fff;font-size:11px;font-weight:900}
+.kba-action.secondary{background:var(--blue-soft);color:var(--blue)}.kba-action:disabled{opacity:.5}
+.kba-check{display:flex;align-items:center;gap:8px;margin-top:12px;color:var(--text);font-size:12px;font-weight:700}.kba-check input{width:19px;height:19px;accent-color:#0878e8}
+.kba-small{font-size:10px;color:var(--muted);line-height:1.6}
+.kba-selects{display:grid;grid-template-columns:1.2fr .8fr;gap:9px;margin:12px 0}
+.kba-selects label{font-size:10px;font-weight:800;color:var(--muted)}.kba-selects select{display:block;width:100%;margin-top:5px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--text);font-size:13px}
+.kba-reader-text{font-family:Georgia,serif;font-size:17px;line-height:1.85;color:var(--text)}
+.kba-verse{margin:0 0 12px}.kba-verse b{display:inline-grid;place-items:center;margin-right:6px;color:var(--blue);font:800 10px system-ui}
+.kba-reader-controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.kba-status{padding:10px 12px;border-radius:12px;background:var(--blue-soft);color:var(--blue);font-size:11px;line-height:1.5}
+.kba-bottom{position:sticky;bottom:0;z-index:4;display:flex;justify-content:space-around;gap:5px;padding:9px 8px calc(9px + env(safe-area-inset-bottom));background:var(--header);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+.kba-bottom button{border:0;background:transparent;color:var(--muted);font-size:10px;font-weight:800;padding:7px 10px}.kba-bottom button.active{color:var(--blue)}
+.kba-empty{text-align:center;padding:25px 12px;color:var(--muted);font-size:12px;line-height:1.7}
+@media(min-width:700px){.kba-content{padding:22px}.kba-top{padding-left:24px;padding-right:24px}}
+
 </style>  
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="kblc-logo.png">
@@ -476,6 +517,7 @@ webpushr('setup',{'key':'BBSZo9PZPh4TH0kG-wOFDHn4nljCWkgfZUYmh8DT1ns7mQHd63C7yXw
   <div class="menu-section-label">Main menu</div>  
   <nav class="side-menu-links">  
     <a href="index.html" class="side-link active" aria-current="page"><span class="side-link-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5M5 9.5V21h14V9.5M9 21v-7h6v7"/></svg></span><span class="side-link-text"><strong>Home</strong><small>Today's devotional</small></span><span class="side-link-arrow">›</span></a>  
+    <a href="#bible-reading" class="side-link bible-app-launch" id="openBibleApp"><span class="side-link-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5zM4 5.5v12M8 7h8M8 11h8M8 15h5"/></svg></span><span class="side-link-text"><strong>One-Year Bible Plan</strong><small>Read • Listen • Track progress</small></span><span class="side-link-arrow">›</span></a>  
     <a href="#allDevotionals" class="side-link"><span class="side-link-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16M8 2v6M16 9v6M8 16v6"/></svg></span><span class="side-link-text"><strong>Previous Devotionals</strong><small>Open the archive in this menu</small></span><span class="side-link-arrow">›</span></a>  
     <a href="reviews.html" class="side-link"><span class="side-link-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H8l-4 3v-6.2A7.5 7.5 0 1 1 20 11.5Z"/></svg></span><span class="side-link-text"><strong>Reviews</strong><small>Share your experience</small></span><span class="side-link-arrow">›</span></a>  
     <a href="notes.html" class="side-link"><span class="side-link-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5"/></svg></span><span class="side-link-text"><strong>My Notes</strong><small>Save your reflections</small></span><span class="side-link-arrow">›</span></a>  
@@ -945,6 +987,36 @@ function handleTTSClick(){if(ttsPlaying)pauseTTS();return false}
 setPlaying(false);load();
 </script>
 
+
+<section id="kblcBibleApp" aria-label="KBLC One-Year Bible Reading Plan" aria-hidden="true">
+ <div class="kba-shell">
+  <header class="kba-top"><div class="kba-topline"><button class="kba-back" id="kbaClose" aria-label="Close Bible plan">‹</button><div class="kba-brand"><strong>One-Year Bible Journey</strong><small>Read the Word • Grow every day</small></div><span class="kba-pill">KJV · Offline-ready</span></div></header>
+  <div class="kba-content">
+   <div class="kba-hero"><h2>Your journey through the Bible</h2><p>Read and listen to all 66 books, one day at a time. Your completed days are saved on this device.</p><div class="kba-progress-head"><span id="kbaProgressLabel">Your progress</span><span id="kbaProgressPct">0%</span></div><div class="kba-progress"><span id="kbaProgressBar"></span></div></div>
+   <div class="kba-tabs"><button class="kba-tab active" data-tab="plan">Daily plan</button><button class="kba-tab" data-tab="read">Bible reader</button><button class="kba-tab" data-tab="progress">My progress</button></div>
+   <div class="kba-panel active" id="kbaPanel-plan">
+    <div class="kba-section-title"><h3 id="kbaDayHeading">Today's reading</h3><span class="kba-small" id="kbaDayCount">Day 1 of 365</span></div>
+    <div class="kba-day-card"><div class="kba-day-row"><div class="kba-day-number" id="kbaDayBadge">01</div><div class="kba-day-meta"><strong id="kbaDayRefs">Genesis 1–3</strong><small id="kbaDaySub">Your daily Bible reading</small></div><button class="kba-action" id="kbaReadToday">Read</button></div><label class="kba-check"><input type="checkbox" id="kbaDoneToday"> Mark today's reading as completed</label></div>
+    <div class="kba-reader-controls"><button class="kba-action secondary" id="kbaPrevDay">← Previous day</button><button class="kba-action secondary" id="kbaNextDay">Next day →</button><button class="kba-action secondary" id="kbaSaveWeek">↓ Save this week's readings offline</button></div>
+    <div class="kba-status" id="kbaOfflineStatus">Chapters you open are saved on this device for offline reading. Save this week's readings while online to prepare ahead.</div>
+    <div class="kba-section-title"><h3>Reading schedule</h3><span class="kba-small">365 days · Genesis to Revelation</span></div><div id="kbaSchedule"></div>
+   </div>
+   <div class="kba-panel" id="kbaPanel-read">
+    <div class="kba-section-title"><h3>Bible reader</h3><span class="kba-small">King James Version</span></div>
+    <div class="kba-reader-card"><div class="kba-selects"><label>Book<select id="kbaBook"></select></label><label>Chapter<select id="kbaChapter"></select></label></div>
+     <div class="kba-reader-controls"><button class="kba-action" id="kbaLoadChapter">Open chapter</button><button class="kba-action secondary" id="kbaSpeak">▶ Listen</button><button class="kba-action secondary" id="kbaStopSpeak">Stop</button></div>
+     <div class="kba-small" id="kbaReaderStatus">Choose a book and chapter. Chapters you open are stored for offline reading.</div>
+     <article class="kba-reader-text" id="kbaBibleText"><div class="kba-empty">Select a chapter and tap Open chapter.</div></article>
+    </div>
+   </div>
+   <div class="kba-panel" id="kbaPanel-progress">
+    <div class="kba-section-title"><h3>Your reading progress</h3></div><div class="kba-tool-card"><div class="kba-day-row"><div class="kba-day-number">✓</div><div class="kba-day-meta"><strong id="kbaCompleted">0 days completed</strong><small id="kbaRemaining">365 days remaining</small></div></div><div class="kba-progress" style="background:var(--blue-soft);margin-top:14px"><span id="kbaProgressBar2" style="background:linear-gradient(90deg,#0758b9,#1687ff)"></span></div><p class="kba-small" id="kbaProgressDetail">Every chapter is a step closer to knowing God's Word.</p><button class="kba-action secondary" id="kbaResetProgress">Reset my progress</button></div>
+   </div>
+  </div>
+  <nav class="kba-bottom"><button class="active" data-tab="plan">📅 Plan</button><button data-tab="read">📖 Read</button><button data-tab="progress">📈 Progress</button></nav>
+ </div>
+</section>
+
 <div class="connection-status" id="connectionStatus" role="status" aria-live="polite"></div>
 <script>
 /* KBLC offline support: register the service worker and offer home-screen installation. */
@@ -960,5 +1032,51 @@ setPlaying(false);load();
  navigator.serviceWorker.register("./service-worker.js").then(reg=>{if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"})}).catch(err=>console.log("KBLC offline setup unavailable:",err));
 })();
 </script>
+
+<script>
+/* KBLC One-Year Bible Plan: offline chapter cache + in-site speech playback. */
+(function(){
+ const app=document.getElementById('kblcBibleApp'),openBtn=document.getElementById('openBibleApp');
+ if(!app||!openBtn)return;
+ const books=[["Genesis",50],["Exodus",40],["Leviticus",27],["Numbers",36],["Deuteronomy",34],["Joshua",24],["Judges",21],["Ruth",4],["1 Samuel",31],["2 Samuel",24],["1 Kings",22],["2 Kings",25],["1 Chronicles",29],["2 Chronicles",36],["Ezra",10],["Nehemiah",13],["Esther",10],["Job",42],["Psalms",150],["Proverbs",31],["Ecclesiastes",12],["Song of Solomon",8],["Isaiah",66],["Jeremiah",52],["Lamentations",5],["Ezekiel",48],["Daniel",12],["Hosea",14],["Joel",3],["Amos",9],["Obadiah",1],["Jonah",4],["Micah",7],["Nahum",3],["Habakkuk",3],["Zephaniah",3],["Haggai",2],["Zechariah",14],["Malachi",4],["Matthew",28],["Mark",16],["Luke",24],["John",21],["Acts",28],["Romans",16],["1 Corinthians",16],["2 Corinthians",13],["Galatians",6],["Ephesians",6],["Philippians",4],["Colossians",4],["1 Thessalonians",5],["2 Thessalonians",3],["1 Timothy",6],["2 Timothy",4],["Titus",3],["Philemon",1],["Hebrews",13],["James",5],["1 Peter",5],["2 Peter",3],["1 John",5],["2 John",1],["3 John",1],["Jude",1],["Revelation",22]];
+ const total=books.reduce((n,b)=>n+b[1],0), doneKey='kblc_bible_365_done_v1', cacheKey='kblc_bible_kjv_chapters_v1';
+ const flat=[];books.forEach(([name,count])=>{for(let c=1;c<=count;c++)flat.push({book:name,chapter:c})});
+ const days=Array.from({length:365},(_,i)=>{const a=Math.floor(i*total/365),z=Math.floor((i+1)*total/365);const list=flat.slice(a,z);return {day:i+1,chapters:list,refs:formatRefs(list)}});
+ function formatRefs(list){let groups=[];list.forEach(x=>{let g=groups[groups.length-1];if(!g||g.book!==x.book){g={book:x.book,chapters:[]};groups.push(g)}g.chapters.push(x.chapter)});return groups.map(g=>g.book+' '+(g.chapters.length===1?g.chapters[0]:g.chapters[0]+'–'+g.chapters[g.chapters.length-1])).join('; ')}
+ const $=id=>document.getElementById(id);
+ let currentDay=1, currentVerses=[], currentSpeech=null;
+ function loadDone(){try{return JSON.parse(localStorage.getItem(doneKey)||'{}')}catch(e){return {}}}
+ function saveDone(d){try{localStorage.setItem(doneKey,JSON.stringify(d))}catch(e){}}
+ function progress(){const d=loadDone(),n=Object.values(d).filter(Boolean).length,p=Math.round(n/365*100);$('kbaProgressPct').textContent=p+'%';$('kbaProgressBar').style.width=p+'%';$('kbaProgressBar2').style.width=p+'%';$('kbaCompleted').textContent=n+' days completed';$('kbaRemaining').textContent=(365-n)+' days remaining';$('kbaProgressDetail').textContent=n===365?'Praise God! You have completed the one-year reading journey.':'You have completed '+n+' of 365 reading days.'}
+ function showDay(n){currentDay=Math.max(1,Math.min(365,n));const d=days[currentDay-1],done=loadDone();$('kbaDayBadge').textContent=String(currentDay).padStart(2,'0');$('kbaDayRefs').textContent=d.refs;$('kbaDayCount').textContent='Day '+currentDay+' of 365';$('kbaDayHeading').textContent=currentDay===1?'Start your Bible journey':'Day '+currentDay+' reading';$('kbaDaySub').textContent=d.chapters.length+' chapters • King James Version';$('kbaDoneToday').checked=!!done[currentDay];$('kbaReadToday').onclick=()=>openReading(d.chapters[0]);renderSchedule();progress()}
+ function renderSchedule(){const root=$('kbaSchedule');root.innerHTML='';const start=Math.max(1,currentDay-2),end=Math.min(365,start+6);for(let n=start;n<=end;n++){const d=days[n-1],done=loadDone();const el=document.createElement('div');el.className='kba-day-card';el.innerHTML='<div class="kba-day-row"><div class="kba-day-number">'+String(n).padStart(2,'0')+'</div><div class="kba-day-meta"><strong>'+d.refs+'</strong><small>Day '+n+(done[n]?' • Completed':'')+'</small></div><button class="kba-action secondary" data-day="'+n+'">Open</button></div>';el.querySelector('button').onclick=()=>{showDay(n);openReading(d.chapters[0])};root.appendChild(el)}}
+ function tab(name){document.querySelectorAll('.kba-tab,.kba-bottom button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));document.querySelectorAll('.kba-panel').forEach(p=>p.classList.toggle('active',p.id==='kbaPanel-'+name))}
+ function openApp(){app.classList.add('open');app.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';showDay(currentDay)}
+ function closeApp(){app.classList.remove('open');app.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+ openBtn.addEventListener('click',e=>{e.preventDefault();document.getElementById('sideMenu')?.classList.remove('open');document.getElementById('menuOverlay')?.classList.remove('show');document.body.classList.remove('menu-open');openApp()});
+ $('kbaClose').onclick=closeApp;app.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)tab(b.dataset.tab)});
+ $('kbaDoneToday').addEventListener('change',e=>{const d=loadDone();if(e.target.checked)d[currentDay]=true;else delete d[currentDay];saveDone(d);progress();renderSchedule()});
+ $('kbaPrevDay').onclick=()=>showDay(currentDay-1);$('kbaNextDay').onclick=()=>showDay(currentDay+1);
+ $('kbaResetProgress').onclick=()=>{if(confirm('Reset all your completed reading days on this device?')){localStorage.removeItem(doneKey);showDay(currentDay)}};
+ books.forEach(([name])=>{const o=document.createElement('option');o.value=name;o.textContent=name;$('kbaBook').appendChild(o)});
+ function updateChapters(){const b=books.find(x=>x[0]===$('kbaBook').value)||books[0];$('kbaChapter').innerHTML='';for(let i=1;i<=b[1];i++){const o=document.createElement('option');o.value=i;o.textContent='Chapter '+i;$('kbaChapter').appendChild(o)}}
+ $('kbaBook').addEventListener('change',updateChapters);updateChapters();
+ function readCache(){try{return JSON.parse(localStorage.getItem(cacheKey)||'{}')}catch(e){return {}}}
+ function saveCache(c){try{localStorage.setItem(cacheKey,JSON.stringify(c))}catch(e){$('kbaReaderStatus').textContent='Device storage is full. Clear some browser storage to save more chapters offline.'}}
+ function renderVerses(verses){$('kbaBibleText').innerHTML=verses.map(v=>'<p class="kba-verse"><b>'+v.verse+'</b>'+escapeHTML(v.text)+'</p>').join('');currentVerses=verses}
+ function escapeHTML(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+ async function fetchChapter(book,chapter){const key=book+'|'+chapter,cache=readCache();if(cache[key]){renderVerses(cache[key]);$('kbaReaderStatus').textContent='Saved on this device • Available offline';return true}
+  $('kbaReaderStatus').textContent='Loading '+book+' '+chapter+'…';
+  if(!navigator.onLine){$('kbaReaderStatus').textContent='This chapter is not saved yet. Connect to the internet once to download it for offline reading.';return false}
+  try{const ref=encodeURIComponent(book.replace(/ /g,' ')+' '+chapter);const r=await fetch('https://bible-api.com/'+ref+'?translation=kjv');if(!r.ok)throw Error('Network response');const data=await r.json();if(!Array.isArray(data.verses)||!data.verses.length)throw Error('No chapter text');const verses=data.verses.map(v=>({verse:v.verse,text:v.text.trim()}));cache[key]=verses;saveCache(cache);renderVerses(verses);$('kbaReaderStatus').textContent='Downloaded and saved on this device • KJV';return true}catch(err){$('kbaReaderStatus').textContent='Could not load this chapter. Please try again while online.';return false}}
+ async function openReading(ch){tab('read');$('kbaBook').value=ch.book;updateChapters();$('kbaChapter').value=ch.chapter;await fetchChapter(ch.book,ch.chapter)}
+ $('kbaLoadChapter').onclick=()=>fetchChapter($('kbaBook').value,Number($('kbaChapter').value));
+ $('kbaSpeak').onclick=()=>{if(!currentVerses.length){$('kbaReaderStatus').textContent='Open a chapter first.';return}if(!('speechSynthesis'in window)){ $('kbaReaderStatus').textContent='Audio speech is not supported on this device.';return}speechSynthesis.cancel();const text=currentVerses.map(v=>v.verse+'. '+v.text).join(' ');const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.88;currentSpeech=u;u.onend=()=>{$('kbaSpeak').textContent='▶ Listen'};speechSynthesis.speak(u);$('kbaSpeak').textContent='Ⅱ Pause';u.onboundary=()=>{};$('kbaSpeak').onclick=()=>{if(speechSynthesis.speaking&&!speechSynthesis.paused){speechSynthesis.pause();$('kbaSpeak').textContent='▶ Resume'}else if(speechSynthesis.paused){speechSynthesis.resume();$('kbaSpeak').textContent='Ⅱ Pause'}else{$('kbaSpeak').onclick=null;$('kbaSpeak').click()}}};
+ $('kbaStopSpeak').onclick=()=>{if('speechSynthesis'in window)speechSynthesis.cancel();$('kbaSpeak').textContent='▶ Listen'};
+ $('kbaSaveWeek').onclick=async()=>{if(!navigator.onLine){$('kbaOfflineStatus').textContent='Connect to the internet to download this week’s chapters.';return}const chapters=[];for(let n=currentDay;n<=Math.min(365,currentDay+6);n++)chapters.push(...days[n-1].chapters);const unique=[...new Map(chapters.map(c=>[c.book+'|'+c.chapter,c])).values()];let ok=0;for(const c of unique){const cache=readCache(),key=c.book+'|'+c.chapter;if(cache[key]){ok++;continue}try{const u='https://bible-api.com/'+encodeURIComponent(c.book+' '+c.chapter)+'?translation=kjv';const r=await fetch(u);const data=await r.json();if(data.verses?.length){cache[key]=data.verses.map(v=>({verse:v.verse,text:v.text.trim()}));saveCache(cache);ok++}}catch(e){}}$('kbaOfflineStatus').textContent=ok+' of '+unique.length+' chapters saved for offline reading.'};
+ progress();showDay(1);
+})();
+</script>
+
 </body>  
 </html>

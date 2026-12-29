@@ -1,94 +1,49 @@
-const CACHE_VERSION = 'kblc-offline-v1';
-const CORE_FILES = [
-  './', './index.html', './manifest.webmanifest',
-  './pastor-billmatt-circle.jpg', './kblc-icon-192.png', './kblc-icon-512.png'
-];
-const OPTIONAL_FILES = [
-  './kblc-logo.png', './hero-photo.jpg', './sge-group.jpg'
-];
-const SPREAKER_API = 'https://api.spreaker.com/v2/';
-
+const CACHE_NAME = 'kblc-mobile-bible-v1';
+const CORE = ['./', './index.html', './manifest.webmanifest', './kblc-logo.png'];
 self.addEventListener('install', event => {
-  event.waitUntil((async () => {
-    const cache = await caches.open(CACHE_VERSION);
-    for (const url of CORE_FILES) {
-      try { const response = await fetch(url); if (response.ok) await cache.put(url, response); } catch (_) {}
-    }
-    for (const url of OPTIONAL_FILES) {
-      try { const response = await fetch(url); if (response.ok || response.type === 'opaque') await cache.put(url, response); } catch (_) {}
-    }
-    await self.skipWaiting();
-  })());
+  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE.map(x => new Request(x, {cache:'reload'}))).catch(()=>{})));
+  self.skipWaiting();
 });
-
 self.addEventListener('activate', event => {
-  event.waitUntil((async () => {
-    const keys = await caches.keys();
-    await Promise.all(keys.filter(key => key.startsWith('kblc-offline-') && key !== CACHE_VERSION).map(key => caches.delete(key)));
-    await self.clients.claim();
-  })());
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('kblc-') && k !== CACHE_NAME).map(k => caches.delete(k)))));
+  self.clients.claim();
 });
-
-self.addEventListener('message', event => { if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting(); });
-
-async function networkFirst(request, cacheName, ignoreSearch = false) {
-  const cache = await caches.open(cacheName);
-  try {
-    const response = await fetch(request);
-    if (response && (response.ok || response.type === 'opaque')) {
-      cache.put(request, response.clone()).catch(() => {});
-    }
-    return response;
-  } catch (error) {
-    const saved = await cache.match(request, { ignoreSearch });
-    if (saved) return saved;
-    throw error;
-  }
-}
-
-async function cacheFirst(request) {
-  const cache = await caches.open(CACHE_VERSION);
-  const saved = await cache.match(request);
-  if (saved) {
-    fetch(request).then(response => { if (response.ok || response.type === 'opaque') cache.put(request, response); }).catch(() => {});
-    return saved;
-  }
-  const response = await fetch(request);
-  if (response && (response.ok || response.type === 'opaque')) cache.put(request, response.clone()).catch(() => {});
-  return response;
-}
-
 self.addEventListener('fetch', event => {
-  const request = event.request;
-  if (request.method !== 'GET') return;
-  const url = new URL(request.url);
-
-  // Keep the latest successful Spreaker API responses for offline devotional reading.
-  if (url.origin === 'https://api.spreaker.com' && url.pathname.startsWith('/v2/')) {
-    event.respondWith(networkFirst(request, CACHE_VERSION, true));
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  // Cache Bible chapter responses after the first successful online request.
+  if (url.hostname === 'bible-api.com') {
+    event.respondWith(caches.open(CACHE_NAME).then(async cache => {
+      const cached = await cache.match(req);
+      if (cached) return cached;
+      try {
+        const response = await fetch(req);
+        if (response.ok) cache.put(req, response.clone());
+        return response;
+      } catch (e) {
+        return cached || new Response(JSON.stringify({error:'This chapter has not been downloaded for offline use yet.'}), {
+          status: 503, headers: {'Content-Type':'application/json'}
+        });
+      }
+    }));
     return;
   }
-
-  // Cache images (including devotional artwork) as they are viewed.
-  if (request.destination === 'image') {
-    event.respondWith(cacheFirst(request).catch(() => caches.match(request)));
-    return;
-  }
-
   if (url.origin === self.location.origin) {
-    if (request.mode === 'navigate') {
-      event.respondWith((async () => {
-        try {
-          const response = await fetch(request);
-          const cache = await caches.open(CACHE_VERSION);
-          cache.put('./index.html', response.clone()).catch(() => {});
-          return response;
-        } catch (_) {
-          return (await caches.match(request)) || (await caches.match('./index.html')) || Response.error();
+    event.respondWith((async()=>{
+      const cache = await caches.open(CACHE_NAME);
+      try {
+        const response = await fetch(req);
+        if (response.ok && (req.destination === 'document' || req.destination === 'style' || req.destination === 'script' || req.destination === 'image' || url.pathname.endsWith('.webmanifest'))) {
+          cache.put(req, response.clone());
         }
-      })());
-      return;
-    }
-    event.respondWith(cacheFirst(request).catch(() => caches.match(request)));
+        return response;
+      } catch (e) {
+        return (await cache.match(req)) || (await cache.match('./index.html')) || Response.error();
+      }
+    })());
   }
+});
+self.addEventListener('message', event => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
