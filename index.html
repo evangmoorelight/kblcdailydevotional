@@ -513,7 +513,7 @@ webpushr('setup',{'key':'BBSZo9PZPh4TH0kG-wOFDHn4nljCWkgfZUYmh8DT1ns7mQHd63C7yXw
 <header>  
   <div class="header-left">  
     <button class="menu-toggle" id="menuToggle" aria-label="Open side menu" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>    </div>  
-  <div class="header-actions"><div class="goatcounter-mini" title="Total recorded homepage visits" aria-label="Total recorded homepage visits"><span class="gc-dot" aria-hidden="true"></span><span>Visits</span><strong id="kblcGoatCounterTotal">…</strong></div><button class="lang-toggle notranslate" id="langToggle" aria-label="Change language" aria-expanded="false" title="Language"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button><button class="theme-toggle" id="themeToggle" aria-label="Switch theme" title="Switch theme"><svg class="icon" id="themeIcon" viewBox="0 0 24 24"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.5 6.5 0 0 0 21 12.8Z"/></svg></button></div>  
+  <div class="header-actions"><div class="goatcounter-mini" title="Total recorded visits across the KBLC website" aria-label="Total recorded visits across the KBLC website"><span class="gc-dot" aria-hidden="true"></span><span>Visits</span><strong id="kblcGoatCounterTotal">…</strong></div><button class="lang-toggle notranslate" id="langToggle" aria-label="Change language" aria-expanded="false" title="Language"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button><button class="theme-toggle" id="themeToggle" aria-label="Switch theme" title="Switch theme"><svg class="icon" id="themeIcon" viewBox="0 0 24 24"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.5 6.5 0 0 0 21 12.8Z"/></svg></button></div>  
 </header>  
 <div class="lang-menu notranslate" id="langMenu" translate="no" role="menu" aria-label="Choose language"></div>
 <div id="google_translate_element" aria-hidden="true"></div>
@@ -1091,7 +1091,7 @@ setPlaying(false);load();
 (function(){
   const out=document.getElementById('kblcGoatCounterTotal');
   if(!out)return;
-  fetch('https://kblcdailydevotional.goatcounter.com/counter//.json',{cache:'no-store'})
+  fetch('https://kblcdailydevotional.goatcounter.com/counter/TOTAL.json',{cache:'no-store'})
     .then(function(r){if(!r.ok)throw new Error('Counter unavailable');return r.json();})
     .then(function(data){
       const raw=data&&((data.count!==undefined&&data.count)||(data.views!==undefined&&data.views)||(data.total!==undefined&&data.total));
@@ -1099,7 +1099,7 @@ setPlaying(false);load();
       const n=Number(String(raw).replace(/[^0-9]/g,''));
       if(!Number.isFinite(n))throw new Error('Invalid total');
       out.textContent=n.toLocaleString();
-      out.title='Total recorded homepage visits';
+      out.title='Total recorded visits across the KBLC website';
     })
     .catch(function(){out.textContent='—';out.title='Visit total temporarily unavailable';});
 })();
